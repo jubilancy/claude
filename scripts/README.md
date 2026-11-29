@@ -4,6 +4,20 @@
 
 Command-line tools, one folder per topic. Python scripts run with [uv](https://docs.astral.sh/uv/) and declare their own dependencies inline, so there is nothing to install first. Run everything from the repository root.
 
+## awesome-mac
+
+| Script | What it does |
+|---|---|
+| [`awesome-mac/github_search_verify.py`](awesome-mac/github_search_verify.py) | run GitHub repo searches and keep only live, non-archived repos. |
+
+`awesome-mac/github_search_verify.py`
+
+```bash
+uv run scripts/awesome-mac/github_search_verify.py queries.txt
+uv run scripts/awesome-mac/github_search_verify.py queries.txt --output repos.csv --per-page 15
+uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
+```
+
 ## books
 
 | Script | What it does |
