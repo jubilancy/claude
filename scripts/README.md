@@ -266,6 +266,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
 | [`wikimedia/wiki_info.py`](wikimedia/wiki_info.py) | Wikipedia URLs -&gt; title, url, Wikidata Q-number, AutoDesc description. |
 | [`wikimedia/wiki_to_markdown.py`](wikimedia/wiki_to_markdown.py) | pull full Wikimedia articles into clean, frontmatter-rich Obsidian-safe markdown files. |
+| [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
 | [`wikimedia/wp_tags.py`](wikimedia/wp_tags.py) | List every tag on a WordPress site (via its REST API), no posts fetched. |
 
 `wikimedia/commons_to_csv.py`
@@ -308,6 +309,13 @@ uv run scripts/wikimedia/wiki_info.py --force               # redo URLs already 
 uv run scripts/wikimedia/wiki_to_markdown.py                  # reads ./urls.txt, writes ./corpus/
 uv run scripts/wikimedia/wiki_to_markdown.py --input other.txt --output out_dir
 uv run scripts/wikimedia/wiki_to_markdown.py --force          # re-download even if file exists
+```
+
+`wikimedia/wikitext_split.py`
+
+```bash
+uv run scripts/wikimedia/wikitext_split.py merged_files.txt
+uv run scripts/wikimedia/wikitext_split.py merged_files.txt --output wiki-split
 ```
 
 `wikimedia/wp_tags.py`
