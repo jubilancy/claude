@@ -24,6 +24,14 @@ What it does:
 - Retries on 429/503, honoring the Retry-After header when present.
 - Converts to Markdown with markdownify, with frontmatter (title, description,
   source, categories, tags, retrieved date, word count) and Obsidian footnotes.
+- Keeps every image as a markdown image link to the file on upload.wikimedia.org /
+  thumb.wikimedia.org (hotlinked, nothing is downloaded), like a web clipper does:
+  also images inside infobox/table cells, headings, links and lists.
+- Category: pages (Commons or any wiki) are read from the full rendered page, because
+  the article API leaves out what makes a category page useful: the "Media in
+  category" gallery (thumbnail + file link + size), sub-categories, pages in the
+  category and the category list. Follows "next page" so categories with more than
+  200 entries are complete (capped at MAX_CATEGORY_PAGES pages, with a warning).
 - Files from non-English-Wikipedia wikis get a suffix so they don't overwrite
   each other, e.g. "Literature (wikibooks).md".
 - Writes results-log-{timestamp}.txt in the current folder every run, with
@@ -48,7 +56,7 @@ import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, quote, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlparse
 
 import requests
 import yaml
@@ -62,6 +70,7 @@ REQUEST_DELAY_SECONDS = 1.0  # polite pause after each URL that hit the network
 MAX_RETRIES = 5  # retries on 429/503 before giving up on a request
 RETRY_BASE_SECONDS = 5.0  # first backoff wait; doubles each retry
 RETRY_MAX_WAIT_SECONDS = 120.0  # cap on any single wait
+MAX_CATEGORY_PAGES = 50  # "next page" fetches per category page (200 entries each)
 
 
 class SkipUrl(Exception):
@@ -163,6 +172,87 @@ def fetch_full_html(host: str, title: str):
     return html, categories, display_title
 
 
+def is_category(title: str) -> bool:
+    return bool(re.match(r"^category:", title, re.I))
+
+
+NEXT_PREV = re.compile(r"^\s*\(?\s*(previous|next)\s+(page|\d+)\s*\)?\s*$", re.I)
+
+
+def fetch_category_html(host: str, title: str):
+    """
+    Full rendered HTML of a Category: page: the description (#mw-content-text, which
+    holds the media gallery, sub-categories and pages lists) plus the category links
+    (#catlinks). The article API (action=parse) leaves the member lists out.
+    Follows "next page" links and merges the extra entries into the first page.
+    Returns (html, pages_fetched, truncated).
+    """
+    base = f"https://{host}"
+    url = f"{base}/wiki/{quote(title.replace(' ', '_'), safe=':/()_,-')}"
+    first = BeautifulSoup(get_with_retry(url, timeout=30).text, "html.parser")
+    content = first.select_one("#mw-content-text")
+    if content is None:
+        raise RuntimeError(f"could not find the page content for '{title}' on {host}")
+    catlinks = first.select_one("#catlinks")
+
+    def next_href(soup):
+        for a in soup.select("#mw-content-text a"):
+            if re.fullmatch(r"next (page|\d+)", a.get_text(strip=True), re.I) and a.get("href"):
+                return urljoin(url, a["href"])
+        return None
+
+    pages, truncated = 1, False
+    href = next_href(first)
+    while href:
+        if pages >= MAX_CATEGORY_PAGES:
+            truncated = True
+            break
+        time.sleep(REQUEST_DELAY_SECONDS)
+        nxt = BeautifulSoup(get_with_retry(href, timeout=30).text, "html.parser")
+        pages += 1
+        for box_id in ("mw-category-media", "mw-subcategories", "mw-pages"):
+            mine, theirs = content.select_one(f"#{box_id}"), nxt.select_one(f"#{box_id}")
+            if mine is None or theirs is None:
+                continue
+            gal_mine, gal_theirs = mine.select_one("ul.gallery"), theirs.select_one("ul.gallery")
+            if gal_mine is not None and gal_theirs is not None:
+                for li in gal_theirs.find_all("li", recursive=False):
+                    gal_mine.append(li)
+            else:
+                cat_mine, cat_theirs = mine.select_one(".mw-category"), theirs.select_one(".mw-category")
+                if cat_mine is not None and cat_theirs is not None:
+                    for child in list(cat_theirs.children):
+                        cat_mine.append(child)
+        href = next_href(nxt)
+
+    # the "(previous page) (next page)" navigation no longer applies to the merged lists
+    nav_token = re.compile(r"(previous|next)\s+(page|\d+)", re.I)
+    nav_parents = []
+    for a in content.find_all("a"):
+        if nav_token.fullmatch(a.get_text(strip=True)):
+            nav_parents.append(a.parent)
+            a.unwrap()
+    nav_parent_text = re.compile(r"\(\s*(previous|next)\s+(page|\d+)\s*\)", re.I)
+    for parent in {id(x): x for x in nav_parents if x is not None}.values():
+        parent.smooth()
+        for node in list(parent.find_all(string=True, recursive=False)):
+            cleaned = nav_parent_text.sub("", str(node))
+            if cleaned != str(node):
+                node.replace_with(cleaned)
+
+    if pages > 1:  # "The following 200 files are in this category, out of 210 total." -> all of them are here now
+        gallery = content.select_one("#mw-category-media ul.gallery")
+        if gallery is not None:
+            for p in content.select("#mw-category-media p"):
+                m = re.match(r"^The following (\d+) files are in this category, out of (\d+) total\.?$", p.get_text(strip=True))
+                if m:
+                    shown = len(gallery.find_all("li", recursive=False))
+                    p.string = f"The following {shown} files are in this category, out of {m.group(2)} total."
+
+    html = str(content) + (str(catlinks) if catlinks is not None else "")
+    return html, pages, truncated
+
+
 def fetch_description(host: str, title: str):
     """
     Short description via the REST summary endpoint (frontmatter only, never body).
@@ -205,6 +295,18 @@ def uncollapse_and_clean(html: str, base_url: str, keep_navboxes: bool = True):
         style = el.get("style", "")
         style = re.sub(r"display\s*:\s*none\s*;?", "", style, flags=re.I)
         el["style"] = style
+
+    # 1b. Remove elements the wiki itself hides (inline display:none): Wikidata
+    # label dumps, print-only helpers. Collapsible boxes were un-hidden above.
+    for el in soup.find_all(style=re.compile(r"display\s*:\s*none", re.I)):
+        el.decompose()
+
+    # 1c. Page-footer leftovers of a full rendered page: the print-only "Retrieved from" line
+    # and the CentralAutoLogin tracking pixel.
+    for el in soup.find_all(class_="printfooter"):
+        el.decompose()
+    for el in soup.find_all("img", src=re.compile(r"Special:CentralAutoLogin")):
+        el.decompose()
 
     # 2. Remove edit-section links ("[edit]").
     for el in soup.find_all("span", class_="mw-editsection"):
@@ -313,12 +415,19 @@ class WikiMarkdownConverter(MarkdownConverter):
         return super().convert_a(el, text, **kwargs)
 
     def convert_img(self, el, text, **kwargs):
-        src = el.get("src", "")
+        """Always keep the image as ![alt](url). markdownify's default replaces images
+        by their alt text inside table cells, headings and links (so infobox portraits
+        and gallery thumbnails were lost); a clipper keeps them."""
+        src = el.get("src") or el.get("data-src") or ""
+        if not src:
+            return ""
         if src.startswith("//"):
-            el["src"] = "https:" + src
+            src = "https:" + src
         elif src.startswith("/"):
-            el["src"] = self.base_url + src
-        return super().convert_img(el, text, **kwargs)
+            src = self.base_url + src
+        src = src.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+        alt = (el.get("alt") or "").replace("[", "(").replace("]", ")").replace("\n", " ")
+        return f"![{alt}]({src})"
 
 
 def html_to_markdown(soup: BeautifulSoup, base_url: str, footnotes: list[tuple[str, str]] | None = None) -> str:
@@ -513,6 +622,9 @@ def process_url(url: str, output_dir: Path, force: bool = False):
         return {"status": "exists", "filename": guess_name, "detail": "", "fetched": False, "warnings": []}
 
     html, raw_categories, display_title = fetch_full_html(host, title)
+    cat_pages, cat_truncated = 0, False
+    if is_category(title):
+        html, cat_pages, cat_truncated = fetch_category_html(host, title)
 
     filename = obsidian_safe_filename(display_title) + suffix + ".md"
     existing = find_existing(output_dir, filename)
@@ -524,6 +636,8 @@ def process_url(url: str, output_dir: Path, force: bool = False):
         return {"status": "exists", "filename": filename, "detail": "", "fetched": True, "warnings": []}
 
     warnings = []
+    if cat_truncated:
+        warnings.append(f"category has more than {MAX_CATEGORY_PAGES} pages of entries; stopped at the cap, so the lists are incomplete")
     description, desc_ok = fetch_description(host, title)
     if not desc_ok:
         warnings.append("description lookup failed (rate limit or network); description left blank")
@@ -553,7 +667,8 @@ def process_url(url: str, output_dir: Path, force: bool = False):
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(content, encoding="utf-8")
-    detail = f"{word_count} words, {len(categories)} categories"
+    n_images = len(re.findall(r"!\[[^\]]*\]\(", body_md))
+    detail = f"{word_count} words, {len(categories)} categories, {n_images} images" + (f", {cat_pages} category page(s)" if cat_pages else "")
     print(f"wrote: {filename}  ({detail})")
     return {"status": "written", "filename": filename, "detail": detail, "fetched": True, "warnings": warnings}
 
