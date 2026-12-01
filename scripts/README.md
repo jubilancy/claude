@@ -278,6 +278,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 |---|---|
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
+| [`wikimedia/thumb_to_file.py`](wikimedia/thumb_to_file.py) | Wikimedia thumbnail URLs -&gt; File: page URL + original file URL. |
 | [`wikimedia/wiki_info.py`](wikimedia/wiki_info.py) | Wikipedia URLs -&gt; title, url, Wikidata Q-number, AutoDesc description. |
 | [`wikimedia/wiki_to_markdown.py`](wikimedia/wiki_to_markdown.py) | pull full Wikimedia articles into clean, frontmatter-rich Obsidian-safe markdown files. |
 | [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
@@ -304,6 +305,16 @@ uv run scripts/wikimedia/sort_markdown.py corpus --apply         # move the file
 uv run scripts/wikimedia/sort_markdown.py corpus --by first --depth 1 --apply
 uv run scripts/wikimedia/sort_markdown.py corpus --min 3 --skip "^Plays? " --apply
 uv run scripts/wikimedia/sort_markdown.py --undo sort-moves-2026-11-13_120000.csv
+```
+
+`wikimedia/thumb_to_file.py`
+
+```bash
+uv run scripts/wikimedia/thumb_to_file.py                      # reads ./urls.txt, writes ./thumb-to-file.csv
+uv run scripts/wikimedia/thumb_to_file.py "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Karl_der_Grosse_Koelner_Dom.jpg/40px-Karl_der_Grosse_Koelner_Dom.jpg"
+uv run scripts/wikimedia/thumb_to_file.py --input links.csv --column image --output out.csv
+uv run scripts/wikimedia/thumb_to_file.py --no-verify          # parse only, no API calls
+uv run scripts/wikimedia/thumb_to_file.py --force              # redo URLs already in the output
 ```
 
 `wikimedia/wiki_info.py`
