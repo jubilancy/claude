@@ -276,6 +276,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 
 | Script | What it does |
 |---|---|
+| [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
 | [`wikimedia/thumb_to_file.py`](wikimedia/thumb_to_file.py) | Wikimedia thumbnail URLs -&gt; File: page URL + original file URL. |
@@ -283,6 +284,18 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 | [`wikimedia/wiki_to_markdown.py`](wikimedia/wiki_to_markdown.py) | pull full Wikimedia articles into clean, frontmatter-rich Obsidian-safe markdown files. |
 | [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
 | [`wikimedia/wp_tags.py`](wikimedia/wp_tags.py) | List every tag on a WordPress site (via its REST API), no posts fetched. |
+
+`wikimedia/commons_search.py`
+
+```bash
+uv run scripts/wikimedia/commons_search.py                      # reads ./urls.txt if present, else QUERIES
+uv run scripts/wikimedia/commons_search.py --urls links.txt     # read a specific file
+uv run scripts/wikimedia/commons_search.py "https://en.wikipedia.org/wiki/Aleister_Crowley"
+uv run scripts/wikimedia/commons_search.py "Occult" "Tarot" --wiki commons --ns 14 6 --max 200
+uv run scripts/wikimedia/commons_search.py "Aleister Crowley" --wiki en.wikipedia.org
+uv run scripts/wikimedia/commons_search.py "magic" --wiki en.wikiquote.org
+WIKI_CONTACT="https://example.org" uv run scripts/wikimedia/commons_search.py   # contact for the User-Agent
+```
 
 `wikimedia/commons_to_csv.py`
 
