@@ -17,6 +17,7 @@ What it does:
 - Asks the MediaWiki API (action=query&prop=imageinfo, 50 titles per request)
   to confirm the file exists, follow redirects, and add the real original URL,
   width, height and MIME type. Use --no-verify to skip all network calls.
+- Existing File: page URLs (commons or any wiki) are accepted too and just verified/normalised.
 - Skips URLs already in the output CSV before any network request (--force redoes them).
 - Retries on 429/503, honoring Retry-After.
 - Writes each row as it goes, so an interrupted run keeps its results.
@@ -85,11 +86,27 @@ def get_json(url: str, *, timeout: int = 40):
 # URL parsing
 # --------------------------------------------------------------------------
 
+def parse_file_page_url(u) -> dict:
+    """Accept an existing File: page URL (/wiki/File:X or index.php?title=File:X) and normalise it."""
+    host = u.hostname or ""
+    if not host.endswith((".wikimedia.org", ".wikipedia.org")):
+        raise SkipUrl("not a Wikimedia upload/thumb or File: page URL")
+    if u.path.startswith("/wiki/"):
+        title = up.unquote(u.path[len("/wiki/"):])
+    else:
+        title = up.parse_qs(u.query).get("title", [""])[0]
+    if ":" not in title or title.split(":", 1)[0].lower() not in ("file", "image"):
+        raise SkipUrl("not a File: page URL")
+    name = title.split(":", 1)[1].replace("_", " ")
+    page = f"https://{host}/wiki/File:{up.quote(name.replace(' ', '_'), safe='_(),!~*\'.-')}"
+    return {"file_name": name, "wiki_host": host, "file_page_url": page, "original_url": ""}
+
+
 def parse_thumb_url(raw: str) -> dict:
     """Return {file_name, wiki_host, original_url, file_page_url} from an upload/thumb URL."""
     u = up.urlparse(raw.strip())
     if u.hostname not in UPLOAD_HOSTS:
-        raise SkipUrl("not an upload.wikimedia.org / thumb.wikimedia.org URL")
+        return parse_file_page_url(u)
     parts = [up.unquote(p) for p in u.path.split("/") if p]
     # parts: project, lang, [thumb], h, hh, Name[, NNNpx-Name]
     if len(parts) < 5:
@@ -214,7 +231,7 @@ def write_results_log(log_path: Path, meta: dict, written, skipped_exists, skipp
     lines += [f"  {url}\n    -> {page}" for url, page in written] or ["  (none)"]
     lines += ["", f"SUCCESSFUL: SKIPPED, ALREADY IN OUTPUT ({len(skipped_exists)})"]
     lines += [f"  {url}" for url in skipped_exists] or ["  (none)"]
-    lines += ["", f"SKIPPED ON PURPOSE: NOT A WIKIMEDIA UPLOAD/THUMB URL ({len(skipped_other)})"]
+    lines += ["", f"SKIPPED ON PURPOSE: NOT A WIKIMEDIA UPLOAD/THUMB/FILE: URL ({len(skipped_other)})"]
     lines += [f"  {url}\n    {why}" for url, why in skipped_other] or ["  (none)"]
     lines += ["", f"ERRORS ({len(errors)})"]
     lines += [f"  {url}\n    {err}" for url, err in errors] or ["  (none)"]
