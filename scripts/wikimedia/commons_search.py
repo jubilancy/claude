@@ -14,6 +14,8 @@ What it does:
   are skipped on purpose.
 - urls.txt may mix both: lines starting with http are looked up as pages, any other line
   is run as a search query.
+- On Commons, File: and Category: pages have no intro extract; their description is read from the
+  {{en|...}} language template in the wikitext (--lang picks another language).
 - Per-query files go to the output folder; URL lookups go to urls.json/.csv/.md; when both
   kinds are present, all.json/.csv/.md has everything.
 - One bad URL or query never stops the run.
@@ -66,6 +68,7 @@ MAX_RESULTS = 500        # per query
 OUTPUT_DIR = "commons_out"
 REST_FALLBACK = True     # use the REST summary when the Action API gives no extract
 CONTACT = os.environ.get("WIKI_CONTACT", "https://eliana.lol")   # goes in the User-Agent so Wikimedia can reach you (env WIKI_CONTACT overrides)
+DESC_LANG = "en"         # language of the {{en|...}} description templates read on Commons (override: --lang)
 URLS_FILE = "urls.txt"   # read automatically when present (see --urls)
 DELAY = 0.5              # seconds between requests (requests are serial on purpose)
 
@@ -201,6 +204,63 @@ def enrich(wiki: str, titles: list[str]) -> tuple[dict[str, dict], dict[str, str
     return pages, aliases
 
 
+def _template_body(text: str, start: int) -> str:
+    """Return the text of the {{...}} template whose '{{' sits at `start` (balanced braces)."""
+    depth, i = 0, start
+    while i < len(text) - 1:
+        two = text[i:i + 2]
+        if two == "{{":
+            depth += 1
+            i += 2
+        elif two == "}}":
+            depth -= 1
+            i += 2
+            if depth == 0:
+                return text[start + 2:i - 2]
+        else:
+            i += 1
+    return text[start + 2:]
+
+
+def _strip_wikitext(t: str) -> str:
+    t = re.sub(r"<ref[^>]*?/>|<ref[^>]*?>.*?</ref>", "", t, flags=re.S)
+    t = re.sub(r"\{\{[^{}]*\}\}", "", t)                                       # nested templates
+    t = re.sub(r"\[\[(?::?[a-z\-]{2,12}:)?([^\]|]*)(?:\|([^\]]*))?\]\]",       # [[:en:X|y]] -> y
+               lambda m: m.group(2) or m.group(1), t)
+    t = re.sub(r"\[https?://\S+ ([^\]]+)\]", r"\1", t)                         # [url label] -> label
+    t = t.replace("'" * 3, "").replace("'" * 2, "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def lang_description(wikitext: str, lang: str) -> str:
+    """Pull the first {{lang|...}} description template (e.g. {{en|...}}) out of Commons wikitext."""
+    m = re.search(r"\{\{\s*" + re.escape(lang) + r"\s*\|", wikitext, flags=re.I)
+    if not m:
+        return ""
+    body = _template_body(wikitext, m.start())
+    body = body.split("|", 1)[1] if "|" in body else ""
+    body = re.sub(r"^\s*1\s*=", "", body)
+    return _strip_wikitext(body)
+
+
+def add_template_descriptions(wiki: str, pages: dict[str, dict], lang: str) -> None:
+    """Commons has no intro extract for File:/Category: pages; their description lives in
+    {{en|...}} language templates in the wikitext. Fill `extract` from there when it is empty."""
+    if not wiki.endswith("commons.wikimedia.org"):
+        return
+    need = [t for t, p in pages.items() if not (p.get("extract") or "").strip() and p.get("ns") in (6, 14)]
+    for i in range(0, len(need), 10):
+        chunk = need[i:i + 10]
+        data = action(wiki, {"titles": "|".join(chunk), "prop": "revisions", "rvprop": "content", "rvslots": "main"})
+        for p in data.get("query", {}).get("pages", []):
+            rev = (p.get("revisions") or [{}])[0]
+            text = rev.get("slots", {}).get("main", {}).get("content", "")
+            desc = lang_description(text, lang)
+            if desc and p["title"] in pages:
+                pages[p["title"]]["extract"] = desc
+                pages[p["title"]]["_source"] = f"commons-{lang}-template"
+
+
 def rest_summary(wiki: str, title: str) -> str:
     try:
         url = f"https://{wiki}/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_"), safe="")
@@ -216,7 +276,7 @@ def build_rows(wiki: str, query: str, hits: list[dict], pages: dict[str, dict]) 
         ci = p.get("categoryinfo", {})
         rev = (p.get("revisions") or [{}])[0]
         pp = p.get("pageprops", {})
-        summary, source = (p.get("extract") or "").strip(), "action-api-extract"
+        summary, source = (p.get("extract") or "").strip(), p.get("_source", "action-api-extract")
         if not summary and REST_FALLBACK:
             summary, source = rest_summary(wiki, h["title"]), "rest-summary"
         if not summary:
@@ -371,6 +431,7 @@ def lookup_urls(urls: list[str], out_rows: list[dict], written, skipped_other, e
         print(f"[{wiki}] looking up {len(titles)} page(s) from URLs", file=sys.stderr)
         try:
             pages, aliases = enrich(wiki, titles)
+            add_template_descriptions(wiki, pages, DESC_LANG)
         except Exception as e:  # noqa: BLE001 - one wiki failing must not stop the run
             for raw, _ in items:
                 errors.append((raw, f"lookup on {wiki} failed: {e}"))
@@ -391,6 +452,7 @@ def lookup_urls(urls: list[str], out_rows: list[dict], written, skipped_other, e
 
 
 def main() -> None:
+    global DESC_LANG
     ap = argparse.ArgumentParser(description="Search a Wikimedia wiki, or look up page URLs, and save JSON/CSV/Markdown.")
     ap.add_argument("queries", nargs="*", help="search terms or page URLs (overrides urls.txt and QUERIES)")
     ap.add_argument("--urls", help=f"file with one URL or search term per line (default: ./{URLS_FILE} if it exists)")
@@ -398,7 +460,9 @@ def main() -> None:
     ap.add_argument("--ns", nargs="+", type=int, help="namespaces (overrides defaults; searches only)")
     ap.add_argument("--max", type=int, help="max results per query (overrides MAX_RESULTS)")
     ap.add_argument("--out", help="output directory (overrides OUTPUT_DIR)")
+    ap.add_argument("--lang", help=f"language of Commons {{{{xx|...}}}} description templates (default: {DESC_LANG})")
     args = ap.parse_args()
+    DESC_LANG = args.lang or DESC_LANG
 
     if args.queries:
         items, input_label = list(dict.fromkeys(args.queries)), "command line"
@@ -441,6 +505,7 @@ def main() -> None:
                 hits = search(wiki, term, ns, cap)
                 print(f"[{wiki}] '{term}': {len(hits)} hits", file=sys.stderr)
                 pages, _ = enrich(wiki, [h["title"] for h in hits])
+                add_template_descriptions(wiki, pages, DESC_LANG)
                 rows = build_rows(wiki, term, hits, pages)
                 if rows:
                     stem = out_dir / f"{wiki.split('.')[0]}-{wiki.split('.')[1]}-{slug(term)}"
