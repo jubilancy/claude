@@ -4,6 +4,20 @@
 
 Command-line tools, one folder per topic. Python scripts run with [uv](https://docs.astral.sh/uv/) and declare their own dependencies inline, so there is nothing to install first. Run everything from the repository root.
 
+## awesome-mac
+
+| Script | What it does |
+|---|---|
+| [`awesome-mac/github_search_verify.py`](awesome-mac/github_search_verify.py) | run GitHub repo searches and keep only live, non-archived repos. |
+
+`awesome-mac/github_search_verify.py`
+
+```bash
+uv run scripts/awesome-mac/github_search_verify.py queries.txt
+uv run scripts/awesome-mac/github_search_verify.py queries.txt --output repos.csv --per-page 15
+uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
+```
+
 ## books
 
 | Script | What it does |
@@ -88,6 +102,20 @@ uv run scripts/discord/discord_export.py CHANNEL_ID [CHANNEL_ID ...] [options]
 uv run scripts/discord/discord_export.py --guild GUILD_ID [options]     # every readable text channel
 ```
 
+## glam
+
+| Script | What it does |
+|---|---|
+| [`glam/awesome_verify.py`](glam/awesome_verify.py) | Verify GitHub repos from a seed list and write an awesome-list Markdown file. |
+
+`glam/awesome_verify.py`
+
+```bash
+uv run scripts/glam/awesome_verify.py                                   # seeds: scripts/glam/glam-seeds.txt
+uv run scripts/glam/awesome_verify.py --seeds my-seeds.txt --output awesome/glam-tools.md
+uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM Tools"
+```
+
 ## raindrop
 
 | Script | What it does |
@@ -141,6 +169,19 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json
 uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matches
 ```
 
+## superstock
+
+| Script | What it does |
+|---|---|
+| [`superstock/superstock_curated_csv.py`](superstock/superstock_curated_csv.py) | Turn a curated SuperStock SKU list into a CSV with checked preview images. |
+
+`superstock/superstock_curated_csv.py`
+
+```bash
+uv run scripts/superstock/superstock_curated_csv.py --input scripts/superstock/curated-seeds.txt --output data/superstock-curated.csv
+uv run scripts/superstock/superstock_curated_csv.py --input seeds.txt --force
+```
+
 ## tiktok
 
 | Script | What it does |
@@ -171,12 +212,29 @@ uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt --split posts
 ```
 
+## unsplash
+
+| Script | What it does |
+|---|---|
+| [`unsplash/unsplash_metadata.py`](unsplash/unsplash_metadata.py) | Unsplash photo URLs or IDs -&gt; CSV of metadata (title, description, photographer, tags, image URLs ...). |
+
+`unsplash/unsplash_metadata.py`
+
+```bash
+UNSPLASH_ACCESS_KEY is read from the environment (add it in the cloud environment settings).
+uv run scripts/unsplash/unsplash_metadata.py --input scripts/unsplash/urls.txt --output data/unsplash-metadata.csv
+uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
+```
+
 ## web
 
 | Script | What it does |
 |---|---|
 | [`web/fetch_urls.py`](web/fetch_urls.py) | all-in-one polite scraper |
 | [`web/flickr_sort.py`](web/flickr_sort.py) | sort a list of Flickr URLs by type into a markdown file |
+| [`web/shopify_collection_products.py`](web/shopify_collection_products.py) | For each Shopify collection URL, list its products with title and image URLs. |
+| [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
+| [`web/sitemap_images.py`](web/sitemap_images.py) | Match page URLs to their &lt;image:image&gt; URLs from a sitemap (Shopify style). |
 
 `web/fetch_urls.py`
 
@@ -191,15 +249,41 @@ uv run scripts/web/flickr_sort.py urls.txt
 uv run scripts/web/flickr_sort.py urls.txt -o flickr_sorted.md
 ```
 
+`web/shopify_collection_products.py`
+
+```bash
+uv run scripts/web/shopify_collection_products.py --input data/inspiraggio-collection-images.csv --output data/inspiraggio-products.csv
+uv run scripts/web/shopify_collection_products.py --input urls.txt --all-images
+uv run scripts/web/shopify_collection_products.py --input urls.txt --force
+```
+
+`web/shopify_new_products.py`
+
+```bash
+uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --status seed --output seed.csv
+uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --seen seen.txt --output new.csv
+uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --seen alerts.csv --seen-column handle
+```
+
+`web/sitemap_images.py`
+
+```bash
+uv run scripts/web/sitemap_images.py --sitemap "https://www.inspiraggio.com/sitemap_collections_1.xml?from=608917193035&to=647521698123" --urls urls.txt
+uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt --output matched.csv
+```
+
 ## wikimedia
 
 | Script | What it does |
 |---|---|
 | [`wikimedia/commons_category_to_json.py`](wikimedia/commons_category_to_json.py) | Wikimedia Commons category (and its sub-categories) -&gt; one nested JSON file + results log. |
+| [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
+| [`wikimedia/thumb_to_file.py`](wikimedia/thumb_to_file.py) | Wikimedia thumbnail URLs -&gt; File: page URL + original file URL. |
 | [`wikimedia/wiki_info.py`](wikimedia/wiki_info.py) | Wikipedia URLs -&gt; title, url, Wikidata Q-number, AutoDesc description. |
 | [`wikimedia/wiki_to_markdown.py`](wikimedia/wiki_to_markdown.py) | pull full Wikimedia articles into clean, frontmatter-rich Obsidian-safe markdown files. |
+| [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
 | [`wikimedia/wp_tags.py`](wikimedia/wp_tags.py) | List every tag on a WordPress site (via its REST API), no posts fetched. |
 
 `wikimedia/commons_category_to_json.py`
@@ -209,6 +293,18 @@ uv run scripts/wikimedia/commons_category_to_json.py "https://commons.wikimedia.
 uv run scripts/wikimedia/commons_category_to_json.py "Category:Endpieces (book illustration)" --output out/
 uv run scripts/wikimedia/commons_category_to_json.py URL --depth 0      # this category only, no sub-categories
 uv run scripts/wikimedia/commons_category_to_json.py URL --no-meta      # titles/urls only, skip descriptions/licences
+```
+
+`wikimedia/commons_search.py`
+
+```bash
+uv run scripts/wikimedia/commons_search.py                      # reads ./urls.txt if present, else QUERIES
+uv run scripts/wikimedia/commons_search.py --urls links.txt     # read a specific file
+uv run scripts/wikimedia/commons_search.py "https://en.wikipedia.org/wiki/Aleister_Crowley"
+uv run scripts/wikimedia/commons_search.py "Occult" "Tarot" --wiki commons --ns 14 6 --max 200
+uv run scripts/wikimedia/commons_search.py "Aleister Crowley" --wiki en.wikipedia.org
+uv run scripts/wikimedia/commons_search.py "magic" --wiki en.wikiquote.org
+WIKI_CONTACT="https://example.org" uv run scripts/wikimedia/commons_search.py   # contact for the User-Agent
 ```
 
 `wikimedia/commons_to_csv.py`
@@ -234,6 +330,16 @@ uv run scripts/wikimedia/sort_markdown.py corpus --min 3 --skip "^Plays? " --app
 uv run scripts/wikimedia/sort_markdown.py --undo sort-moves-2026-11-13_120000.csv
 ```
 
+`wikimedia/thumb_to_file.py`
+
+```bash
+uv run scripts/wikimedia/thumb_to_file.py                      # reads ./urls.txt, writes ./thumb-to-file.csv
+uv run scripts/wikimedia/thumb_to_file.py "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Karl_der_Grosse_Koelner_Dom.jpg/40px-Karl_der_Grosse_Koelner_Dom.jpg"
+uv run scripts/wikimedia/thumb_to_file.py --input links.csv --column image --output out.csv
+uv run scripts/wikimedia/thumb_to_file.py --no-verify          # parse only, no API calls
+uv run scripts/wikimedia/thumb_to_file.py --force              # redo URLs already in the output
+```
+
 `wikimedia/wiki_info.py`
 
 ```bash
@@ -251,6 +357,13 @@ uv run scripts/wikimedia/wiki_info.py --force               # redo URLs already 
 uv run scripts/wikimedia/wiki_to_markdown.py                  # reads ./urls.txt, writes ./corpus/
 uv run scripts/wikimedia/wiki_to_markdown.py --input other.txt --output out_dir
 uv run scripts/wikimedia/wiki_to_markdown.py --force          # re-download even if file exists
+```
+
+`wikimedia/wikitext_split.py`
+
+```bash
+uv run scripts/wikimedia/wikitext_split.py merged_files.txt
+uv run scripts/wikimedia/wikitext_split.py merged_files.txt --output wiki-split
 ```
 
 `wikimedia/wp_tags.py`
