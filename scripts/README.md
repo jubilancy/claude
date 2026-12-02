@@ -272,6 +272,21 @@ uv run scripts/web/sitemap_images.py --sitemap "https://www.inspiraggio.com/site
 uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt --output matched.csv
 ```
 
+## wiki-ingest
+
+| Script | What it does |
+|---|---|
+| [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
+
+`wiki-ingest/inventory.py`
+
+```bash
+uv run scripts/wiki-ingest/inventory.py                      # ./raw -> ./inventory
+uv run scripts/wiki-ingest/inventory.py --input raw --output inventory
+uv run scripts/wiki-ingest/inventory.py --threshold 0.9      # stricter near-duplicates
+uv run scripts/wiki-ingest/inventory.py --force              # redo files already inventoried
+```
+
 ## wikimedia
 
 | Script | What it does |
