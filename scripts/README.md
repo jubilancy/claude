@@ -277,6 +277,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 | Script | What it does |
 |---|---|
 | [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
+| [`wiki-ingest/outline.py`](wiki-ingest/outline.py) | Write a titles-and-headings outline of a notes folder, grouped by source set. |
 
 `wiki-ingest/inventory.py`
 
@@ -285,6 +286,14 @@ uv run scripts/wiki-ingest/inventory.py                      # ./raw -> ./invent
 uv run scripts/wiki-ingest/inventory.py --input raw --output inventory
 uv run scripts/wiki-ingest/inventory.py --threshold 0.9      # stricter near-duplicates
 uv run scripts/wiki-ingest/inventory.py --force              # redo files already inventoried
+```
+
+`wiki-ingest/outline.py`
+
+```bash
+uv run scripts/wiki-ingest/outline.py                       # ./raw + ./inventory/inventory.csv -> ./inventory/outline.md
+uv run scripts/wiki-ingest/outline.py --input raw --inventory inventory/inventory.csv --output inventory
+uv run scripts/wiki-ingest/outline.py --max-headings 12
 ```
 
 ## wikimedia
