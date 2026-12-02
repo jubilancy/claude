@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["markdownify"]
+# dependencies = ["markdownify", "beautifulsoup4"]
 # ///
 """
 compile_notes.py - Build Obsidian topic notes from raw files, following a TOML spec.
@@ -13,7 +13,14 @@ What it does:
   that I wrote by hand.
 - Copies each file's text VERBATIM into the note under its own heading. HTML
   files are converted to Markdown (links and text are kept). Source frontmatter
-  is stripped and recorded in the exclusions file, never silently dropped.
+  that only holds export boilerplate (title, date, draft, created_at...) is
+  stripped and recorded in the exclusions file, never silently dropped. Source
+  frontmatter with real metadata (tags, source, author...) stays in the note as
+  a yaml block under the file's heading.
+- For HTML sources it also keeps tags the converter would drop (script, iframe,
+  meta, style, forms...) in an appendix code block at the end of the file section,
+  keeps Substack data-attrs JSON there too, gives links with no visible text their URL as
+  text, and records the DOCTYPE line in the exclusions file.
 - Demotes headings inside included files so they nest under the section.
 - Escapes any [[ ]] found inside source text, so it does not become an Obsidian
   link to a concept note. Only the note's own [[related]] links are real links.
@@ -77,10 +84,72 @@ def split_frontmatter(text: str):
     return (m.group(0), text[m.end():]) if m else ("", text)
 
 
-def to_markdown(text: str) -> str:
+BOILERPLATE_KEYS = {"title", "date", "draft", "created_at", "updated_at", "pinned", "layout", "type"}
+
+
+def is_boilerplate_frontmatter(fm: str) -> bool:
+    """True when the frontmatter only holds export boilerplate (title, date, draft...).
+    Anything else (tags, source, author, description...) is real metadata and is kept."""
+    keys = set(re.findall(r"^([A-Za-z_][\w -]*):", fm, re.M))
+    return not (keys - BOILERPLATE_KEYS)
+
+
+DOCTYPE_RE = re.compile(r"<!DOCTYPE[^>]*>", re.I)
+RAW_TAGS = ["script", "style", "iframe", "link", "meta", "source", "embed", "object", "form", "input", "button", "svg"]
+
+
+def prepare_html(text: str, stripped: list, path: str) -> str:
+    """Make HTML safe to convert without losing anything the converter would drop:
+    - the DOCTYPE line is recorded in the exclusions file;
+    - tags the converter ignores (script, iframe, meta...) and URLs in attributes it drops
+      (style, srcset...) are kept in an appendix code block;
+    - links with no visible text get their URL as text."""
+    from bs4 import BeautifulSoup
+    for m in DOCTYPE_RE.findall(text):
+        stripped.append((path, m))
+    text = DOCTYPE_RE.sub("", text)
+    # <https://example.com> written as plain text would be parsed as a tag and mangled.
+    text = re.sub(r"<(https?://[^>\s]+)>", r"&lt;\1&gt;", text)
+    soup = BeautifulSoup(text, "html.parser")
+    # Both kinds of kept markup go in an appendix at the end, so the visible text keeps its order.
+    embedded = [t["data-attrs"] for t in soup.find_all(attrs={"data-attrs": True})]
+    kept_markup = []
+    for tag in soup.find_all(RAW_TAGS):
+        if tag.parent is None or any(p.name in RAW_TAGS for p in tag.parents):
+            continue  # nested inside a tag that is already kept
+        kept_markup.append(str(tag))
+        tag.decompose()
+    for tag in soup.find_all(True):
+        # URLs in attributes the converter drops (style="background: url(...)", srcset...).
+        for attr, val in list(tag.attrs.items()):
+            if (tag.name == "a" and attr == "href") or (tag.name == "img" and attr == "src") or attr == "data-attrs":
+                continue
+            val = " ".join(val) if isinstance(val, list) else str(val)
+            if re.search(r"https?://", val):
+                kept_markup.append(f'<{tag.name} {attr}="{val}">')
+    for title, items in (("Markup kept from the source (tags the Markdown converter drops)", kept_markup),
+                         ("Embedded data (data-attrs of Substack embeds, one per line)", embedded)):
+        if items:
+            head = soup.new_tag("h3")
+            head.string = title
+            pre = soup.new_tag("pre")
+            code = soup.new_tag("code")
+            code.string = "\n".join(items)
+            pre.append(code)
+            soup.append(head)
+            soup.append(pre)
+    for a in soup.find_all("a", href=True):
+        # Only external links; empty #anchors (line numbers in code blocks) stay empty.
+        if re.match(r"(https?|ftp|mailto):", a["href"], re.I) and not a.get_text(strip=True) and not a.find("img"):
+            a.string = a["href"]
+    return str(soup)
+
+
+def to_markdown(text: str, stripped=None, path: str = "") -> str:
     if not is_html_heavy(text):
         return text
     from markdownify import markdownify
+    text = prepare_html(text, stripped if stripped is not None else [], path)
     # Per-letter emphasis (</em><em>) is merged so a word is not split into italic fragments.
     text = re.sub(r"</(em|strong|i|b)>\s*<\1(\s[^>]*)?>", "", text, flags=re.I)
     # Escaping is off so URLs and names with _ or * stay exactly as in the source.
@@ -146,7 +215,13 @@ def build_note(spec: dict, raw: Path, spec_hash: str, today: str, stripped: list
             total = text.count("\n") + 1
             fm, rest = split_frontmatter(text)
             offset = fm.count("\n")
-            if fm:
+            if fm and not is_boilerplate_frontmatter(fm):
+                # Real metadata (tags, source, author...) stays in the note, as a yaml block.
+                rest = "```yaml\n" + fm.strip().strip("-").strip("\n") + "\n```\n\n" + rest
+                fm_kept = True
+            else:
+                fm_kept = False
+            if fm and not fm_kept:
                 stripped.append((entry["path"], fm.rstrip()))
             lo, hi = 1 + offset, total
             if "lines" in entry:
@@ -160,7 +235,7 @@ def build_note(spec: dict, raw: Path, spec_hash: str, today: str, stripped: list
             heading = entry.get("heading") or Path(entry["path"]).stem
             body.append(f"### {heading}\n")
             body.append(f"<!-- source: {entry['path']} lines {lo}-{hi} -->\n")
-            body.append(demote_headings(escape_wikilinks(to_markdown(rest))).strip("\n") + "\n")
+            body.append(demote_headings(escape_wikilinks(to_markdown(rest, stripped, entry["path"]))).strip("\n") + "\n")
     links = ", ".join(f"[[{r}]]" for r in spec.get("related", []))
     head = [
         "---",
@@ -194,7 +269,7 @@ def write_exclusions(path: Path, stamp: str, excluded: list, stripped: list):
     for slug, p, reason, kept in excluded:
         lines += [f"- `{p}` (topic: {slug})", f"  - Reason: {reason}"]
         if kept:
-            lines += ["", "  Full text kept here:", "", "  ```text", *["  " + k for k in kept.split("\n")], "  ```", ""]
+            lines += ["", "  Full text kept here:", "", "  ````text", *["  " + k for k in kept.split("\n")], "  ````", ""]
     if not excluded:
         lines.append("(none)")
     lines += ["", f"## Stripped source frontmatter ({len(stripped)})", ""]
@@ -266,7 +341,8 @@ def main() -> int:
             for ex in spec.get("exclude", []):
                 kept = ""
                 if ex.get("keep_text"):
-                    kept = split_frontmatter((raw / ex["path"]).read_text(encoding="utf-8"))[1].strip("\n")
+                    body_text = split_frontmatter((raw / ex["path"]).read_text(encoding="utf-8"))[1]
+                    kept = to_markdown(body_text, stripped, ex["path"]).strip("\n")
                 excluded.append((slug, ex["path"], ex["reason"], kept))
                 skipped_purpose.append((ex["path"], f"{slug}: {ex['reason']}"))
             if out.exists() and not args.force and f"spec-hash: {spec_hash}" in out.read_text(encoding="utf-8"):
@@ -293,7 +369,8 @@ def main() -> int:
     try:
         if excluded or stripped:
             excl_dir.mkdir(parents=True, exist_ok=True)
-            excl_path = excl_dir / f"{stamp}-{'+'.join(slugs) or 'run'}.md"
+            label = "+".join(slugs) if 0 < len(slugs) <= 3 else (f"{len(slugs)}-topics" if slugs else "run")
+            excl_path = excl_dir / f"{stamp}-{label}.md"
             write_exclusions(excl_path, stamp, excluded, stripped)
             excl_file = str(excl_path)
     except Exception as exc:
