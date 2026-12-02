@@ -272,6 +272,57 @@ uv run scripts/web/sitemap_images.py --sitemap "https://www.inspiraggio.com/site
 uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt --output matched.csv
 ```
 
+## wiki-ingest
+
+| Script | What it does |
+|---|---|
+| [`wiki-ingest/compile_notes.py`](wiki-ingest/compile_notes.py) | Build Obsidian topic notes from raw files, following a TOML spec. |
+| [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
+| [`wiki-ingest/outline.py`](wiki-ingest/outline.py) | Write a titles-and-headings outline of a notes folder, grouped by source set. |
+| [`wiki-ingest/set_aside.py`](wiki-ingest/set_aside.py) | Copy generated and template files into a separate folder so they can be reviewed later. |
+| [`wiki-ingest/verify_notes.py`](wiki-ingest/verify_notes.py) | Check that every word and URL in the source files reached a note or an exclusions file. |
+
+`wiki-ingest/compile_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/compile_notes.py topics/small-web-and-indie-web.toml
+uv run scripts/wiki-ingest/compile_notes.py topics/*.toml --raw raw --wiki wiki --exclusions exclusions
+uv run scripts/wiki-ingest/compile_notes.py topics/music-and-listening.toml --force
+```
+
+`wiki-ingest/inventory.py`
+
+```bash
+uv run scripts/wiki-ingest/inventory.py                      # ./raw -> ./inventory
+uv run scripts/wiki-ingest/inventory.py --input raw --output inventory
+uv run scripts/wiki-ingest/inventory.py --threshold 0.9      # stricter near-duplicates
+uv run scripts/wiki-ingest/inventory.py --force              # redo files already inventoried
+```
+
+`wiki-ingest/outline.py`
+
+```bash
+uv run scripts/wiki-ingest/outline.py                       # ./raw + ./inventory/inventory.csv -> ./inventory/outline.md
+uv run scripts/wiki-ingest/outline.py --input raw --inventory inventory/inventory.csv --output inventory
+uv run scripts/wiki-ingest/outline.py --max-headings 12
+```
+
+`wiki-ingest/set_aside.py`
+
+```bash
+uv run scripts/wiki-ingest/set_aside.py topics/set-aside.txt
+uv run scripts/wiki-ingest/set_aside.py topics/set-aside.txt --raw raw --dest excluded-files --exclusions exclusions
+uv run scripts/wiki-ingest/set_aside.py topics/set-aside.txt --force
+```
+
+`wiki-ingest/verify_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/verify_notes.py topics/*.toml
+uv run scripts/wiki-ingest/verify_notes.py topics/music-and-listening.toml --raw raw --wiki wiki --exclusions exclusions
+uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --window 16   # stricter
+```
+
 ## wikimedia
 
 | Script | What it does |
