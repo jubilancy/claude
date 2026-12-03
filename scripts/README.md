@@ -169,6 +169,20 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json
 uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matches
 ```
 
+## rawpixel
+
+| Script | What it does |
+|---|---|
+| [`rawpixel/rawpixel_to_csv.py`](rawpixel/rawpixel_to_csv.py) | copy/pasted Rawpixel search pages (.md) -&gt; timestamped CSVs of image, link, title, license. |
+
+`rawpixel/rawpixel_to_csv.py`
+
+```bash
+uv run scripts/rawpixel/rawpixel_to_csv.py                       # every .md next to the script
+uv run scripts/rawpixel/rawpixel_to_csv.py --input-dir ~/notes   # a different folder
+uv run scripts/rawpixel/rawpixel_to_csv.py --keep-fragment       # leave the #tracking part on links
+```
+
 ## superstock
 
 | Script | What it does |
