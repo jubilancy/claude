@@ -216,7 +216,7 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 
 | Script | What it does |
 |---|---|
-| [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Tumblr post fetcher |
+| [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
 
 `tumblr/fetch_tagged_posts.py`
 
