@@ -41,7 +41,7 @@ COLUMNS = ["source_file", "image_url", "rawpixel_url", "title", "license", "lice
 # [![alt](image)  <any whitespace>  ](link)title-to-end-of-line
 # (the link must be a rawpixel.com/image/ page, so contributor avatars are ignored)
 BLOCK_RE = re.compile(
-    r"\[!\[(?P<alt>.*?)\]\((?P<image>https?://[^)\s]+)\)\s*\]\((?P<link>https?://(?:www\.)?rawpixel\.com/image/[^)\s]+)\)(?P<title>[^\n]*)",
+    r"\[!\[(?P<alt>(?:(?!\]\().)*)\]\((?P<image>https?://[^)\s]+)\)\s*\]\((?P<link>https?://(?:www\.)?rawpixel\.com/image/[^)\s]+)\)(?P<title>[^\n]*)",
     re.S,
 )
 # a markdown link whose text is a license, e.g. [View license](...) / [Free Image from public domain license](...)
