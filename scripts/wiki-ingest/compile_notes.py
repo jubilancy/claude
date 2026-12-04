@@ -29,6 +29,11 @@ What it does:
 - Writes ONE exclusions file per run (exclusions/<timestamp>-<slugs>.md) listing
   every file left out of a note (with its reason) and every stripped
   frontmatter block.
+- With --assign (and optionally --dedupe), also places files that no spec lists:
+  an assignments table maps path patterns to notes (see wiki_assign.py), redundant
+  copies from duplicates.csv are skipped, and page dumps meant for the links CSV
+  are left out. Everything skipped is listed in the exclusions file. A file that no
+  rule matches is an error, so nothing is silently left behind.
 - Updates wiki/index.md (adds missing lines) and appends to wiki/log.md.
 - Skips a note whose output already exists and whose spec is unchanged (spec
   hash stored in the note's frontmatter) BEFORE doing any work; --force redoes it.
@@ -40,6 +45,7 @@ Usage:
     uv run scripts/wiki-ingest/compile_notes.py topics/small-web-and-indie-web.toml
     uv run scripts/wiki-ingest/compile_notes.py topics/*.toml --raw raw --wiki wiki --exclusions exclusions
     uv run scripts/wiki-ingest/compile_notes.py topics/music-and-listening.toml --force
+    uv run scripts/wiki-ingest/compile_notes.py topics/*.toml --assign topics/batch2-assignments.tsv --dedupe inventory-2/duplicates.csv
 
 Spec example:
     slug = "music-and-listening"
@@ -95,13 +101,13 @@ def is_boilerplate_frontmatter(fm: str) -> bool:
 
 
 DOCTYPE_RE = re.compile(r"<!DOCTYPE[^>]*>", re.I)
-RAW_TAGS = ["script", "style", "iframe", "link", "meta", "source", "embed", "object", "form", "input", "button", "svg"]
+from wiki_assign import RAW_TAGS  # noqa: E402  (shared with verify_notes.py)
 
 
 def prepare_html(text: str, stripped: list, path: str) -> str:
     """Make HTML safe to convert without losing anything the converter would drop:
     - the DOCTYPE line is recorded in the exclusions file;
-    - tags the converter ignores (script, iframe, meta...) and URLs in attributes it drops
+    - HTML comments, tags the converter ignores (script, iframe, meta...) and URLs in attributes it drops
       (style, srcset...) are kept in an appendix code block;
     - links with no visible text get their URL as text."""
     from bs4 import BeautifulSoup
@@ -114,6 +120,10 @@ def prepare_html(text: str, stripped: list, path: str) -> str:
     # Both kinds of kept markup go in an appendix at the end, so the visible text keeps its order.
     embedded = [t["data-attrs"] for t in soup.find_all(attrs={"data-attrs": True})]
     kept_markup = []
+    from bs4 import Comment
+    for comment in soup.find_all(string=lambda t: isinstance(t, Comment)):
+        kept_markup.append(f"<!--{comment}-->")
+        comment.extract()
     for tag in soup.find_all(RAW_TAGS):
         if tag.parent is None or any(p.name in RAW_TAGS for p in tag.parents):
             continue  # nested inside a tag that is already kept
@@ -176,7 +186,7 @@ def demote_headings(body: str, floor: int = 4) -> str:
             in_fence = not in_fence
         elif not in_fence and (m := re.match(r"^(#{1,6})\s+(.*)$", ln)):
             level = len(m.group(1)) + shift
-            ln = f"{'#' * level} {m.group(2)}" if level <= 6 else f"**{m.group(2)}**"
+            ln = f"{'#' * min(level, 6)} {m.group(2)}"
         out.append(ln)
     return "\n".join(out)
 
@@ -215,12 +225,7 @@ def build_note(spec: dict, raw: Path, spec_hash: str, today: str, stripped: list
             total = text.count("\n") + 1
             fm, rest = split_frontmatter(text)
             offset = fm.count("\n")
-            if fm and not is_boilerplate_frontmatter(fm):
-                # Real metadata (tags, source, author...) stays in the note, as a yaml block.
-                rest = "```yaml\n" + fm.strip().strip("-").strip("\n") + "\n```\n\n" + rest
-                fm_kept = True
-            else:
-                fm_kept = False
+            fm_kept = bool(fm) and not is_boilerplate_frontmatter(fm)
             if fm and not fm_kept:
                 stripped.append((entry["path"], fm.rstrip()))
             lo, hi = 1 + offset, total
@@ -235,7 +240,11 @@ def build_note(spec: dict, raw: Path, spec_hash: str, today: str, stripped: list
             heading = entry.get("heading") or Path(entry["path"]).stem
             body.append(f"### {heading}\n")
             body.append(f"<!-- source: {entry['path']} lines {lo}-{hi} -->\n")
-            body.append(demote_headings(escape_wikilinks(to_markdown(rest, stripped, entry["path"]))).strip("\n") + "\n")
+            converted = to_markdown(rest, stripped, entry["path"])
+            if fm_kept:
+                # Real metadata (tags, source, author...) stays in the note, as a yaml block.
+                converted = "```yaml\n" + fm.strip().strip("-").strip("\n") + "\n```\n\n" + converted
+            body.append(demote_headings(escape_wikilinks(converted)).strip("\n") + "\n")
     links = ", ".join(f"[[{r}]]" for r in spec.get("related", []))
     head = [
         "---",
@@ -320,6 +329,9 @@ def main() -> int:
     ap.add_argument("--wiki", default="wiki")
     ap.add_argument("--exclusions", default="exclusions")
     ap.add_argument("--force", action="store_true", help="rebuild notes whose spec is unchanged")
+    ap.add_argument("--assign", help="assignments table (pattern | slug | heading) for files not listed in the specs")
+    ap.add_argument("--dedupe", help="duplicates.csv from inventory.py; redundant copies in --new are skipped")
+    ap.add_argument("--new", nargs="+", default=["llm-raw-1", "llm-raw-3"], help="folders under --raw covered by --assign")
     args = ap.parse_args()
 
     started = datetime.now()
@@ -330,13 +342,51 @@ def main() -> int:
     written, skipped_done, skipped_purpose, errors, warnings = [], [], [], [], []
     excluded, stripped, slugs = [], [], []
 
+    expansion, handled = None, set()
+    if args.assign:
+        try:
+            import wiki_assign
+            rules = wiki_assign.load_rules(args.assign)
+            redundant = wiki_assign.load_redundant(args.dedupe, args.new) if args.dedupe else {}
+            expansion = wiki_assign.expand(raw, rules, redundant, args.new)
+            for path, kept, kind, sim in expansion["redundant"]:
+                text = ""
+                if kind == "near":  # near-duplicates may hold lines the kept copy lacks, so keep their text
+                    text = to_markdown(split_frontmatter((raw / path).read_text(encoding="utf-8"))[1], stripped, path).strip("\n")
+                excluded.append(("assigned", path, f"Redundant copy ({kind}, similarity {sim}) of {kept}.", text))
+                skipped_purpose.append((path, f"redundant copy of {kept}"))
+            for path, reason, keep in expansion["excluded"]:
+                text = ""
+                if keep:
+                    text = to_markdown(split_frontmatter((raw / path).read_text(encoding="utf-8"))[1], stripped, path).strip("\n")
+                excluded.append(("assigned", path, reason, text))
+                skipped_purpose.append((path, reason))
+            for path in expansion["csv"]:
+                excluded.append(("assigned", path, "Page dump: its rows are in the links master CSV (links_to_csv.py).", ""))
+                skipped_purpose.append((path, "goes to the links master CSV"))
+            for path in expansion["binary"]:
+                excluded.append(("assigned", path, "Not a text file; not converted.", ""))
+                warnings.append((path, "not a text file; not converted"))
+            for path in expansion["unassigned"]:
+                errors.append((path, "no assignment rule matches this file"))
+        except Exception as exc:
+            errors.append(("(assignments)", f"{type(exc).__name__}: {exc}"))
+
     for spec_path in args.specs:
         slug = Path(spec_path).stem
         try:
             raw_spec = Path(spec_path).read_bytes()
             spec = tomllib.loads(raw_spec.decode("utf-8"))
             slug = spec.get("slug", slug)
-            spec_hash = hashlib.sha256(raw_spec).hexdigest()[:16]
+            handled.add(slug)
+            extra = []
+            if expansion and slug in expansion["by_slug"]:
+                for heading, paths in expansion["by_slug"][slug].items():
+                    extra.append({"heading": heading, "files": [
+                        {"path": pth, "heading": Path(pth).with_suffix("").as_posix().split("/", 1)[1]} for pth in paths]})
+                spec["section"] = list(spec.get("section", [])) + extra
+            sig = raw_spec + repr(extra).encode("utf-8")
+            spec_hash = hashlib.sha256(sig).hexdigest()[:16]
             out = wiki / f"{slug}.md"
             for ex in spec.get("exclude", []):
                 kept = ""
@@ -364,6 +414,11 @@ def main() -> int:
                 f.write(f"\n## [{today}] ingest | {spec['title']}\n\nCompiled {len(sources)} source files into [[{slug}]].\n")
         except Exception as exc:  # one bad spec never stops the run
             errors.append((slug, f"{type(exc).__name__}: {exc}"))
+
+    if expansion:
+        for slug in expansion["by_slug"]:
+            if slug not in handled:
+                errors.append((slug, "the assignments table names this note but no spec for it was given"))
 
     excl_file = "(none written)"
     try:
