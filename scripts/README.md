@@ -300,9 +300,11 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 |---|---|
 | [`wiki-ingest/compile_notes.py`](wiki-ingest/compile_notes.py) | Build Obsidian topic notes from raw files, following a TOML spec. |
 | [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
+| [`wiki-ingest/links_to_csv.py`](wiki-ingest/links_to_csv.py) | Turn link-list page dumps (Markdown) into one master CSV. |
 | [`wiki-ingest/outline.py`](wiki-ingest/outline.py) | Write a titles-and-headings outline of a notes folder, grouped by source set. |
 | [`wiki-ingest/set_aside.py`](wiki-ingest/set_aside.py) | Copy generated and template files into a separate folder so they can be reviewed later. |
 | [`wiki-ingest/verify_notes.py`](wiki-ingest/verify_notes.py) | Check that every word and URL in the source files reached a note or an exclusions file. |
+| [`wiki-ingest/wiki_assign.py`](wiki-ingest/wiki_assign.py) | Shared helper for compile_notes.py and verify_notes.py (imported, not run). |
 
 `wiki-ingest/compile_notes.py`
 
@@ -310,6 +312,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 uv run scripts/wiki-ingest/compile_notes.py topics/small-web-and-indie-web.toml
 uv run scripts/wiki-ingest/compile_notes.py topics/*.toml --raw raw --wiki wiki --exclusions exclusions
 uv run scripts/wiki-ingest/compile_notes.py topics/music-and-listening.toml --force
+uv run scripts/wiki-ingest/compile_notes.py topics/*.toml --assign topics/batch2-assignments.tsv --dedupe inventory-2/duplicates.csv
 ```
 
 `wiki-ingest/inventory.py`
@@ -319,6 +322,14 @@ uv run scripts/wiki-ingest/inventory.py                      # ./raw -> ./invent
 uv run scripts/wiki-ingest/inventory.py --input raw --output inventory
 uv run scripts/wiki-ingest/inventory.py --threshold 0.9      # stricter near-duplicates
 uv run scripts/wiki-ingest/inventory.py --force              # redo files already inventoried
+```
+
+`wiki-ingest/links_to_csv.py`
+
+```bash
+uv run scripts/wiki-ingest/links_to_csv.py --assign topics/batch2-assignments.tsv --raw raw --output data/links-master.csv
+uv run scripts/wiki-ingest/links_to_csv.py --files raw/a.md raw/b.md --output links.csv
+uv run scripts/wiki-ingest/links_to_csv.py --assign topics/batch2-assignments.tsv --force
 ```
 
 `wiki-ingest/outline.py`
@@ -343,6 +354,7 @@ uv run scripts/wiki-ingest/set_aside.py topics/set-aside.txt --force
 uv run scripts/wiki-ingest/verify_notes.py topics/*.toml
 uv run scripts/wiki-ingest/verify_notes.py topics/music-and-listening.toml --raw raw --wiki wiki --exclusions exclusions
 uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --window 16   # stricter
+uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --assign topics/batch2-assignments.tsv --dedupe inventory-2/duplicates.csv --links-csv data/links-master.csv
 ```
 
 ## wikimedia
