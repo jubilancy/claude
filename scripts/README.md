@@ -302,8 +302,10 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 | [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
 | [`wiki-ingest/links_to_csv.py`](wiki-ingest/links_to_csv.py) | Turn link-list page dumps (Markdown) into one master CSV. |
 | [`wiki-ingest/outline.py`](wiki-ingest/outline.py) | Write a titles-and-headings outline of a notes folder, grouped by source set. |
+| [`wiki-ingest/restructure_wiki.py`](wiki-ingest/restructure_wiki.py) | Split the wiki's big notes into one note per source file, file them in topic folders, add full frontmatter. |
 | [`wiki-ingest/set_aside.py`](wiki-ingest/set_aside.py) | Copy generated and template files into a separate folder so they can be reviewed later. |
 | [`wiki-ingest/verify_notes.py`](wiki-ingest/verify_notes.py) | Check that every word and URL in the source files reached a note or an exclusions file. |
+| [`wiki-ingest/verify_restructure.py`](wiki-ingest/verify_restructure.py) | Prove the restructured wiki lost nothing and every note is complete. |
 | [`wiki-ingest/wiki_assign.py`](wiki-ingest/wiki_assign.py) | Shared helper for compile_notes.py and verify_notes.py (imported, not run). |
 
 `wiki-ingest/compile_notes.py`
@@ -340,6 +342,14 @@ uv run scripts/wiki-ingest/outline.py --input raw --inventory inventory/inventor
 uv run scripts/wiki-ingest/outline.py --max-headings 12
 ```
 
+`wiki-ingest/restructure_wiki.py`
+
+```bash
+uv run scripts/wiki-ingest/restructure_wiki.py --old old-wiki --new wiki --map topics/restructure-map.toml --topics topics --assign topics/batch2-assignments.tsv
+uv run scripts/wiki-ingest/restructure_wiki.py --old old-wiki --new wiki --map topics/restructure-map.toml --no-regroup
+uv run scripts/wiki-ingest/restructure_wiki.py --old old-wiki --new wiki --map topics/restructure-map.toml --force
+```
+
 `wiki-ingest/set_aside.py`
 
 ```bash
@@ -355,6 +365,13 @@ uv run scripts/wiki-ingest/verify_notes.py topics/*.toml
 uv run scripts/wiki-ingest/verify_notes.py topics/music-and-listening.toml --raw raw --wiki wiki --exclusions exclusions
 uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --window 16   # stricter
 uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --assign topics/batch2-assignments.tsv --dedupe inventory-2/duplicates.csv --links-csv data/links-master.csv
+```
+
+`wiki-ingest/verify_restructure.py`
+
+```bash
+uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map topics/restructure-map.toml
+uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map topics/restructure-map.toml --vocab data/tag-vocabulary.txt
 ```
 
 ## wikimedia
