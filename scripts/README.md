@@ -355,6 +355,7 @@ uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --window 16   # stricte
 | [`wikimedia/thumb_to_file.py`](wikimedia/thumb_to_file.py) | Wikimedia thumbnail URLs -&gt; File: page URL + original file URL. |
 | [`wikimedia/wiki_info.py`](wikimedia/wiki_info.py) | Wikipedia URLs -&gt; title, url, Wikidata Q-number, AutoDesc description. |
 | [`wikimedia/wiki_to_markdown.py`](wikimedia/wiki_to_markdown.py) | pull full Wikimedia articles into clean, frontmatter-rich Obsidian-safe markdown files. |
+| [`wikimedia/wikidata_candidates.py`](wikimedia/wikidata_candidates.py) | terms -&gt; top Wikidata candidates (Q-id, label, description). |
 | [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
 | [`wikimedia/wp_tags.py`](wikimedia/wp_tags.py) | List every tag on a WordPress site (via its REST API), no posts fetched. |
 
@@ -420,6 +421,13 @@ uv run scripts/wikimedia/wiki_info.py --force               # redo URLs already 
 uv run scripts/wikimedia/wiki_to_markdown.py                  # reads ./urls.txt, writes ./corpus/
 uv run scripts/wikimedia/wiki_to_markdown.py --input other.txt --output out_dir
 uv run scripts/wikimedia/wiki_to_markdown.py --force          # re-download even if file exists
+```
+
+`wikimedia/wikidata_candidates.py`
+
+```bash
+uv run scripts/wikimedia/wikidata_candidates.py terms.txt
+uv run scripts/wikimedia/wikidata_candidates.py terms.txt --output cands.csv --top 5 --force
 ```
 
 `wikimedia/wikitext_split.py`
