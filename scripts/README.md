@@ -24,6 +24,7 @@ uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
 |---|---|
 | [`books/aukro_titles.py`](books/aukro_titles.py) | Aukro.cz listing URLs -&gt; full book titles (from each page's &lt;title&gt;). |
 | [`books/bookmark_titles.py`](books/bookmark_titles.py) | Raindrop bookmark dump (JSON) -&gt; clean list of book titles. |
+| [`books/forgottenbooks_titles.py`](books/forgottenbooks_titles.py) | turn Forgotten Books links into a list of readable book titles |
 | [`books/goodreads_fetch.py`](books/goodreads_fetch.py) | Goodreads list / shelf fetcher |
 
 `books/aukro_titles.py`
@@ -38,6 +39,13 @@ uv run scripts/books/aukro_titles.py urls.txt --output titles.csv --force
 ```bash
 uv run scripts/books/bookmark_titles.py books.json
 uv run scripts/books/bookmark_titles.py books.json --csv titles.csv --txt titles.txt
+```
+
+`books/forgottenbooks_titles.py`
+
+```bash
+uv run scripts/books/forgottenbooks_titles.py library.json                 # -> forgottenbooks-titles.csv + .txt
+uv run scripts/books/forgottenbooks_titles.py urls.txt -o my-books
 ```
 
 `books/goodreads_fetch.py`
