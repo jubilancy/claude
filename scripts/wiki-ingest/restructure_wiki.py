@@ -25,6 +25,8 @@ What it does:
   controlled vocabulary (written to data/tag-vocabulary.txt).
 - Each old note becomes a hub page (area/<old-slug>.md) that keeps its own description,
   caveats and related list and links to its children. Each folder and area gets an index.md.
+- Every page gets `draft: true` (Quartz leaves draft pages out of the published site) unless
+  --published is given. Use publish_notes.py to flip chosen pages to `draft: false`.
 - Skips an old note whose hub already exists in --new BEFORE doing any work (--force redoes).
 - Writes results-log-{timestamp}.txt in the current folder every run, with separate lists for
   written, skipped and errors, plus warnings. The log is written even if every note fails;
@@ -448,6 +450,7 @@ def write_all(args, log):
         lines = ["---"]
         for k, v in fields.items():
             lines.append(f"{k}: {qlist(v) if isinstance(v, list) else (q(v) if isinstance(v, str) else v)}")
+        lines.append(f"draft: {'true' if args.draft else 'false'}")
         lines.append("---")
         return "\n".join(lines)
 
@@ -587,7 +590,7 @@ def write_all(args, log):
                   "info": "Use when you want to browse this area.", "category": "index", "tags": ["index", area], "concepts": [],
                   "date generated": today, "date": today, "source-set": "batch-1+batch-2", "sources": [], "aliases": [], "related": [], "word-count": len(hubs)}
         write_note(area, "index", fields, "\n".join(body))
-    root = [f"---\ntitle: \"Index\"\nupdated: {today}\n---", "", "# Index", "", "Catalog of every area, hub page and folder. Updated on every ingest.", ""]
+    root = [f"---\ntitle: \"Index\"\nupdated: {today}\ndraft: {'true' if args.draft else 'false'}\n---", "", "# Index", "", "Catalog of every area, hub page and folder. Updated on every ingest.", ""]
     for area in sorted(area_hubs):
         root += [f"## {area.replace('-', ' ').capitalize()}", ""] + [f"- [[{s}|{t}]]: {fm_value(parsed[s][0], 'description').strip(chr(34))}" for s, t in sorted(area_hubs[area])] + [""]
     (new_dir / "index.md").write_text("\n".join(root), encoding="utf-8")
@@ -628,6 +631,7 @@ def main() -> int:
     ap.add_argument("--tiny", type=int, default=300, help="words; files this small are collected into short-notes pages")
     ap.add_argument("--min-folder", type=int, default=3, help="topic folders with fewer pages than this are folded into a sibling folder")
     ap.add_argument("--no-regroup", dest="regroup", action="store_false")
+    ap.add_argument("--published", dest="draft", action="store_false", help="write draft: false instead of the default draft: true")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     started = datetime.now()

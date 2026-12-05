@@ -11,7 +11,7 @@ What it does:
   intros, descriptions, caveats and related lists) must appear in the new notes at least as many
   times. Heading marks (#) and surrounding spaces are ignored, because headings are re-levelled
   and items are regrouped. Any line that is missing is listed.
-- Frontmatter check on every new note: the 13 required fields are present, the category is in
+- Frontmatter check on every new note: the 14 required fields are present, the category is in
   the allowed list, every tag is in the controlled vocabulary (--vocab), title, description and
   info are not empty, word-count is a number, and notes (not hubs or indexes) have sources.
 - Filenames: every note name (without the folder) is unique across the tree.
@@ -38,7 +38,7 @@ from pathlib import Path
 import restructure_wiki as rw
 
 REQUIRED = ["title", "description", "info", "category", "tags", "concepts", "date generated", "date",
-            "source-set", "sources", "aliases", "related", "word-count"]
+            "source-set", "sources", "aliases", "related", "word-count", "draft"]
 WIKILINK_RE = re.compile(r"(?<!\\)\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 
 
