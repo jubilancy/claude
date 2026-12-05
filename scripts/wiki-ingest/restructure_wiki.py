@@ -17,7 +17,9 @@ What it does:
   is changed or dropped. Files that already have headings or labels are left as they are.
 - Files over 15,000 words are split at their existing headings into parts of about that size,
   kept in order, never regrouped.
-- Files of 150 words or fewer are collected into one "short notes" note per topic folder.
+- Files of 300 words or fewer (--tiny) are collected into "short notes" pages, one per section.
+- Topic folders with fewer than 3 pages (--min-folder) are folded into the largest folder of the
+  same old note, so there are no folders of one or two notes.
 - Frontmatter on every note: title, description, info, category, tags, concepts,
   date generated, date, source-set, sources, aliases, related, word-count. Tags come from a
   controlled vocabulary (written to data/tag-vocabulary.txt).
@@ -384,6 +386,18 @@ def build(args, log):
                 plan.append({"kind": "single", "note": slug, "section": sec["heading"], "folder": folder, "unit": u, "words": n})
             if tinies:
                 plan.append({"kind": "short", "note": slug, "section": sec["heading"], "folder": folder, "units": tinies})
+    # fold small folders into the largest folder of the same old note
+    counts = collections.defaultdict(collections.Counter)
+    for it in plan:
+        counts[it["note"]][it["folder"]] += 1
+    for note, c in counts.items():
+        big = [f for f, n in c.items() if n >= args.min_folder]
+        if not big:
+            continue
+        target = max(big, key=lambda f: c[f])
+        for it in plan:
+            if it["note"] == note and c[it["folder"]] < args.min_folder:
+                it["folder"] = target
     return cfg, parsed, plan, today, tag_use
 
 
@@ -470,7 +484,7 @@ def write_all(args, log):
                 body = "\n\n".join(parts)
                 n = words(body)
                 fields = {
-                    "title": title, "description": f"{len(units)} short notes of 150 words or fewer from {sec_name}.",
+                    "title": title, "description": f"{len(units)} short notes of {args.tiny} words or fewer from {sec_name}.",
                     "info": "Use when you want the small notes that did not need a page of their own.",
                     "category": "reference", "tags": tags_for(note, section, title, "", "reference"), "concepts": concepts[:8],
                     "date generated": today, "date": today,
@@ -611,7 +625,8 @@ def main() -> int:
     ap.add_argument("--topics", default="topics", help="folder with the specs the old notes were compiled from")
     ap.add_argument("--assign", default="topics/batch2-assignments.tsv", help="assignments table used for the old notes")
     ap.add_argument("--threshold", type=int, default=15000, help="words; larger files are split, not regrouped")
-    ap.add_argument("--tiny", type=int, default=150, help="words; files this small are collected into short-notes pages")
+    ap.add_argument("--tiny", type=int, default=300, help="words; files this small are collected into short-notes pages")
+    ap.add_argument("--min-folder", type=int, default=3, help="topic folders with fewer pages than this are folded into a sibling folder")
     ap.add_argument("--no-regroup", dest="regroup", action="store_false")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
