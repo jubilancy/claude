@@ -298,6 +298,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 
 | Script | What it does |
 |---|---|
+| [`wiki-ingest/clean_notes.py`](wiki-ingest/clean_notes.py) | Dedupe, tidy and re-describe the pages of the wiki, logging everything it takes out. |
 | [`wiki-ingest/compile_notes.py`](wiki-ingest/compile_notes.py) | Build Obsidian topic notes from raw files, following a TOML spec. |
 | [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
 | [`wiki-ingest/links_to_csv.py`](wiki-ingest/links_to_csv.py) | Turn link-list page dumps (Markdown) into one master CSV. |
@@ -306,9 +307,17 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 | [`wiki-ingest/restructure_wiki.py`](wiki-ingest/restructure_wiki.py) | Split the wiki's big notes into one note per source file, file them in topic folders, add full frontmatter. |
 | [`wiki-ingest/set_aside.py`](wiki-ingest/set_aside.py) | Copy generated and template files into a separate folder so they can be reviewed later. |
 | [`wiki-ingest/sync_to_quartz.py`](wiki-ingest/sync_to_quartz.py) | Copy the wiki's markdown into a Quartz site's content folder. |
+| [`wiki-ingest/verify_cleanup.py`](wiki-ingest/verify_cleanup.py) | Prove clean_notes.py lost nothing and left every page well formed. |
 | [`wiki-ingest/verify_notes.py`](wiki-ingest/verify_notes.py) | Check that every word and URL in the source files reached a note or an exclusions file. |
 | [`wiki-ingest/verify_restructure.py`](wiki-ingest/verify_restructure.py) | Prove the restructured wiki lost nothing and every note is complete. |
 | [`wiki-ingest/wiki_assign.py`](wiki-ingest/wiki_assign.py) | Shared helper for compile_notes.py and verify_notes.py (imported, not run). |
+
+`wiki-ingest/clean_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/clean_notes.py --wiki wiki --exclusions exclusions
+uv run scripts/wiki-ingest/clean_notes.py --wiki wiki --exclusions exclusions --dry-run
+```
 
 `wiki-ingest/compile_notes.py`
 
@@ -376,6 +385,13 @@ uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-sit
 uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-site --prune
 uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-site --include-drafts
 uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-site --content content --force
+```
+
+`wiki-ingest/verify_cleanup.py`
+
+```bash
+git archive main wiki | tar -x -C /tmp/old      # the wiki before the cleanup
+uv run scripts/wiki-ingest/verify_cleanup.py --old /tmp/old/wiki --new wiki --exclusions exclusions/cleanup-2026-12-06.md
 ```
 
 `wiki-ingest/verify_notes.py`
