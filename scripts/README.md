@@ -303,6 +303,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 | [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
 | [`wiki-ingest/links_to_csv.py`](wiki-ingest/links_to_csv.py) | Turn link-list page dumps (Markdown) into one master CSV. |
 | [`wiki-ingest/outline.py`](wiki-ingest/outline.py) | Write a titles-and-headings outline of a notes folder, grouped by source set. |
+| [`wiki-ingest/polish_notes.py`](wiki-ingest/polish_notes.py) | Second tidy-up of the wiki pages: leftover HTML, ASCII art, thin descriptions, private strings. |
 | [`wiki-ingest/publish_notes.py`](wiki-ingest/publish_notes.py) | Flip pages between draft: true (hidden from the Quartz site) and draft: false (published). |
 | [`wiki-ingest/restructure_wiki.py`](wiki-ingest/restructure_wiki.py) | Split the wiki's big notes into one note per source file, file them in topic folders, add full frontmatter. |
 | [`wiki-ingest/set_aside.py`](wiki-ingest/set_aside.py) | Copy generated and template files into a separate folder so they can be reviewed later. |
@@ -351,6 +352,13 @@ uv run scripts/wiki-ingest/links_to_csv.py --assign topics/batch2-assignments.ts
 uv run scripts/wiki-ingest/outline.py                       # ./raw + ./inventory/inventory.csv -> ./inventory/outline.md
 uv run scripts/wiki-ingest/outline.py --input raw --inventory inventory/inventory.csv --output inventory
 uv run scripts/wiki-ingest/outline.py --max-headings 12
+```
+
+`wiki-ingest/polish_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/polish_notes.py --wiki wiki --exclusions exclusions --redact-email a@example.com --redact-email b@example.com
+uv run scripts/wiki-ingest/polish_notes.py --wiki wiki --exclusions exclusions --dry-run
 ```
 
 `wiki-ingest/publish_notes.py`
