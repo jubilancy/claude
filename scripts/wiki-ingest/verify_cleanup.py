@@ -31,6 +31,7 @@ Usage:
 """
 
 import argparse
+import html
 import collections
 import json
 import re
@@ -55,6 +56,28 @@ def load(root: Path) -> dict[str, Page]:
             out[rel] = Page(p, p.read_text(encoding="utf-8"))
         except Exception:
             out[rel] = None
+    return out
+
+
+def tokens(text: str) -> collections.Counter:
+    """Words, URLs and alt texts of a page, ignoring markup (same rule as polish_notes.py)."""
+    text = html.unescape(text)
+    attrs = re.findall(r"""(?:href|src|alt)\s*=\s*["']([^"']*)["']""", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"!?\[([^\]]*)\]\(([^)\s]*)[^)]*\)", lambda m: f" {m.group(1)} {m.group(2)} ", text)
+    text = text + " " + " ".join(attrs)
+    return collections.Counter(re.findall(r"\w+", text.replace("\\", "").lower()))
+
+
+def parse_html_pages(path: Path) -> set:
+    out, section = set(), None
+    for ln in path.read_text(encoding="utf-8").split("\n"):
+        if ln.startswith("## "):
+            section = ln[3:].strip()
+        elif section == "HTML converted":
+            m = re.match(r"^- `(.+)`$", ln)
+            if m:
+                out.add(m.group(1))
     return out
 
 
@@ -120,6 +143,7 @@ def main() -> int:
         per_page = {strip(k): v for k, v in per_page.items()}
         per_removed = {strip(k): v for k, v in per_removed.items()}
         idx = {strip(k): v for k, v in idx.items()}
+        html_pages = {strip(k) for k in parse_html_pages(Path(args.exclusions))}
 
         redirect = {Path(k).stem: Path(v).stem for k, v in removed.items()}
         new_sources = {s for pg in new.values() if pg for s in pg.fm.get("sources", [])}
@@ -135,7 +159,12 @@ def main() -> int:
                 if rel in new and new[rel] is not None:
                     have = collections.Counter(body_lines(new[rel]))
                     ex = per_page.get(rel, collections.Counter())
-                    miss = [(l, c - have.get(l, 0) - ex.get(l, 0)) for l, c in lines.items() if have.get(l, 0) + ex.get(l, 0) < c]
+                    if rel in html_pages:  # html was converted to markdown: compare words, URLs and alt texts instead of lines
+                        want = tokens("\n".join(l for l in pg.body.split("\n") if nl(l) not in ex))
+                        got = tokens(new[rel].body)
+                        miss = [(f"[token] {t}", c - got.get(t, 0)) for t, c in want.items() if got.get(t, 0) < c]
+                    else:
+                        miss = [(l, c - have.get(l, 0) - ex.get(l, 0)) for l, c in lines.items() if have.get(l, 0) + ex.get(l, 0) < c]
                     kept_n += 1
                 elif rel in removed:
                     keeper = new.get(removed[rel])
