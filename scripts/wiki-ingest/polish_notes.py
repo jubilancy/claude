@@ -11,7 +11,7 @@ What it does, page by page (code blocks are never touched, except ```yaml metada
    page are removed; a heading that is only a file name ("### brain-dump.md") on a "short notes" page loses
    the ".md".
 2. Private strings: email addresses given with --redact-email and URL access tokens (`?token=...`,
-   `&access_token=...`) are replaced with "(removed)".
+   `&access_token=...`) are replaced with "(removed)". Escaped Obsidian links (`\[\[Note|label\]\]`) become plain text (`label`).
 3. HTML written as plain markdown: `<table>` blocks become GFM tables, `<a href>` becomes `[text](url)`,
    `<img>` becomes `![alt](src)`, `<b>`/`<strong>`/`<i>`/`<em>` become `**`/`*`, `<li>` lines become `- ` items,
    `<br>` outside a table becomes a markdown line break. Lines that look like code, svg, iframes, script
@@ -43,6 +43,7 @@ from clean_notes import HEADING, SOURCE_COMMENT, Page, fence_states, plain, word
 
 TOKEN_RE = re.compile(r"(?i)([?&](?:access_token|token|api_key|apikey|auth|sig|signature|key)=)[A-Za-z0-9_\-%.]{20,}")
 CODE_LIKE = re.compile(r"(\$\{|innerHTML|=>|\bfunction\b|;\s*$|\bvar\b|\bconst\b|\blet\b|document\.|<svg|<iframe|<script|<style|</script|</style)")
+ESCAPED_WIKILINK = re.compile(r"\\\[\\\[(.+?)\\\]\\\](?!\()")
 INLINE_CODE = re.compile(r"(`+)(.+?)\1")
 
 
@@ -281,7 +282,7 @@ def main() -> int:
                     k += 1
                 pg.body = "\n".join(out)
 
-                # 2. private strings
+                # 2. private strings; escaped wikilinks
                 states, _ = fence_states(pg.body.split("\n"))
                 new_lines = []
                 for ln, code in states:
@@ -291,6 +292,13 @@ def main() -> int:
                     new = TOKEN_RE.sub(r"\1(removed)", new)
                     if new != ln:
                         notes.append(("private email address or access token replaced with (removed)", ln))
+                    if not code and "\\[\\[" in new:
+                        masked, saved = mask_code(new)
+                        plain_link = ESCAPED_WIKILINK.sub(lambda m: re.split(r"\\?\|", m.group(1))[-1].strip() or m.group(1), masked)
+                        unlinked = unmask(plain_link, saved)
+                        if unlinked != new:
+                            notes.append(("escaped Obsidian link to a note outside the wiki turned into plain text", ln))
+                            new = unlinked
                     new_lines.append(new)
                 pg.body = "\n".join(new_lines)
 
