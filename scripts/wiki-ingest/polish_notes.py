@@ -7,7 +7,7 @@
 polish_notes.py - Second tidy-up of the wiki pages: leftover HTML, ASCII art, thin descriptions, private strings.
 
 What it does, page by page (code blocks are never touched, except ```yaml metadata blocks):
-1. Metadata blocks from exported notes (`---` or ```yaml blocks with created_at / updated_at lines) left in the middle of a
+1. Metadata blocks from exported notes (`---` blocks with created_at, or ```yaml blocks of the note's own frontmatter) left in the middle of a
    page are removed; a heading that is only a file name ("### brain-dump.md") on a "short notes" page loses
    the ".md".
 2. Private strings: email addresses given with --redact-email and URL access tokens (`?token=...`,
@@ -233,16 +233,26 @@ def main() -> int:
                 notes: list[tuple[str, str]] = []
                 lines = pg.body.split("\n")
 
-                # 1a. metadata written as a ```yaml block (title / created_at / updated_at / tags)
+                # 1a. the exported note's own frontmatter, written as a ```yaml block right after the source comment.
+                # Housekeeping keys (title, tags, ...) are logged in the exclusions file; keys that carry information
+                # (author, source, published, ...) are kept as a short bullet list.
                 pre, k = [], 0
                 while k < len(lines):
                     if re.match(r"^```ya?ml\s*$", lines[k]):
                         end = next((j for j in range(k + 1, min(len(lines), k + 40)) if lines[j].strip() == "```"), None)
                         inner = lines[k + 1:end] if end else []
-                        if end and any(l.startswith("created_at:") for l in inner) and any(l.startswith("updated_at:") for l in inner) \
-                                and all(re.match(r"^([\w -]+:.*|\s+- .*)$", l) for l in inner):
+                        if end and inner and re.match(r"^(title|tags|aliases|description|date|created|updated|author|source|published|category|type)\s*:", inner[0]) \
+                                and all(re.match(r"^([\w -]+:.*|\s+- .*|\s*)$", l) for l in inner):
                             for l in lines[k:end + 1]:
                                 notes.append(("embedded metadata block from the exported note", l))
+                            keep = []
+                            for l in inner:
+                                m = re.match(r"^(author|source|published|url|link|from)\s*:\s*(\S.*)$", l)
+                                if m:
+                                    keep.append(f"- **{m.group(1)}:** {m.group(2).strip()}")
+                            if keep:
+                                pre.extend(keep + [""])
+                                notes.append(("kept as a bullet list (information from the exported note's metadata)", "; ".join(keep)))
                             k = end + 1
                             continue
                     pre.append(lines[k])
@@ -286,7 +296,7 @@ def main() -> int:
 
                 # 3. html
                 converted = convert_html(pg.body)
-                if converted != pg.body:
+                if re.sub(r"\s+", "", converted) != re.sub(r"\s+", "", pg.body):
                     old_t, new_t = tokens(pg.body), tokens(converted)
                     short = sum(((old_t - new_t)).values())
                     if short:
