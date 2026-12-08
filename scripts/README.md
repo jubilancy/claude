@@ -253,6 +253,7 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 | Script | What it does |
 |---|---|
 | [`web/fetch_urls.py`](web/fetch_urls.py) | all-in-one polite scraper |
+| [`web/fetch_urls_auto.py`](web/fetch_urls_auto.py) | save each URL as Markdown; plain HTTP first, headless Chromium when blocked or JS-rendered. |
 | [`web/flickr_sort.py`](web/flickr_sort.py) | sort a list of Flickr URLs by type into a markdown file |
 | [`web/shopify_collection_products.py`](web/shopify_collection_products.py) | For each Shopify collection URL, list its products with title and image URLs. |
 | [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
@@ -262,6 +263,15 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 
 ```bash
 uv run scripts/web/fetch_urls.py [urls.txt] [output_dir] [options]
+```
+
+`web/fetch_urls_auto.py`
+
+```bash
+uv run scripts/web/fetch_urls_auto.py                          # urls.txt -> ./output
+uv run scripts/web/fetch_urls_auto.py urls.txt award-book-list
+uv run scripts/web/fetch_urls_auto.py urls.txt out --js        # always use the browser
+uv run scripts/web/fetch_urls_auto.py urls.txt out --force     # redo existing files
 ```
 
 `web/flickr_sort.py`
