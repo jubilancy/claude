@@ -16,6 +16,8 @@ What it does:
 - Rewrites every URL in HTML, inline styles, <style> blocks and CSS files to relative paths, so the
   copy opens straight from disk (file://) or any static host. External CDN files are stored under
   _external/<host>/.
+- Captures web-component sites (open shadow roots, e.g. Cargo 3 galleries) as declarative shadow DOM, and
+  finds links inside shadow roots.
 - Strips scripts by default (the saved page is the final rendered DOM, so scripts would only
   re-run against dead APIs); --keep-scripts leaves them in. Removes integrity/<base> attributes,
   which break a copy. Blocks common analytics/tracker hosts (--keep-trackers to allow).
@@ -81,6 +83,38 @@ SCROLL_JS = """async () => {
     }, 120);
     setTimeout(() => { clearInterval(t); res(); }, 25000);
   });
+}"""
+
+# page.content() drops open shadow roots, so web-component sites (Cargo 3 galleries) lose their content.
+# This writes each shadow root back into the DOM as a <template shadowrootmode="open"> (declarative shadow DOM),
+# deepest hosts first, so the saved page shows it without any JavaScript.
+FLATTEN_SHADOW_JS = """() => {
+  const hosts = [];
+  (function walk(root) {
+    root.querySelectorAll('*').forEach(el => {
+      if (el.shadowRoot) { walk(el.shadowRoot); hosts.push(el); }
+    });
+  })(document);
+  hosts.forEach(el => {
+    const sr = el.shadowRoot;
+    const t = document.createElement('template');
+    t.setAttribute('shadowrootmode', sr.mode);
+    let css = '';
+    for (const sheet of sr.adoptedStyleSheets || []) {
+      try { css += [...sheet.cssRules].map(r => r.cssText).join('\\n'); } catch (e) {}
+    }
+    t.innerHTML = (css ? '<style>' + css + '</style>' : '') + sr.innerHTML;
+    el.prepend(t);
+  });
+  return hosts.length;
+}"""
+LINKS_JS = """() => {
+  const out = [];
+  (function walk(root) {
+    root.querySelectorAll('a[href]').forEach(a => out.push(a.href));
+    root.querySelectorAll('*').forEach(el => { if (el.shadowRoot) walk(el.shadowRoot); });
+  })(document);
+  return out;
 }"""
 
 
@@ -149,8 +183,9 @@ class Mirror:
         self.skipped_purpose: list[tuple[str, str]] = []
         self.errors: list[tuple[str, str]] = []
         self.warnings: list[tuple[str, str]] = []
+        self.unmapped: dict[str, set] = {}   # page url -> internal links left absolute (not crawled)
         self.ctx = None
-        self.asset_sem = asyncio.Semaphore(8)
+        self.asset_sem = asyncio.Semaphore(4)
 
     # ---- state ----
     def load_state(self):
@@ -271,8 +306,10 @@ class Mirror:
             await page.wait_for_load_state("networkidle", timeout=10000)
         except Exception:  # noqa: BLE001
             pass
+        links = await page.evaluate(LINKS_JS)
+        if not self.args.keep_scripts:
+            await page.evaluate(FLATTEN_SHADOW_JS)
         html = await page.content()
-        links = await page.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href)")
         final = clean_url(page.url)
         await asyncio.gather(*pending, return_exceptions=True)
         return resp, html, links, final
@@ -464,7 +501,7 @@ class Mirror:
             elif absu in self.assets:
                 target = self.assets[absu]
             elif self.is_site(absu):
-                self.warnings.append((page_url, f"internal link not mirrored, left as absolute: {absu}"))
+                self.unmapped.setdefault(page_url, set()).add(absu)
         else:
             target = self.assets.get(absu)
         if not target:
@@ -513,6 +550,11 @@ class Mirror:
             if orig.exists():
                 css = orig.read_text(encoding="utf-8", errors="replace")
                 (self.out / rel).write_text(self.rewrite_css(css, url, rel), encoding="utf-8")
+
+    def summarize_unmapped(self):
+        for page_url, links in self.unmapped.items():
+            sample = ", ".join(sorted(links)[:3])
+            self.warnings.append((page_url, f"{len(links)} internal links not mirrored (over --max-pages/--depth), left absolute, e.g. {sample}"))
 
     def verify(self):
         """Every relative reference in the output must exist; absolute asset URLs mean something was not localized."""
@@ -630,6 +672,7 @@ def main() -> int:
         m.out.mkdir(parents=True, exist_ok=True)
         asyncio.run(run(args, m))
         m.rewrite_pages()
+        m.summarize_unmapped()
         m.verify()
         if not args.no_zip:
             zip_path = m.make_zip()
