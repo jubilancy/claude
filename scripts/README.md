@@ -78,15 +78,16 @@ node scripts/claude-project-exporter/ui-smoke.js [screenshot.png]
 
 | Script | What it does |
 |---|---|
-| [`convert/convert_data.py`](convert/convert_data.py) | convert files between JSON, XML and CSV (any direction). |
+| [`convert/convert_data.py`](convert/convert_data.py) | convert every JSON/XML/CSV file in a folder to one target format, streaming so large files work. |
 
 `convert/convert_data.py`
 
 ```bash
-uv run scripts/convert/convert_data.py data.json --to csv
-uv run scripts/convert/convert_data.py data.xml --to json
-uv run scripts/convert/convert_data.py *.csv --to xml --outdir converted
-uv run scripts/convert/convert_data.py data.json --to xml --force
+uv run convert_data.py json              # every .xml/.csv in this folder -> .json
+uv run convert_data.py csv               # every .json/.xml in this folder -> .csv
+uv run convert_data.py xml --dir data    # convert the files in ./data instead
+uv run convert_data.py json --outdir out # write into ./out
+uv run convert_data.py json --force      # overwrite existing outputs
 ```
 
 ## cosmos
