@@ -391,19 +391,21 @@ class Mirror:
             await self.enqueue(u, 1, queue)
 
         async def worker():
-            page = await self.ctx.new_page()
             while True:
                 url, depth = await queue.get()
+                page = None
                 try:
+                    # a fresh page per URL: listeners and cached response bodies are freed when it closes
+                    page = await self.ctx.new_page()
                     await self.process_page(page, url, depth, queue)
                 except Exception as e:  # noqa: BLE001
                     self.errors.append((url, repr(e)))
-                    try:
-                        await page.close()
-                    except Exception:  # noqa: BLE001
-                        pass
-                    page = await self.ctx.new_page()
                 finally:
+                    if page is not None:
+                        try:
+                            await page.close()
+                        except Exception:  # noqa: BLE001
+                            pass
                     queue.task_done()
 
         workers = [asyncio.create_task(worker()) for _ in range(self.args.concurrency)]
