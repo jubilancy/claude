@@ -322,6 +322,7 @@ uv run scripts/web/site_export.py https://example.cargo.site --output my-site
 uv run scripts/web/site_export.py https://example.cargo.site --max-pages 50 --depth 3
 uv run scripts/web/site_export.py https://example.cargo.site --keep-scripts
 uv run scripts/web/site_export.py https://example.cargo.site --no-zip --force
+uv run scripts/web/site_export.py https://example.cargo.site -o my-site --offline   # package a stopped run, no network
 uv run python -m http.server -d my-site 8000      # preview the copy
 ```
 

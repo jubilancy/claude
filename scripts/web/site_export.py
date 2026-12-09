@@ -23,6 +23,7 @@ What it does:
   which break a copy. Blocks common analytics/tracker hosts (--keep-trackers to allow).
 - Verifies the finished copy: every relative reference must exist on disk; unlocalized
   asset URLs and unmapped internal links are reported as warnings.
+- --offline packages whatever a stopped run already saved, without touching the network.
 - Resumable: pages and assets already in the output are skipped (--force to redo). State lives in
   <output>/.mirror-state/ and is left out of the ZIP.
 - Retries on 429/503, limits concurrency, polite --delay between pages.
@@ -37,6 +38,7 @@ Usage:
     uv run scripts/web/site_export.py https://example.cargo.site --max-pages 50 --depth 3
     uv run scripts/web/site_export.py https://example.cargo.site --keep-scripts
     uv run scripts/web/site_export.py https://example.cargo.site --no-zip --force
+    uv run scripts/web/site_export.py https://example.cargo.site -o my-site --offline   # package a stopped run, no network
     uv run python -m http.server -d my-site 8000      # preview the copy
 """
 
@@ -657,6 +659,8 @@ def main() -> int:
     ap.add_argument("--keep-trackers", action="store_true", help="do not block analytics/tracker hosts")
     ap.add_argument("--no-zip", action="store_true")
     ap.add_argument("--force", action="store_true", help="redo pages/assets already in the output")
+    ap.add_argument("--offline", action="store_true",
+                    help="no network: rewrite, verify and ZIP what is already saved in the output folder")
     ap.add_argument("--chrome-path", help="path to a Chromium executable")
     args = ap.parse_args()
     if "://" not in args.url:
@@ -672,7 +676,10 @@ def main() -> int:
         if args.force and m.out.exists():
             shutil.rmtree(m.out)
         m.out.mkdir(parents=True, exist_ok=True)
-        asyncio.run(run(args, m))
+        if args.offline:
+            m.load_state()
+        else:
+            asyncio.run(run(args, m))
         m.rewrite_pages()
         m.summarize_unmapped()
         m.verify()
