@@ -448,6 +448,7 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 
 | Script | What it does |
 |---|---|
+| [`wikimedia/commons_category_to_json.py`](wikimedia/commons_category_to_json.py) | Wikimedia Commons category (and its sub-categories) -&gt; one nested JSON file + results log. |
 | [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
@@ -457,6 +458,15 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 | [`wikimedia/wikidata_candidates.py`](wikimedia/wikidata_candidates.py) | terms -&gt; top Wikidata candidates (Q-id, label, description). |
 | [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
 | [`wikimedia/wp_tags.py`](wikimedia/wp_tags.py) | List every tag on a WordPress site (via its REST API), no posts fetched. |
+
+`wikimedia/commons_category_to_json.py`
+
+```bash
+uv run scripts/wikimedia/commons_category_to_json.py "https://commons.wikimedia.org/wiki/Category:Endpieces_(book_illustration)"
+uv run scripts/wikimedia/commons_category_to_json.py "Category:Endpieces (book illustration)" --output out/
+uv run scripts/wikimedia/commons_category_to_json.py URL --depth 0      # this category only, no sub-categories
+uv run scripts/wikimedia/commons_category_to_json.py URL --no-meta      # titles/urls only, skip descriptions/licences
+```
 
 `wikimedia/commons_search.py`
 
