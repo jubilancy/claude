@@ -79,6 +79,7 @@ node scripts/claude-project-exporter/ui-smoke.js [screenshot.png]
 | Script | What it does |
 |---|---|
 | [`convert/convert_data.py`](convert/convert_data.py) | convert every JSON/XML/CSV file in a folder to one target format, streaming so large files work. |
+| [`convert/quotes_unpivot.py`](convert/quotes_unpivot.py) | Wide quotes CSV (quote/N/type, langcode, language, text ...) -&gt; long CSV, one quote per row. |
 
 `convert/convert_data.py`
 
@@ -88,6 +89,14 @@ uv run convert_data.py csv               # every .json/.xml in this folder -> .c
 uv run convert_data.py xml --dir data    # convert the files in ./data instead
 uv run convert_data.py json --outdir out # write into ./out
 uv run convert_data.py json --force      # overwrite existing outputs
+```
+
+`convert/quotes_unpivot.py`
+
+```bash
+uv run scripts/convert/quotes_unpivot.py worktoquotes_small.csv
+uv run scripts/convert/quotes_unpivot.py in.csv --output quotes.csv
+uv run scripts/convert/quotes_unpivot.py in.csv --keep-workcode
 ```
 
 ## cosmos
