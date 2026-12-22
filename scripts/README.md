@@ -140,6 +140,27 @@ uv run scripts/glam/awesome_verify.py --seeds my-seeds.txt --output awesome/glam
 uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM Tools"
 ```
 
+## images
+
+| Script | What it does |
+|---|---|
+| [`images/cut.py`](images/cut.py) | cut one subject out of an image (copied from gwengo/open-collage, MIT) |
+| [`images/cutouts.py`](images/cutouts.py) | transparent PNG cutouts for the images in a Flickr metadata CSV or a folder |
+
+`images/cut.py`
+
+```bash
+uv run --with pillow --with numpy --with scipy scripts/images/cut.py SOURCE.jpg OUT.png --method flood
+```
+
+`images/cutouts.py`
+
+```bash
+uv run scripts/images/cutouts.py photos.csv                 # writes ./cutouts/
+uv run scripts/images/cutouts.py photos.csv --limit 5       # try a few first
+uv run scripts/images/cutouts.py folder -o out --method flood
+```
+
 ## raindrop
 
 | Script | What it does |
