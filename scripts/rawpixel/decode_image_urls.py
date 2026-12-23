@@ -47,7 +47,9 @@ def decode_url(url):
     for i, part in enumerate(pieces.path.split("/")):
         found = decode_part(part)
         if found:
-            parts.append(found[0] + found[1])
+            text, ext = found
+            # the decoded path often already ends with the same extension
+            parts.append(text if text.lower().endswith(ext.lower()) else text + ext)
             notes.append(f"part {i} decoded")
         else:
             parts.append(part)

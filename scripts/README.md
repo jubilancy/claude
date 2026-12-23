@@ -199,6 +199,8 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 |---|---|
 | [`rawpixel/decode_image_urls.py`](rawpixel/decode_image_urls.py) | images.rawpixel.com URLs in any text file -&gt; CSV with base64 path parts decoded. |
 | [`rawpixel/rawpixel_to_csv.py`](rawpixel/rawpixel_to_csv.py) | copy/pasted Rawpixel search pages (.md) -&gt; timestamped CSVs of image, link, title, license. |
+| [`rawpixel/rp-downloader.py`](rawpixel/rp-downloader.py) | export Rawpixel image metadata to a CSV (no images are downloaded). |
+| [`rawpixel/setup-cookie.py`](rawpixel/setup-cookie.py) | log in to Rawpixel in a browser window and save the session cookie to .env. |
 
 `rawpixel/decode_image_urls.py`
 
@@ -213,6 +215,19 @@ uv run scripts/rawpixel/decode_image_urls.py a.md b.csv --output decoded.csv
 uv run scripts/rawpixel/rawpixel_to_csv.py                       # every .md next to the script
 uv run scripts/rawpixel/rawpixel_to_csv.py --input-dir ~/notes   # a different folder
 uv run scripts/rawpixel/rawpixel_to_csv.py --keep-fragment       # leave the #tracking part on links
+```
+
+`rawpixel/rp-downloader.py`
+
+```bash
+uv run scripts/rawpixel/rp-downloader.py
+uv run scripts/rawpixel/rp-downloader.py --urls my-urls.txt --headless
+```
+
+`rawpixel/setup-cookie.py`
+
+```bash
+uv run scripts/rawpixel/setup-cookie.py
 ```
 
 ## superstock
