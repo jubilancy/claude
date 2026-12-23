@@ -16,6 +16,7 @@ What it does:
 
 Usage:
     uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-types.csv
+    uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --matches matches.csv
 """
 
 import argparse
@@ -32,7 +33,7 @@ LOC = "{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
 WORDS = ["png", "mockup", "photo", "illustration", "vector", "psd", "public-domain"]
 
 
-def count(url):
+def count(url, matches):
     """Return (total links, {word: hits}, png public-domain links) for one sitemap."""
     req = ur.Request(url, headers={"User-Agent": USER_AGENT})
     hits = dict.fromkeys(WORDS + ["other"], 0)
@@ -46,7 +47,9 @@ def count(url):
                 for w in found or ["other"]:
                     hits[w] += 1
                 total += 1
-                both += "png" in found and "public-domain" in found
+                if "png" in found and "public-domain" in found:
+                    both += 1
+                    matches.append((el.text.strip(), url))
             el.clear()
     return total, hits, both
 
@@ -55,7 +58,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--input", required=True, help="text file of sitemap URLs")
     ap.add_argument("--output", default="slug-types.csv")
+    ap.add_argument("--matches", help="also write the png public-domain links to this CSV")
     args = ap.parse_args()
+    matches = []
     urls = [u.strip() for u in Path(args.input).read_text(encoding="utf-8").splitlines() if u.strip()]
 
     started = datetime.now()
@@ -65,7 +70,7 @@ def main():
         out.writerow(["sitemap", "links"] + [f"% {w}" for w in WORDS + ["other"]] + ["png public-domain links"])
         for url in urls:
             try:
-                total, hits, both = count(url)
+                total, hits, both = count(url, matches)
                 pct = [round(100 * n / total) if total else 0 for n in hits.values()]
                 out.writerow([url, total] + pct + [both])
                 fh.flush()
@@ -73,6 +78,13 @@ def main():
             except Exception as exc:  # one bad sitemap never stops the run
                 errors.append((url, f"{type(exc).__name__}: {exc}"))
             time.sleep(1)
+
+    if args.matches:
+        with open(args.matches, "w", newline="", encoding="utf-8") as fh:
+            out = csv.writer(fh)
+            out.writerow(["image_page", "sitemap", "image_url", "decoded_url", "note"])
+            note = "image URL not fetched: the image page is behind a bot check"
+            out.writerows([page, sitemap, "", "", note] for page, sitemap in matches)
 
     finished = datetime.now()
     log = Path(f"results-log-{started:%Y-%m-%d_%H%M%S}.txt")

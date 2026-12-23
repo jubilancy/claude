@@ -197,7 +197,15 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 
 | Script | What it does |
 |---|---|
+| [`rawpixel/decode_image_urls.py`](rawpixel/decode_image_urls.py) | images.rawpixel.com URLs in any text file -&gt; CSV with base64 path parts decoded. |
 | [`rawpixel/rawpixel_to_csv.py`](rawpixel/rawpixel_to_csv.py) | copy/pasted Rawpixel search pages (.md) -&gt; timestamped CSVs of image, link, title, license. |
+
+`rawpixel/decode_image_urls.py`
+
+```bash
+uv run scripts/rawpixel/decode_image_urls.py pasted.md
+uv run scripts/rawpixel/decode_image_urls.py a.md b.csv --output decoded.csv
+```
 
 `rawpixel/rawpixel_to_csv.py`
 
@@ -342,6 +350,7 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 
 ```bash
 uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-types.csv
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --matches matches.csv
 ```
 
 ## wiki-ingest
