@@ -10,7 +10,8 @@ What it does:
 - Streams each XML sitemap and checks the last part of every link (the slug)
   for the words png, mockup, photo, illustration, vector, psd and public-domain.
   One link can count under several words; links with none count as "other".
-- Writes a CSV of percentages, one row per sitemap, as it goes.
+- Writes a CSV of percentages, one row per sitemap, as it goes, plus the
+  number of links with both png and public-domain.
 - Writes results-log-{timestamp}.txt in the current folder every run.
 
 Usage:
@@ -32,9 +33,10 @@ WORDS = ["png", "mockup", "photo", "illustration", "vector", "psd", "public-doma
 
 
 def count(url):
-    """Return (total links, {word: hits}) for one sitemap."""
+    """Return (total links, {word: hits}, png public-domain links) for one sitemap."""
     req = ur.Request(url, headers={"User-Agent": USER_AGENT})
     hits = dict.fromkeys(WORDS + ["other"], 0)
+    both = 0
     total = 0
     with ur.urlopen(req, timeout=180) as resp:
         for _, el in ET.iterparse(resp):
@@ -44,8 +46,9 @@ def count(url):
                 for w in found or ["other"]:
                     hits[w] += 1
                 total += 1
+                both += "png" in found and "public-domain" in found
             el.clear()
-    return total, hits
+    return total, hits, both
 
 
 def main():
@@ -62,9 +65,9 @@ def main():
         out.writerow(["sitemap", "links"] + [f"% {w}" for w in WORDS + ["other"]])
         for url in urls:
             try:
-                total, hits = count(url)
+                total, hits, both = count(url)
                 pct = [round(100 * n / total) if total else 0 for n in hits.values()]
-                out.writerow([url, total] + pct)
+                out.writerow([url, total] + pct + [both])
                 fh.flush()
                 done.append((url, f"{total} links"))
             except Exception as exc:  # one bad sitemap never stops the run
