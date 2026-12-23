@@ -62,7 +62,7 @@ def main():
     done, errors = [], []
     with open(args.output, "w", newline="", encoding="utf-8") as fh:
         out = csv.writer(fh)
-        out.writerow(["sitemap", "links"] + [f"% {w}" for w in WORDS + ["other"]])
+        out.writerow(["sitemap", "links"] + [f"% {w}" for w in WORDS + ["other"]] + ["png public-domain links"])
         for url in urls:
             try:
                 total, hits, both = count(url)
