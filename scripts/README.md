@@ -276,6 +276,7 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 | [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
 | [`web/sitemap_ends.py`](web/sitemap_ends.py) | first link, last link and link count for each sitemap URL. |
 | [`web/sitemap_images.py`](web/sitemap_images.py) | Match page URLs to their &lt;image:image&gt; URLs from a sitemap (Shopify style). |
+| [`web/sitemap_slug_types.py`](web/sitemap_slug_types.py) | count words like png, photo or mockup in each sitemap's link names. |
 
 `web/fetch_urls.py`
 
@@ -335,6 +336,12 @@ uv run scripts/web/sitemap_ends.py --input sitemaps.txt --output sitemap-ends.cs
 ```bash
 uv run scripts/web/sitemap_images.py --sitemap "https://www.inspiraggio.com/sitemap_collections_1.xml?from=608917193035&to=647521698123" --urls urls.txt
 uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt --output matched.csv
+```
+
+`web/sitemap_slug_types.py`
+
+```bash
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-types.csv
 ```
 
 ## wiki-ingest
