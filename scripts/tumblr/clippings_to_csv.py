@@ -18,6 +18,8 @@ What it does:
   in the file name, says so. The "matched_by" column tells how; unpaired titles keep a row.
 - With --pages, unpaired titles are looked up in saved copies of the ebooks (the
   pg42190-images.html pages of Project Gutenberg, saved as 42190.html).
+- all-images.csv: every row above that has an image, in one list with the file it came
+  from; files with the fewest images come first.
 - left-out.csv: every link and line of text that is in no other CSV, with the reason.
 - Makes no network requests.
 - Writes results-log-{timestamp}.txt in the current folder every run.
@@ -50,6 +52,8 @@ COLUMNS = {
              "credit", "source_file"],
     "left-out": ["source_file", "content", "reason"],
 }
+IMAGE_COLUMNS = ["source_file", "collection", "title", "description", "creator", "image_url",
+                 "link", "source_page"]
 URL = re.compile(r"https?://(?:\\[()]|[^\s()<>|\"\]])+")
 IMAGE = re.compile(r"\[!\[(.*?)\]\((https?://[^\s)]+)\)\s*\]\((https?://[^\s)]+)", re.S)
 LINK = re.compile(r"\[([^\[\]]*)\]\((https?://(?:\\[()]|[^\s()])+)")
@@ -332,6 +336,33 @@ def leftovers(text, name, out):
             out["left-out"].append([name, plain(line), "text not used in a row"])
 
 
+def all_images(out):
+    """One list of every image: file, collection, title, description, creator, image, link, source."""
+    def rows(kind):
+        return (dict(zip(COLUMNS[kind], row)) for row in out[kind])
+
+    found = defaultdict(list)
+    for r in rows("superstock"):
+        found[r["source_file"]].append([r["collection"], "", r["description"], "", r["image_url"],
+                                        r["item_page"], r["source_page"]])
+    for r in rows("istock"):
+        found[r["source_file"]].append([r["section"], r["title"], r["description"], "",
+                                        r["image_url"], r["link"], ""])
+    for r in rows("illustrations"):
+        found[r["source_file"]].append([r["book"], r["illustration"], "", r["author"], r["image_url"],
+                                        r["place_in_book"], r["book_page"]])
+    for r in rows("plates"):
+        title = ": ".join(filter(None, [r["plate"], r["image_title"] or r["plate_title"]]))
+        found[r["source_file"]].append([Path(r["source_file"]).stem, title, r["text"], "",
+                                        r["image_url"], r["file_page"], r["source_page"]])
+    for r in rows("gifs"):
+        found[r["source_file"]].append([Path(r["source_file"]).stem, r["source_item"],
+                                        r["text_before"], r["credit"], r["image_url"],
+                                        r["source_item_link"], ""])
+    return [[name] + row for name, group in sorted(found.items(), key=lambda x: len(x[1]))
+            for row in group if row[4]]
+
+
 def convert(text, name, out, pages=None):
     if "superstock.com/asset/" in text:
         superstock(text, name, out)
@@ -355,7 +386,7 @@ def main():
     args = ap.parse_args()
 
     started = datetime.now()
-    out = {kind: [] for kind in COLUMNS}
+    out = {kind: [] for kind in ["all-images", *COLUMNS]}
     done, errors = [], []
     for path in args.files:
         name = Path(path).name
@@ -369,11 +400,12 @@ def main():
             out[kind] += rows
         done.append((path, ", ".join(f"{k} {len(v)}" for k, v in part.items() if v)))
 
+    out["all-images"] = all_images(out)
     written = []
     for kind, rows in out.items():
         if rows:
             with open(f"{kind}.csv", "w", newline="", encoding="utf-8") as fh:
-                csv.writer(fh).writerows([COLUMNS[kind]] + rows)
+                csv.writer(fh).writerows([COLUMNS.get(kind, IMAGE_COLUMNS)] + rows)
             written.append(f"{kind}.csv ({len(rows)} rows)")
 
     finished = datetime.now()
