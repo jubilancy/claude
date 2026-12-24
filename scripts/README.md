@@ -198,6 +198,7 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 | Script | What it does |
 |---|---|
 | [`rawpixel/decode_image_urls.py`](rawpixel/decode_image_urls.py) | images.rawpixel.com URLs in any text file -&gt; CSV with base64 path parts decoded. |
+| [`rawpixel/list_from_links.py`](rawpixel/list_from_links.py) | Rawpixel image page links -&gt; list CSV and a urls.txt for rp-downloader.py. |
 | [`rawpixel/rawpixel_to_csv.py`](rawpixel/rawpixel_to_csv.py) | copy/pasted Rawpixel search pages (.md) -&gt; timestamped CSVs of image, link, title, license. |
 | [`rawpixel/rp-downloader.py`](rawpixel/rp-downloader.py) | export Rawpixel image metadata to a CSV (no images are downloaded). |
 | [`rawpixel/setup-cookie.py`](rawpixel/setup-cookie.py) | log in to Rawpixel in a browser window and save the session cookie to .env. |
@@ -207,6 +208,13 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 ```bash
 uv run scripts/rawpixel/decode_image_urls.py pasted.md
 uv run scripts/rawpixel/decode_image_urls.py a.md b.csv --output decoded.csv
+```
+
+`rawpixel/list_from_links.py`
+
+```bash
+uv run scripts/rawpixel/list_from_links.py links.csv
+uv run scripts/rawpixel/list_from_links.py links.csv --output list.csv --urls urls.txt
 ```
 
 `rawpixel/rawpixel_to_csv.py`
