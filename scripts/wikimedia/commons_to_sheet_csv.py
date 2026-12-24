@@ -234,7 +234,14 @@ def main() -> int:
     ap.add_argument("--user-agent", default=os.environ.get("WIKI_USER_AGENT", DEFAULT_UA), help="Name sent to Wikimedia (or set WIKI_USER_AGENT)")
     args = ap.parse_args()
 
-    signal.signal(signal.SIGTERM, signal.default_int_handler)  # being stopped still writes the log
+    def stop(*_):
+        """Being stopped still writes the log. uv passes the signal on a second time, so later ones are ignored."""
+        for s in (signal.SIGINT, signal.SIGTERM):
+            signal.signal(s, signal.SIG_IGN)
+        raise KeyboardInterrupt
+
+    for s in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(s, stop)
     sys.stdout.reconfigure(line_buffering=True)
     started = datetime.now()
     written, seen_before, skipped, not_images, errors, warnings = [], [], [], [], [], []
