@@ -15,16 +15,18 @@ What it does:
     File: pages            commons.wikimedia.org/wiki/File:...  (Wikipedia File: pages too, if the image is on Commons)
     open image viewers     .../wiki/Anything#/media/File:...    (gives that one image)
     direct image links     upload.wikimedia.org/... and thumb.wikimedia.org/... (full size or thumbnail)
-    Category: pages        every image in the category (and in sub-categories with --subcats)
+    Category: pages        every image in the category and in all its sub-categories
     gallery pages          commons.wikimedia.org/wiki/Walter_Crane
   Any other link is skipped on purpose and listed in the log.
-- Writes one row per image: source_file, file_name, collection, title, description, creator, image_url, link, source_page.
+- Writes one row per image: source_file, file_name, collection, title, description, creator, image_url, link, source_page, source_name.
     source_file   the input file the link was in
-    collection    the category or gallery (for a single image: its first visible category)
+    collection    the category, sub-category or gallery the image was found in (for a single image: its first visible category)
     image_url     the full-size image (for TIFF, which browsers can't show, a JPG up to 1920 px wide)
     link          the image's page on Commons
     source_page   the link you gave
-- An image reached by several links is written once. PDF, DjVu, audio and video files are skipped.
+    source_name   the name of the page you linked, e.g. Category:17th-century_bookbinding, also for images found in
+                  its sub-categories. An image found through several links lists each name, separated by " | "
+- An image is written once, however many links or sub-categories lead to it. PDF, DjVu, audio and video files are skipped.
 - Writes rows as it goes, one request at a time, and waits when Wikimedia asks it to slow down.
 - Every run writes a NEW commons-sheet_<timestamp>.csv, and results-log-<timestamp>.txt in the current folder.
 - Uses the request, category and text helpers in commons_to_csv.py (same folder). That script gives more
@@ -33,8 +35,8 @@ What it does:
 Usage:
     uv run scripts/wikimedia/commons_to_sheet_csv.py                          # reads ./urls.txt
     uv run scripts/wikimedia/commons_to_sheet_csv.py links.md more-links.txt  # any text files with links in them
-    uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --subcats 1     # sub-categories one level down too
-    uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --limit 100     # at most 100 images per category or gallery
+    uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --subcats 0     # no sub-categories (1 = one level down, ...)
+    uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --limit 100     # at most 100 images per category, sub-category or gallery
     uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --output out_dir
 """
 
@@ -48,9 +50,9 @@ import urllib.parse
 from datetime import datetime
 from pathlib import Path
 
-from commons_to_csv import BATCH, COMMONS_API, DEFAULT_UA, Client, SkipUrl, chunks, clean_url, plain, visible_categories, walk_categories
+from commons_to_csv import BATCH, COMMONS_API, DEFAULT_UA, Client, SkipUrl, chunks, clean_url, plain, visible_categories
 
-COLUMNS = ["source_file", "file_name", "collection", "title", "description", "creator", "image_url", "link", "source_page"]
+COLUMNS = ["source_file", "file_name", "collection", "title", "description", "creator", "image_url", "link", "source_page", "source_name"]
 WIKI_HOST = re.compile(r"(?:[a-z-]+\.)?(?:wikipedia|wikimedia|wikisource|wikibooks|wikiquote|wikivoyage|wiktionary|wikidata|wikinews|wikiversity)\.org")
 UPLOAD_PATH = re.compile(r"/wikipedia/([^/]+)/(thumb/)?(?:archive/)?[0-9a-f]/[0-9a-f]{2}/([^/]+)")
 NOT_WEB_IMAGES = ("image/tiff", "image/x-xcf")
@@ -153,22 +155,24 @@ def on_commons(client: Client, host: str, titles: list[str]) -> set[str]:
     return shared
 
 
-def listed_files(client: Client, kind: str, title: str, limit: int) -> list[str] | None:
-    """File titles in one category or on one gallery page; None when the page does not exist."""
-    titles, cont = [], {}
+def list_page(client: Client, kind: str, title: str, limit: int) -> tuple[list[str], list[str]] | None:
+    """(file titles, sub-category titles) of one category or gallery page; None when the page does not exist."""
+    files, subcats, cont = [], [], {}
     while True:
         if kind == "category":
-            body = client.get(COMMONS_API, action="query", list="categorymembers", cmtitle=title, cmtype="file", cmlimit="500", **cont)
-            titles += [m["title"] for m in body["query"]["categorymembers"]]
+            body = client.get(COMMONS_API, action="query", list="categorymembers", cmtitle=title, cmtype="subcat|file",
+                              cmprop="title|type", cmlimit="500", **cont)
+            for m in body["query"]["categorymembers"]:
+                (subcats if m["type"] == "subcat" else files).append(m["title"])
         else:
             body = client.get(COMMONS_API, action="query", titles=title, redirects="1", prop="images", imlimit="500", **cont)
             page = body["query"]["pages"][0]
             if page.get("missing") or page.get("invalid"):
                 return None
-            titles += [i["title"] for i in page.get("images", [])]
+            files += [i["title"] for i in page.get("images", [])]
         cont = body.get("continue", {})
-        if not cont or (limit and len(titles) >= limit):
-            return titles[:limit] if limit else titles
+        if not cont or (limit and len(files) >= limit):  # sub-categories are listed before files
+            return (files[:limit] if limit else files), subcats
 
 
 def text_of(info: dict, key: str) -> str:
@@ -177,7 +181,7 @@ def text_of(info: dict, key: str) -> str:
     return plain(re.sub(r"</?a\b[^>]*>", "", value))
 
 
-def make_row(page: dict, source_file: str, collection: str, source_page: str) -> dict:
+def make_row(page: dict, source_file: str, collection: str, source_page: str, source_name: str) -> dict:
     info = page["imageinfo"][0]
     name = page["title"].split(":", 1)[1]
     image = info["url"]
@@ -193,6 +197,7 @@ def make_row(page: dict, source_file: str, collection: str, source_page: str) ->
         "image_url": clean_url(image),
         "link": clean_url(info.get("descriptionurl", "")),
         "source_page": source_page,
+        "source_name": source_name,
     }
 
 
@@ -228,8 +233,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Wikimedia Commons links -> CSV with the columns of the 'all images' sheet tab.")
     ap.add_argument("inputs", nargs="*", default=["urls.txt"], help="Text files with links in them (default: urls.txt)")
     ap.add_argument("--output", default=".", help="Folder for the CSV (default: current folder)")
-    ap.add_argument("--subcats", type=int, default=0, help="Also read sub-categories this many levels down (default 0)")
-    ap.add_argument("--limit", type=int, default=0, help="At most this many files per category or gallery (default: all)")
+    ap.add_argument("--subcats", type=int, default=None, help="Read sub-categories only this many levels down, 0 = none (default: all levels)")
+    ap.add_argument("--limit", type=int, default=0, help="At most this many files per category, sub-category or gallery (default: all)")
     ap.add_argument("--delay", type=float, default=1.0, help="Seconds between requests (default 1)")
     ap.add_argument("--user-agent", default=os.environ.get("WIKI_USER_AGENT", DEFAULT_UA), help="Name sent to Wikimedia (or set WIKI_USER_AGENT)")
     args = ap.parse_args()
@@ -280,7 +285,8 @@ def main() -> int:
         started = datetime.fromtimestamp(started.timestamp() + 1)
 
     client = Client(args.user_agent, args.delay)
-    rows, seen_images, interrupted = 0, {}, False
+    rows, interrupted = [], False
+    row_of = {}  # page id and file title -> its row, or None for a file that is not an image
     ready, first_cat = {}, {}  # single images are looked up 50 at a time: title -> page, page id -> category
 
     def prepare(start: int):
@@ -298,25 +304,52 @@ def main() -> int:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
         writer.writeheader()
 
-        def add(page, source_file, collection, link) -> int:
-            """Write one image, or note why not. Returns the number of rows written."""
-            nonlocal rows
+        def seen(key, name: str, link: str) -> bool:
+            """Was this file met before? Then only add the new source name to its row."""
+            if key not in row_of:
+                return False
+            row = row_of[key]
+            if row and name not in row["source_name"].split(" | "):
+                row["source_name"] += f" | {name}"
+                seen_before.append((row["link"], f"from {link}, already written from {row['source_page']}; {name} added to its source_name"))
+            return True
+
+        def add(page, source_file, collection, link, name) -> None:
+            """Write one image, or note why not."""
+            if seen(page["pageid"], name, link):
+                return
             mime = page["imageinfo"][0].get("mime") or ""
             if not mime.startswith("image/") or "djvu" in mime:
+                row = None
                 not_images.append((page["title"], f"{mime or 'unknown type'}, from {link}"))
-                return 0
-            if page["pageid"] in seen_images:
-                seen_before.append((page["title"], f"from {link}, already written from {seen_images[page['pageid']]}"))
-                return 0
-            writer.writerow(make_row(page, source_file, collection, link))
-            seen_images[page["pageid"]] = link
-            rows += 1
-            return 1
+            else:
+                row = make_row(page, source_file, collection, link, name)
+                writer.writerow(row)
+                rows.append(row)
+            row_of[page["pageid"]] = row_of[page["title"]] = row
+
+        def read_place(kind, place, source_file, link, name) -> tuple[int, list[str]]:
+            """Write the images of one category or gallery. Returns (files found, sub-categories)."""
+            listing = list_page(client, kind, place, args.limit)
+            if listing is None:
+                raise RuntimeError("no such page on Commons")
+            files, subcats = listing
+            for group in chunks([t for t in files if not seen(t, name, link)]):
+                pages = file_pages(client, group)
+                for t in group:
+                    if pages[t]:
+                        add(pages[t], source_file, place.removeprefix("Category:"), link, name)
+                    else:
+                        warnings.append((t, f"no image information on Commons, from {link}"))
+                f.flush()
+                print(f"    {len(rows)} rows in the CSV")
+            return len(files), subcats
 
         try:
             for n, (link, source_file, kind, title, host) in enumerate(jobs):
                 print(f"[{n + 1}/{len(jobs)}] {link}")
-                before = rows
+                before = len(rows)
+                name = title.replace(" ", "_")
                 try:
                     if kind == "file":
                         if (title, host) not in ready:
@@ -324,38 +357,46 @@ def main() -> int:
                         page = ready[(title, host)]
                         if page is None:
                             raise RuntimeError("no such image on Commons")
-                        if add(page, source_file, first_cat.get(page["pageid"], ""), link):
+                        add(page, source_file, first_cat.get(page["pageid"], ""), link, name)
+                        if len(rows) > before:
                             written.append((link, "1 row"))
                     else:
-                        places = walk_categories(client, title, args.subcats) if kind == "category" else [(title, 0)]
-                        found = 0
-                        for place, _ in places:
-                            names = listed_files(client, kind, place, args.limit)
-                            if names is None:
-                                raise RuntimeError("no such page on Commons")
-                            found += len(names)
-                            for group in chunks(names):
-                                pages = file_pages(client, group)
-                                for t in group:
-                                    if pages[t]:
-                                        add(pages[t], source_file, place.removeprefix("Category:"), link)
-                                    else:
-                                        warnings.append((t, f"no image information on Commons, from {link}"))
-                                f.flush()
-                                print(f"  {place}: {rows - before} rows so far")
-                        if rows > before:
-                            written.append((link, f"{rows - before} rows from {found} files"))
+                        queue, visited, found, failed = [(title, 0)], {title}, 0, 0
+                        while queue:
+                            place, level = queue.pop(0)
+                            try:
+                                count, subcats = read_place(kind, place, source_file, link, name)
+                            except Exception as e:
+                                if level == 0:
+                                    raise
+                                print(f"  ERROR in {place}: {e}", file=sys.stderr)
+                                errors.append((place, f"{e} (a sub-category of {link})"))
+                                failed += 1
+                                continue
+                            found += count
+                            if args.subcats is None or level < args.subcats:
+                                new = [c for c in subcats if c not in visited]
+                                visited.update(new)
+                                queue += [(c, level + 1) for c in new]
+                            print(f"  {place}: {len(rows) - before} rows so far, {len(queue)} sub-categories to go")
+                        detail = f"{len(rows) - before} rows from {found} files in {len(visited) - failed} page(s)"
+                        if len(rows) > before:
+                            written.append((link, detail))
                         else:
-                            warnings.append((link, f"0 rows ({found} files found)"))
+                            warnings.append((link, f"0 new rows ({found} files found)"))
                 except Exception as e:
                     print(f"  ERROR: {e}", file=sys.stderr)
-                    errors.append((link, f"{e}" + (f" ({rows - before} rows were written first)" if rows > before else "")))
+                    errors.append((link, f"{e}" + (f" ({len(rows) - before} rows were written first)" if len(rows) > before else "")))
                 f.flush()
         except KeyboardInterrupt:
             interrupted = True
             print("\nInterrupted: the rows so far are kept.")
         finally:
-            write_log(log_path, started, args.inputs, csv_path, rows, total, [
+            f.seek(0)  # write the rows again: some got more source names after they were first written
+            f.truncate()
+            writer.writeheader()
+            writer.writerows(rows)
+            write_log(log_path, started, args.inputs, csv_path, len(rows), total, [
                 ("SUCCESSFUL: WRITTEN", written),
                 ("SUCCESSFUL: SKIPPED, ALREADY SEEN IN THIS RUN", seen_before),
                 ("SKIPPED ON PURPOSE: LINK NOT SUPPORTED", skipped),
@@ -364,7 +405,7 @@ def main() -> int:
                 ("WARNINGS", warnings),
             ], interrupted)
 
-    print(f"\nDone: {rows} rows from {len(written)} link(s), {len(skipped)} skipped, {len(errors)} failed. ({client.requests_made} requests)")
+    print(f"\nDone: {len(rows)} rows from {len(written)} link(s), {len(skipped)} skipped, {len(errors)} failed. ({client.requests_made} requests)")
     print(f"CSV: {csv_path}\nLog: {log_path}")
     return 0
 

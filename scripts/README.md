@@ -581,8 +581,8 @@ uv run scripts/wikimedia/commons_to_csv.py --md --category "Bellis" --tag daisy 
 ```bash
 uv run scripts/wikimedia/commons_to_sheet_csv.py                          # reads ./urls.txt
 uv run scripts/wikimedia/commons_to_sheet_csv.py links.md more-links.txt  # any text files with links in them
-uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --subcats 1     # sub-categories one level down too
-uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --limit 100     # at most 100 images per category or gallery
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --subcats 0     # no sub-categories (1 = one level down, ...)
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --limit 100     # at most 100 images per category, sub-category or gallery
 uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --output out_dir
 ```
 
