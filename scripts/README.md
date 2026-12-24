@@ -542,6 +542,7 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 |---|---|
 | [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
+| [`wikimedia/commons_to_sheet_csv.py`](wikimedia/commons_to_sheet_csv.py) | Wikimedia Commons links (images, categories, galleries) -&gt; CSV with the columns of the "all images" Google Sheet tab. |
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
 | [`wikimedia/thumb_to_file.py`](wikimedia/thumb_to_file.py) | Wikimedia thumbnail URLs -&gt; File: page URL + original file URL. |
 | [`wikimedia/wiki_info.py`](wikimedia/wiki_info.py) | Wikipedia URLs -&gt; title, url, Wikidata Q-number, AutoDesc description. |
@@ -573,6 +574,16 @@ uv run scripts/wikimedia/commons_to_csv.py --sizes 250,500,1920 --limit 100 --no
 uv run scripts/wikimedia/commons_to_csv.py --md                     # newest CSV in commons-out -> gallery_<timestamp>.md
 uv run scripts/wikimedia/commons_to_csv.py --md commons-out/commons_2026-11-14_120000.csv --rows 1-20,35
 uv run scripts/wikimedia/commons_to_csv.py --md --category "Bellis" --tag daisy --size 500
+```
+
+`wikimedia/commons_to_sheet_csv.py`
+
+```bash
+uv run scripts/wikimedia/commons_to_sheet_csv.py                          # reads ./urls.txt
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md more-links.txt  # any text files with links in them
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --subcats 1     # sub-categories one level down too
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --limit 100     # at most 100 images per category or gallery
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --output out_dir
 ```
 
 `wikimedia/sort_markdown.py`
