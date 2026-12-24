@@ -22,7 +22,7 @@ uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
 
 | Script | What it does |
 |---|---|
-| [`blogger/book_posts_to_csv.py`](blogger/book_posts_to_csv.py) | pasted Blogger book-cover posts (markdown) -&gt; one CSV row per image. |
+| [`blogger/book_posts_to_csv.py`](blogger/book_posts_to_csv.py) | pasted book-cover pages (markdown) -&gt; one CSV row per cover. |
 
 `blogger/book_posts_to_csv.py`
 

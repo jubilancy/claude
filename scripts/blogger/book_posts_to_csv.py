@@ -3,14 +3,16 @@
 # requires-python = ">=3.9"
 # ///
 """
-book_posts_to_csv.py - pasted Blogger book-cover posts (markdown) -> one CSV row per image.
+book_posts_to_csv.py - pasted book-cover pages (markdown) -> one CSV row per cover.
 
 What it does:
-- Splits the paste into posts at each "## <date>" heading.
-- Writes one row per image: title, number, date, year, designer, caption,
-  full-size image URL, post URL and labels. An image with no text of its own
-  takes the text under the next image in the same post.
-- Writes every line it does not use to a separate exclusions CSV, with why.
+- Reads three layouts: Montague Projects Blog posts (Blogger), the Existential
+  Ennui jacket gallery, and a list post with "_**Title**_" then "Author Year
+  Publisher" under each image (activemaas).
+- Writes one row per image: book title, author, artist, publisher, year,
+  caption, image URL, source URL, source title, post date and labels.
+- Writes what it does not use to a separate exclusions CSV, with why, including
+  images already seen.
 - Makes no network requests.
 - Writes results-log-{timestamp}.txt in the current folder every run.
 
@@ -28,8 +30,12 @@ from pathlib import Path
 IMAGE = re.compile(r"\[!\[[^\]]*\]\([^)\s]+\)\]\((\S+?)\)")
 PERMALINK = re.compile(r'\((\S+) "permanent link"\)')
 LABEL = re.compile(r"\[([^\]]+)\]\([^)]*/search/label/[^)]*\)")
-COLUMNS = ["post_title", "number", "post_date", "year", "designer", "caption",
-           "image_url", "post_url", "labels"]
+ANY_IMAGE = re.compile(r"(?:\[)?!\[[^\]]*\]\(([^)\s]+)\)(?:\]\((\S+?)\))?")
+LINK = re.compile(r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\([^)]*\)")
+JACKET = re.compile(r"^(?:(.*) by (.+?)|(.*?)) \(([^()]*?),? ((?:18|19|20)\d\d)\)")
+SWAPPED = ("Michael Moorcock", "Edgar Rice Burroughs")
+COLUMNS = ["book_title", "author", "artist", "publisher", "year", "caption",
+           "image_url", "source_url", "source_title", "post_date", "labels"]
 
 
 def why_excluded(line):
@@ -44,7 +50,7 @@ def why_excluded(line):
     return "not part of a post"
 
 
-def parse(text):
+def parse_montague(text):
     rows, excluded, errors = [], [], []
     for block in re.split(r"(?m)^(?=## )", text):
         lines = [x.strip() for x in block.splitlines() if x.strip()]
@@ -76,11 +82,112 @@ def parse(text):
             caption = " / ".join(notes)
             year = re.match(r"©?\s*((?:18|19|20)\d\d)\b", caption)
             designer = re.search(r"Design:\s*(.+)", caption)
-            number = re.search(r"#(\d+)", title)
-            rows.append([title, number[1] if number else "", date, year[1] if year else "",
-                         designer[1].strip() if designer else "", caption, url, post_url,
+            rows.append(["", "", designer[1].strip() if designer else "", "",
+                         year[1] if year else "", caption, url, post_url, title, date,
                          "; ".join(labels)])
     return rows, excluded, errors
+
+
+def plain(line):
+    """Markdown line without links, emphasis or stray brackets."""
+    while LINK.search(line):
+        line = LINK.sub(r"\1", line)
+    return re.sub(r"[*_\[\]]", "", line).replace("\xa0", " ").strip()
+
+
+def front_matter(text, key):
+    found = re.search(rf'(?m)^{key}:\s*"?(.*?)"?\s*$', text)
+    return found[1] if found else ""
+
+
+def parse_gallery(text):
+    """Designer headings, then image + "Title by Author (Publisher, Year)"."""
+    rows, excluded, errors = [], [], []
+    source, page = front_matter(text, "source"), front_matter(text, "title")
+    artist, images, inside = "", [], False
+
+    def flush():
+        # a group is side-by-side images followed by their caption lines
+        groups = []
+        for url, notes in images:
+            if not groups or groups[-1][1]:
+                groups.append([[], []])
+            groups[-1][0].append(url)
+            groups[-1][1] += notes
+        for g, (urls, notes) in enumerate(groups):
+            notes = notes or next((n for _, n in groups[g + 1:] if n), [])
+            paired = len(urls) > 1 and sum(bool(JACKET.match(n)) for n in notes) == len(urls)
+            for i, url in enumerate(urls):
+                caption = [n for n in notes if JACKET.match(n)][i] if paired else " ".join(notes)
+                found = JACKET.match(caption)
+                title = author = publisher = year = ""
+                if found:
+                    title = found[1] or found[3]
+                    author, publisher, year = found[2] or "", found[4], found[5]
+                if not found or sum(bool(JACKET.match(n)) for n in notes) > 1 and not paired:
+                    errors.append((url, f"check this caption: {caption or '(none)'}"))
+                rows.append([title, author, artist, publisher, year, caption, url, source, page, "", ""])
+        images.clear()
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if "[Email This]" in line or "Email Page" in line or "comments:" in line:
+            flush()
+            inside = False
+        if line.startswith("## ") and (inside or "Eric Ayers" in line):
+            flush()
+            inside, artist = True, plain(line[3:])
+            continue
+        if not line or set(line) <= {".", " "}:
+            continue
+        found = list(ANY_IMAGE.finditer(line)) if inside else []
+        found = [m for m in found if "/img/icon" not in m[1]]
+        if found:
+            images.extend([m[2] or m[1], []] for m in found)
+        text_left = plain(ANY_IMAGE.sub("", line)) if inside else ""
+        if inside and images and text_left:
+            images[-1][1].append(text_left)
+        elif not (inside and found):
+            excluded.append((line, "outside the gallery (menu, intro, comments or sidebar)"))
+    flush()
+    return rows, excluded, errors
+
+
+def parse_list(text):
+    """Image, then _**Title**_, then "Author Year Publisher", then description."""
+    rows, excluded, errors = [], [], []
+    source, page = front_matter(text, "source"), front_matter(text, "title")
+    artist = re.search(r"covers by (.+)", page)
+    blocks = re.split(r"(?m)^!\[\]\(", re.sub(r"\\+n", "\n", text))
+    excluded += [(x.strip(), "introduction before the first cover")
+                 for x in blocks[0].splitlines() if x.strip() and x.strip() != "* * *"]
+    for block in blocks[1:]:
+        url, _, rest = block.partition(")")
+        body, _, after = rest.partition("* * *")
+        lines = [x.strip() for x in body.splitlines() if x.strip()]
+        excluded += [(x.strip(), "closing note") for x in after.splitlines()
+                     if x.strip() not in ("", "* * *", '",')]
+        title = plain(lines[0]) if lines else ""
+        credit = re.match(r"(.+?) ((?:18|19|20)\d\d) (.+)", plain(lines[1])) if len(lines) > 1 else None
+        if not credit:
+            errors.append((url, "no 'Author Year Publisher' line"))
+            author, year, publisher, rest_lines = "", "", "", lines[1:]
+        else:
+            author, year, publisher, rest_lines = credit[1], credit[2], credit[3], lines[2:]
+            # two entries on the source page have the author in the title line
+            if title in SWAPPED:
+                title, author = author, title
+        rows.append([title, author, artist[1].replace("\xa0", " ") if artist else "", publisher, year,
+                     " ".join(rest_lines), url, source, page, "", ""])
+    return rows, excluded, errors
+
+
+def parse(text):
+    if "montagueprojectsblog" in text:
+        return parse_montague(text)
+    if "Beautiful British Book Jacket" in text:
+        return parse_gallery(text)
+    return parse_list(text)
 
 
 def main():
@@ -91,7 +198,7 @@ def main():
     args = ap.parse_args()
 
     started = datetime.now()
-    done, dupes, errors, excluded, seen = [], [], [], [], set()
+    done, dupes, errors, warnings, excluded, seen = [], [], [], [], [], set()
     with open(args.output, "w", newline="", encoding="utf-8") as fh:
         out = csv.writer(fh)
         out.writerow(COLUMNS)
@@ -102,15 +209,16 @@ def main():
                 errors.append((name, str(exc)))
                 continue
             excluded += left
-            errors += bad
+            warnings += bad
             for row in rows:
                 url = row[6]
                 if url in seen:
                     dupes.append((url, f"repeated, in {name}"))
+                    excluded.append((url, f"image already listed, repeated in {Path(name).name}"))
                     continue
                 seen.add(url)
                 out.writerow(row)
-                done.append((url, row[0]))
+                done.append((url, row[0] or row[8]))
     with open(args.excluded, "w", newline="", encoding="utf-8") as fh:
         out = csv.writer(fh)
         out.writerow(["excluded_text", "reason"])
@@ -126,14 +234,14 @@ def main():
             "  already done (skipped): 0", f"  skipped on purpose: {len(dupes)}",
             f"  errors: {len(errors)}"]
     for title, items in (("SUCCESSFUL: WRITTEN", done), ("SKIPPED ON PURPOSE: repeated image", dupes),
-                         ("ERRORS", errors), ("WARNINGS", [])):
+                         ("ERRORS", errors), ("WARNINGS", warnings)):
         text += ["", f"{title} ({len(items)})"]
         for item, detail in items:
             text += [f"  {item}", f"      {detail}"]
         if not items:
             text.append("  (none)")
     log.write_text("\n".join(text) + "\n", encoding="utf-8")
-    print(f"{len(done)} rows, {len(excluded)} excluded lines, {len(errors)} errors\nLog: {log.resolve()}")
+    print(f"{len(done)} rows, {len(excluded)} excluded lines, {len(dupes)} repeats, {len(warnings)} warnings, {len(errors)} errors\nLog: {log.resolve()}")
 
 
 if __name__ == "__main__":
