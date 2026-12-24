@@ -18,6 +18,19 @@ uv run scripts/awesome-mac/github_search_verify.py queries.txt --output repos.cs
 uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
 ```
 
+## blogger
+
+| Script | What it does |
+|---|---|
+| [`blogger/book_posts_to_csv.py`](blogger/book_posts_to_csv.py) | pasted book-cover pages (markdown) -&gt; one CSV row per cover. |
+
+`blogger/book_posts_to_csv.py`
+
+```bash
+uv run scripts/blogger/book_posts_to_csv.py paste.md
+uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excluded left-out.csv
+```
+
 ## books
 
 | Script | What it does |
@@ -197,7 +210,25 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 
 | Script | What it does |
 |---|---|
+| [`rawpixel/decode_image_urls.py`](rawpixel/decode_image_urls.py) | images.rawpixel.com URLs in any text file -&gt; CSV with base64 path parts decoded. |
+| [`rawpixel/list_from_links.py`](rawpixel/list_from_links.py) | Rawpixel image page links -&gt; list CSV and a urls.txt for rp-downloader.py. |
 | [`rawpixel/rawpixel_to_csv.py`](rawpixel/rawpixel_to_csv.py) | copy/pasted Rawpixel search pages (.md) -&gt; timestamped CSVs of image, link, title, license. |
+| [`rawpixel/rp-downloader.py`](rawpixel/rp-downloader.py) | export Rawpixel image metadata to a CSV (no images are downloaded). |
+| [`rawpixel/setup-cookie.py`](rawpixel/setup-cookie.py) | log in to Rawpixel in a browser window and save the session cookie to .env. |
+
+`rawpixel/decode_image_urls.py`
+
+```bash
+uv run scripts/rawpixel/decode_image_urls.py pasted.md
+uv run scripts/rawpixel/decode_image_urls.py a.md b.csv --output decoded.csv
+```
+
+`rawpixel/list_from_links.py`
+
+```bash
+uv run scripts/rawpixel/list_from_links.py links.csv
+uv run scripts/rawpixel/list_from_links.py links.csv --output list.csv --urls urls.txt
+```
 
 `rawpixel/rawpixel_to_csv.py`
 
@@ -205,6 +236,19 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 uv run scripts/rawpixel/rawpixel_to_csv.py                       # every .md next to the script
 uv run scripts/rawpixel/rawpixel_to_csv.py --input-dir ~/notes   # a different folder
 uv run scripts/rawpixel/rawpixel_to_csv.py --keep-fragment       # leave the #tracking part on links
+```
+
+`rawpixel/rp-downloader.py`
+
+```bash
+uv run scripts/rawpixel/rp-downloader.py
+uv run scripts/rawpixel/rp-downloader.py --urls my-urls.txt --headless
+```
+
+`rawpixel/setup-cookie.py`
+
+```bash
+uv run scripts/rawpixel/setup-cookie.py
 ```
 
 ## superstock
@@ -240,7 +284,16 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 
 | Script | What it does |
 |---|---|
+| [`tumblr/cutouts_to_csv.py`](tumblr/cutouts_to_csv.py) | saved assemblage.rocks category pages (markdown) -&gt; CSVs for Google Sheets. |
 | [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
+| [`tumblr/pages_to_csv.py`](tumblr/pages_to_csv.py) | two saved pages (ACE Double westerns, Reusable Art categories) -&gt; CSVs for Google Sheets. |
+
+`tumblr/cutouts_to_csv.py`
+
+```bash
+uv run scripts/tumblr/cutouts_to_csv.py cutouts/*.md
+uv run scripts/tumblr/cutouts_to_csv.py cutouts/*.md --check
+```
 
 `tumblr/fetch_tagged_posts.py`
 
@@ -248,6 +301,13 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 uv run scripts/tumblr/fetch_tagged_posts.py
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt --split posts
+```
+
+`tumblr/pages_to_csv.py`
+
+```bash
+uv run scripts/tumblr/pages_to_csv.py ace.md borders.md
+uv run scripts/tumblr/pages_to_csv.py ace.md --source https://people.uncw.edu/smithms/D-series.html
 ```
 
 ## unsplash
@@ -270,11 +330,14 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 |---|---|
 | [`web/fetch_urls.py`](web/fetch_urls.py) | all-in-one polite scraper |
 | [`web/fetch_urls_auto.py`](web/fetch_urls_auto.py) | save each URL as Markdown; plain HTTP first, headless Chromium when blocked or JS-rendered. |
+| [`web/flickr_csv.py`](web/flickr_csv.py) | one metadata CSV for every Flickr URL in url.txt, no API key needed |
 | [`web/flickr_sort.py`](web/flickr_sort.py) | sort a list of Flickr URLs by type into a markdown file |
 | [`web/shopify_collection_products.py`](web/shopify_collection_products.py) | For each Shopify collection URL, list its products with title and image URLs. |
 | [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
 | [`web/site_export.py`](web/site_export.py) | Mirror a published website (Cargo, Framer, Webflow, Wix...) into an offline, static ZIP. |
+| [`web/sitemap_ends.py`](web/sitemap_ends.py) | first link, last link and link count for each sitemap URL. |
 | [`web/sitemap_images.py`](web/sitemap_images.py) | Match page URLs to their &lt;image:image&gt; URLs from a sitemap (Shopify style). |
+| [`web/sitemap_slug_types.py`](web/sitemap_slug_types.py) | count words like png, photo or mockup in each sitemap's link names. |
 
 `web/fetch_urls.py`
 
@@ -289,6 +352,14 @@ uv run scripts/web/fetch_urls_auto.py                          # urls.txt -> ./o
 uv run scripts/web/fetch_urls_auto.py urls.txt award-book-list
 uv run scripts/web/fetch_urls_auto.py urls.txt out --js        # always use the browser
 uv run scripts/web/fetch_urls_auto.py urls.txt out --force     # redo existing files
+```
+
+`web/flickr_csv.py`
+
+```bash
+uv run scripts/web/flickr_csv.py                      # reads ./url.txt, writes ./flickr-csv/
+uv run scripts/web/flickr_csv.py links.txt -o out     # other input and output folder
+uv run scripts/web/flickr_csv.py --force              # redo existing CSVs
 ```
 
 `web/flickr_sort.py`
@@ -326,11 +397,25 @@ uv run scripts/web/site_export.py https://example.cargo.site -o my-site --offlin
 uv run python -m http.server -d my-site 8000      # preview the copy
 ```
 
+`web/sitemap_ends.py`
+
+```bash
+uv run scripts/web/sitemap_ends.py https://example.com/sitemap.xml
+uv run scripts/web/sitemap_ends.py --input sitemaps.txt --output sitemap-ends.csv
+```
+
 `web/sitemap_images.py`
 
 ```bash
 uv run scripts/web/sitemap_images.py --sitemap "https://www.inspiraggio.com/sitemap_collections_1.xml?from=608917193035&to=647521698123" --urls urls.txt
 uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt --output matched.csv
+```
+
+`web/sitemap_slug_types.py`
+
+```bash
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-types.csv
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --matches matches.csv
 ```
 
 ## wiki-ingest
