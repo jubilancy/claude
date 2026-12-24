@@ -342,6 +342,7 @@ def main() -> int:
                     else:
                         warnings.append((t, f"no image information on Commons, from {link}"))
                 f.flush()
+                print(f"    {len(rows)} rows in the CSV")
             return len(files), subcats
 
         try:
