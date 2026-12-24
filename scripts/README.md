@@ -294,6 +294,7 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 
 ```bash
 uv run scripts/tumblr/clippings_to_csv.py page.md another.md
+uv run scripts/tumblr/clippings_to_csv.py page.md --pages ebooks/
 ```
 
 `tumblr/cutouts_to_csv.py`

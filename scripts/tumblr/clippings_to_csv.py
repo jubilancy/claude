@@ -16,12 +16,15 @@ What it does:
     gifs.csv           Medium GIF posts, one row per GIF
 - Illustration titles are paired with image files only when the link, or the page number
   in the file name, says so. The "matched_by" column tells how; unpaired titles keep a row.
+- With --pages, unpaired titles are looked up in saved copies of the ebooks (the
+  pg42190-images.html pages of Project Gutenberg, saved as 42190.html).
 - left-out.csv: every link and line of text that is in no other CSV, with the reason.
 - Makes no network requests.
 - Writes results-log-{timestamp}.txt in the current folder every run.
 
 Usage:
     uv run scripts/tumblr/clippings_to_csv.py page.md another.md
+    uv run scripts/tumblr/clippings_to_csv.py page.md --pages ebooks/
 """
 
 import argparse
@@ -152,7 +155,43 @@ def page_of(filename):
     return found[1].lstrip("0") if found else ""
 
 
-def book(title, author, text, name, out):
+def web_page(pages, home, images):
+    """What a saved ebook page says: {place in book: image files, in order}."""
+    number = re.search(r"/(\d+)/?$", home)
+    saved = Path(pages) / f"{number[1]}.html" if pages and number else None
+    if not saved or not saved.is_file():
+        return {}
+    files = {u.rsplit("/", 1)[1]: u for u in images}
+    places, on_page, anchor, waiting = defaultdict(list), [], "", []
+    for tag in re.findall(r"<(?:a|img|span|div|p|h\d)\b[^>]*>", saved.read_text(encoding="utf-8")):
+        spot = re.search(r'\b(?:id|name)="([^"]+)"', tag)
+        source = re.search(r'\bsrc="images/([^"]+)"', tag)
+        if source and source[1] in files:
+            url = files[source[1]]
+            on_page.append((anchor, url))
+            for place in waiting + ([spot[1]] if spot else []):
+                places[place].append(url)
+            waiting = []
+        elif spot and spot[1].startswith("page_"):
+            anchor, waiting = spot[1], []
+        elif spot:
+            waiting.append(spot[1])  # an anchor that stands just before its image
+    # Files are often numbered by scanned page, a fixed step away from the printed page.
+    steps = Counter()
+    for anchor, url in on_page:
+        numbers = re.search(r"(\d+)[a-z]?\.\w+$", url), re.search(r"page_(\d+)$", anchor)
+        if all(numbers):
+            steps[int(numbers[0][1]) - int(numbers[1][1])] += 1
+    step, agree = steps.most_common(1)[0] if steps else (0, 0)
+    for anchor, url in on_page:
+        number = re.search(r"(\d+)[a-z]?\.\w+$", url)
+        if number and agree > 0.75 * sum(steps.values()):
+            anchor = f"page_{int(number[1]) - step}"
+        places[anchor].append(url)
+    return places
+
+
+def book(title, author, text, name, out, pages=None):
     """One book: its details, its named illustrations and its image files."""
     details = {}
     for key, value in re.findall(r"^\*\*([^*\n]+)\*\*:\s*(.+)$", text, re.M):
@@ -180,13 +219,16 @@ def book(title, author, text, name, out):
         elif not cells:
             named += [["", t, "", u] for t, u in links if "-images.html#" in u]
     for alt, url in re.findall(r"(?<!\[)!\[(.+?)\]\((https?://\S+?)\)", text):
-        named.append(["", alt, "", url])
-    for alt, url in re.findall(r"\[\s*Il+ustration:\s*(.*?)\]\((https?://\S+?)\)", text, re.S):
+        if alt != "Illustration:":  # a label with no title
+            named.append(["", alt, "", url])
+    for alt, url in re.findall(r"(?<!!)\[\s*Il+ustration:\s*(.*?)\]\((https?://\S+?)\)", text, re.S):
         named.append(["", alt, "", url])
 
     by_page = defaultdict(list)
     for url in images:
         by_page[page_of(url.rsplit("/", 1)[1])].append(url)
+    places = web_page(pages, home, images)
+    turn = Counter()
     titles_on = Counter(n[3].rsplit("page_", 1)[1] for n in named if "#page_" in n[3])
     rows, used = [], set()
     for number, words, page, url in named:
@@ -197,12 +239,30 @@ def book(title, author, text, name, out):
             place = url
             image = next((u for u in images if u.rsplit(".", 1)[0] == url), "")
             how = "same file name" if image else ""
+            parts = [u for u in images if re.fullmatch(re.escape(url) + r"[a-z]\.\w+", u)]
+            if not image and parts:  # one plate saved as several files
+                for part in parts:
+                    used.add(part)
+                    rows.append([title, author, number, plain(words), page, part, "", place,
+                                 "same file name, plate in parts", home, name])
+                continue
+            found = places.get(url.rsplit("/", 1)[1], [])
+            if not image and len(found) == 1:
+                image, how = found[0], "place in the ebook page"
         else:
             place = url
             spot = url.rsplit("page_", 1)[1] if "#page_" in url else ""
             files = by_page.get(spot, []) if spot else []
             if len(files) == titles_on[spot] == 1:
                 image, how = files[0], "page number in the file name"
+            elif not spot:
+                found = places.get(url.rsplit("#", 1)[1], [])
+                image, how = (found[0], "place in the ebook page") if len(found) == 1 else ("", "")
+            elif len(places.get(url.rsplit("#", 1)[1], [])) == titles_on[spot]:
+                image = places[url.rsplit("#", 1)[1]][turn[spot]]
+                turn[spot] += 1
+                how = "place in the ebook page" if titles_on[spot] == 1 else \
+                    "place in the ebook page, in order"
         used.add(image)
         rows.append([title, author, number, plain(words), page, image, large.get(image, ""), place,
                      how or "not matched to an image file", home, name])
@@ -223,7 +283,7 @@ def split_by(heading):
     return heading, ""
 
 
-def books(text, name, out):
+def books(text, name, out, pages=None):
     chunks = re.split(r"\n(?=#+ .*(?:Title\*\*|eBook of| by |\*\*A |Hurly))", text)
     if len(chunks) > 3:  # a list of books; the first chunk is loose links
         head, chunks = chunks[0], chunks[1:]
@@ -241,7 +301,7 @@ def books(text, name, out):
                     [group or "other links", kind[1] if kind else "book" if number else "other site",
                      line, titles.get(number[1], "") if number else "", name])
         for chunk in chunks:
-            book(*split_by(chunk.splitlines()[0]), chunk, name, out)
+            book(*split_by(chunk.splitlines()[0]), chunk, name, out, pages)
         return
     title = re.search(r"^\*\*Title\*\*:\s*(.+)$", text, re.M)
     title, author = (title[1], "") if title else split_by(Path(name).stem)
@@ -251,7 +311,7 @@ def books(text, name, out):
                   for k in ("Translated", "Illustrated")}
         author = re.search(r"^by\s*\n(.+)$", text, re.M)[1]
         text += f"\n**Translator**: {people['Translated']}\n**Illustrator**: {people['Illustrated']}\n"
-    book(title, author, text, name, out)
+    book(title, author, text, name, out, pages)
 
 
 def leftovers(text, name, out):
@@ -272,7 +332,7 @@ def leftovers(text, name, out):
             out["left-out"].append([name, plain(line), "text not used in a row"])
 
 
-def convert(text, name, out):
+def convert(text, name, out, pages=None):
     if "superstock.com/asset/" in text:
         superstock(text, name, out)
     elif "istockphoto.com/" in text:
@@ -282,7 +342,7 @@ def convert(text, name, out):
     elif "miro.medium.com/" in text:
         gifs(text, name, out)
     elif "gutenberg.org/" in text or "exclassics.com/" in text:
-        books(text, name, out)
+        books(text, name, out, pages)
     else:
         raise ValueError("no known layout")
     leftovers(text, name, out)
@@ -291,6 +351,7 @@ def convert(text, name, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("files", nargs="+")
+    ap.add_argument("--pages", help="folder of saved ebook pages named by ebook number, like 42190.html")
     args = ap.parse_args()
 
     started = datetime.now()
@@ -300,7 +361,7 @@ def main():
         name = Path(path).name
         part = {kind: [] for kind in COLUMNS}
         try:
-            convert(Path(path).read_text(encoding="utf-8-sig"), name, part)
+            convert(Path(path).read_text(encoding="utf-8-sig"), name, part, args.pages)
         except Exception as exc:  # one bad file never stops the run
             errors.append((path, f"{type(exc).__name__}: {exc}"))
             continue
