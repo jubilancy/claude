@@ -285,6 +285,7 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 | Script | What it does |
 |---|---|
 | [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
+| [`tumblr/pages_to_csv.py`](tumblr/pages_to_csv.py) | two saved pages (ACE Double westerns, Reusable Art categories) -&gt; CSVs for Google Sheets. |
 
 `tumblr/fetch_tagged_posts.py`
 
@@ -292,6 +293,13 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 uv run scripts/tumblr/fetch_tagged_posts.py
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt --split posts
+```
+
+`tumblr/pages_to_csv.py`
+
+```bash
+uv run scripts/tumblr/pages_to_csv.py ace.md borders.md
+uv run scripts/tumblr/pages_to_csv.py ace.md --source https://people.uncw.edu/smithms/D-series.html
 ```
 
 ## unsplash
