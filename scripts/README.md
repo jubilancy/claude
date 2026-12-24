@@ -18,6 +18,19 @@ uv run scripts/awesome-mac/github_search_verify.py queries.txt --output repos.cs
 uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
 ```
 
+## blogger
+
+| Script | What it does |
+|---|---|
+| [`blogger/book_posts_to_csv.py`](blogger/book_posts_to_csv.py) | pasted Blogger book-cover posts (markdown) -&gt; one CSV row per image. |
+
+`blogger/book_posts_to_csv.py`
+
+```bash
+uv run scripts/blogger/book_posts_to_csv.py paste.md
+uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excluded left-out.csv
+```
+
 ## books
 
 | Script | What it does |
