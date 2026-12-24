@@ -19,12 +19,13 @@ The result is a Google Sheet. Do not send CSV files in chat.
 2. Profile every file first: entry layout, count of images or links, lines that fit no layout.
 3. Parse with a script. Check `scripts/` for one that already reads the layout (`scripts/blogger/`, `scripts/tumblr/`) before writing a new one. New scripts follow the repo's CLAUDE.md (docstring, results log, README rebuild).
 4. One row per item. Keep titles and names as written. Include the source link for each row.
-5. Everything not used goes to a `left out` tab with the reason or file name.
-6. Verify before uploading:
+5. Include the frontmatter and description at the top of each source file in a `source info` tab (file, field, value), using `scripts/tumblr/source_headers_to_csv.py`. Check its rows against the top of each file.
+6. Everything not used goes to a `left out` tab with the reason or file name.
+7. Verify before uploading:
    - every image or link in the source is in the rows or in `left out` (count them);
    - every image link answers; report or fix dead ones, and say which rows changed;
    - spot-check a few rows against the source, and look at images when you swap a link.
-7. Upload, then check the last row and the tab names in the sheet.
+8. Upload, then check the last row and the tab names in the sheet.
 
 ## Uploading
 
