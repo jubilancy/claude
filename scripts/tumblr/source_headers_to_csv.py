@@ -44,7 +44,7 @@ def header(text):
             if prose:
                 break
             heading = heading or line.lstrip("# ")
-        elif line.startswith(("![", "[![", "|", "[D-", "- ")):
+        elif line.startswith(("![", "[![", "|", "[D-", "- ", "](")) or line == "[":
             if prose:
                 break
         elif len(line) > 80:
