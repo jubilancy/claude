@@ -178,7 +178,9 @@ def list_page(client: Client, kind: str, title: str, limit: int) -> tuple[list[s
 def text_of(info: dict, key: str) -> str:
     """Metadata as plain text, links reduced to their words."""
     value = str((info.get("extmetadata", {}).get(key) or {}).get("value", ""))
-    return plain(re.sub(r"</?a\b[^>]*>", "", value))
+    value = re.sub(r"<(style|script)\b.*?</\1>", "", value, flags=re.I | re.S)  # page styling is not text
+    text = plain(re.sub(r"</?a\b[^>]*>", "", value))
+    return re.sub(r"^==\s*Summary\s*==\s*", "", text)  # a wiki heading left in; a sheet would read "=" as a formula
 
 
 def make_row(page: dict, source_file: str, collection: str, source_page: str, source_name: str) -> dict:
