@@ -35,6 +35,7 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 COLUMNS = {
     "superstock": ["collection", "item_id", "description", "image_url", "item_page",
@@ -52,7 +53,7 @@ COLUMNS = {
              "credit", "source_file"],
     "left-out": ["source_file", "content", "reason"],
 }
-IMAGE_COLUMNS = ["source_file", "collection", "title", "description", "creator", "image_url",
+IMAGE_COLUMNS = ["source_file", "file_name", "collection", "title", "description", "creator", "image_url",
                  "link", "source_page"]
 URL = re.compile(r"https?://(?:\\[()]|[^\s()<>|\"\]])+")
 IMAGE = re.compile(r"\[!\[(.*?)\]\((https?://[^\s)]+)\)\s*\]\((https?://[^\s)]+)", re.S)
@@ -336,8 +337,13 @@ def leftovers(text, name, out):
             out["left-out"].append([name, plain(line), "text not used in a row"])
 
 
+def file_name(url):
+    """The image's own file name, without the size prefix of Wikimedia thumbnails."""
+    return re.sub(r"^\d+px-", "", unquote(urlsplit(url).path.rsplit("/", 1)[1]))
+
+
 def all_images(out):
-    """One list of every image: file, collection, title, description, creator, image, link, source."""
+    """One list of every image: file, file name, collection, title, description, creator, image, link, source."""
     def rows(kind):
         return (dict(zip(COLUMNS[kind], row)) for row in out[kind])
 
@@ -359,7 +365,7 @@ def all_images(out):
         found[r["source_file"]].append([Path(r["source_file"]).stem, r["source_item"],
                                         r["text_before"], r["credit"], r["image_url"],
                                         r["source_item_link"], ""])
-    return [[name] + row for name, group in sorted(found.items(), key=lambda x: len(x[1]))
+    return [[name, file_name(row[4])] + row for name, group in sorted(found.items(), key=lambda x: len(x[1]))
             for row in group if row[4]]
 
 
