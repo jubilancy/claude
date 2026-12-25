@@ -1,0 +1,51 @@
+wikitext_split results log
+Run started : 2026-11-29 19:46:08
+Run finished: 2026-11-29 19:46:08  (duration 0.0s)
+Input file  : /root/.claude/uploads/32e24e62-e182-5d3b-8ee6-f5b3385eb9d6/a3acb633-merged_files.txt
+Output dir  : wiki-split
+
+SUMMARY (counted in source lines)
+  Total source lines                    : 2030
+  Written this run                      : 1851
+  Already done (skipped)                : 0
+  Skipped on purpose (markers, blanks)  : 179
+  Errors                                : 0
+  Warnings                              : 1
+
+SUCCESSFUL: WRITTEN (6 source files)
+  wiki-profile-template.txt (702 lines)
+    636 lines in 207 runs; types: categories, headings, images, javascript, links, prose, snippets, tables, templates, topicons, userboxes
+  my-userpage.txt (684 lines)
+    624 lines in 213 runs; types: categories, headings, html, images, javascript, links, prose, snippets, tables, templates, userboxes
+  wiki-profile-syntax.txt (246 lines)
+    227 lines in 53 runs; types: comments, headings, html, links, magic, prose, snippets, tables, templates
+  wiki-template_3.txt (265 lines)
+    256 lines in 54 runs; types: categories, headings, html, links, magic, prose, tables, templates, topicons, userboxes
+  wiki-css.txt (34 lines)
+    34 lines in 1 runs; types: css-layouts
+  wiki-profile-template_2.txt (81 lines)
+    74 lines in 6 runs; types: headings, html, links, tables, topicons, userboxes
+
+SUCCESSFUL: SKIPPED, ALREADY IN OUTPUT (0)
+  (none)
+
+SKIPPED ON PURPOSE: MARKER LINES AND BLANK LINES (6 source files)
+  wiki-profile-template.txt
+    2 marker lines, 66 blank lines outside blocks
+  my-userpage.txt
+    2 marker lines, 60 blank lines outside blocks
+  wiki-profile-syntax.txt
+    2 marker lines, 19 blank lines outside blocks
+  wiki-template_3.txt
+    2 marker lines, 9 blank lines outside blocks
+  wiki-css.txt
+    2 marker lines, 0 blank lines outside blocks
+  wiki-profile-template_2.txt
+    2 marker lines, 7 blank lines outside blocks
+
+ERRORS (0)
+  (none)
+
+WARNINGS (1)
+  wiki-profile-syntax.txt L21-80
+    long multi-line unit (60 lines) kept together
