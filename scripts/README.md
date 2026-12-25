@@ -153,6 +153,19 @@ uv run scripts/glam/awesome_verify.py --seeds my-seeds.txt --output awesome/glam
 uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM Tools"
 ```
 
+## pinterest
+
+| Script | What it does |
+|---|---|
+| [`pinterest/pins_to_csv.py`](pinterest/pins_to_csv.py) | merged Pinterest pin notes (markdown) -&gt; one CSV row per pin. |
+
+`pinterest/pins_to_csv.py`
+
+```bash
+uv run scripts/pinterest/pins_to_csv.py merged.md
+uv run scripts/pinterest/pins_to_csv.py merged.md --output pins.csv --source-name "My board.md" --check
+```
+
 ## raindrop
 
 | Script | What it does |
