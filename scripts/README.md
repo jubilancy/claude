@@ -365,6 +365,7 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 | [`web/sitemap_ends.py`](web/sitemap_ends.py) | first link, last link and link count for each sitemap URL. |
 | [`web/sitemap_images.py`](web/sitemap_images.py) | Match page URLs to their &lt;image:image&gt; URLs from a sitemap (Shopify style). |
 | [`web/sitemap_slug_types.py`](web/sitemap_slug_types.py) | count words like png, photo or mockup in each sitemap's link names. |
+| [`web/stock_landing_pages.py`](web/stock_landing_pages.py) | Vecteezy and Vexels image URLs -&gt; the landing page of each image. |
 
 `web/fetch_urls.py`
 
@@ -431,6 +432,14 @@ uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt -
 ```bash
 uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-types.csv
 uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --matches matches.csv
+```
+
+`web/stock_landing_pages.py`
+
+```bash
+uv run scripts/web/stock_landing_pages.py urls.txt                  # writes ./landing-pages.csv
+uv run scripts/web/stock_landing_pages.py urls.txt --output out.csv
+uv run scripts/web/stock_landing_pages.py urls.txt --force          # redo URLs already in the output
 ```
 
 ## webflow
