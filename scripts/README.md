@@ -18,6 +18,19 @@ uv run scripts/awesome-mac/github_search_verify.py queries.txt --output repos.cs
 uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
 ```
 
+## blogger
+
+| Script | What it does |
+|---|---|
+| [`blogger/book_posts_to_csv.py`](blogger/book_posts_to_csv.py) | pasted book-cover pages (markdown) -&gt; one CSV row per cover. |
+
+`blogger/book_posts_to_csv.py`
+
+```bash
+uv run scripts/blogger/book_posts_to_csv.py paste.md
+uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excluded left-out.csv
+```
+
 ## books
 
 | Script | What it does |
@@ -161,6 +174,19 @@ uv run scripts/images/cutouts.py photos.csv --limit 5       # try a few first
 uv run scripts/images/cutouts.py folder -o out --method flood
 ```
 
+## pinterest
+
+| Script | What it does |
+|---|---|
+| [`pinterest/pins_to_csv.py`](pinterest/pins_to_csv.py) | merged Pinterest pin notes (markdown) -&gt; one CSV row per pin. |
+
+`pinterest/pins_to_csv.py`
+
+```bash
+uv run scripts/pinterest/pins_to_csv.py merged.md
+uv run scripts/pinterest/pins_to_csv.py merged.md --output pins.csv --source-name "My board.md" --check
+```
+
 ## raindrop
 
 | Script | What it does |
@@ -218,7 +244,25 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 
 | Script | What it does |
 |---|---|
+| [`rawpixel/decode_image_urls.py`](rawpixel/decode_image_urls.py) | images.rawpixel.com URLs in any text file -&gt; CSV with base64 path parts decoded. |
+| [`rawpixel/list_from_links.py`](rawpixel/list_from_links.py) | Rawpixel image page links -&gt; list CSV and a urls.txt for rp-downloader.py. |
 | [`rawpixel/rawpixel_to_csv.py`](rawpixel/rawpixel_to_csv.py) | copy/pasted Rawpixel search pages (.md) -&gt; timestamped CSVs of image, link, title, license. |
+| [`rawpixel/rp-downloader.py`](rawpixel/rp-downloader.py) | export Rawpixel image metadata to a CSV (no images are downloaded). |
+| [`rawpixel/setup-cookie.py`](rawpixel/setup-cookie.py) | log in to Rawpixel in a browser window and save the session cookie to .env. |
+
+`rawpixel/decode_image_urls.py`
+
+```bash
+uv run scripts/rawpixel/decode_image_urls.py pasted.md
+uv run scripts/rawpixel/decode_image_urls.py a.md b.csv --output decoded.csv
+```
+
+`rawpixel/list_from_links.py`
+
+```bash
+uv run scripts/rawpixel/list_from_links.py links.csv
+uv run scripts/rawpixel/list_from_links.py links.csv --output list.csv --urls urls.txt
+```
 
 `rawpixel/rawpixel_to_csv.py`
 
@@ -226,6 +270,19 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matche
 uv run scripts/rawpixel/rawpixel_to_csv.py                       # every .md next to the script
 uv run scripts/rawpixel/rawpixel_to_csv.py --input-dir ~/notes   # a different folder
 uv run scripts/rawpixel/rawpixel_to_csv.py --keep-fragment       # leave the #tracking part on links
+```
+
+`rawpixel/rp-downloader.py`
+
+```bash
+uv run scripts/rawpixel/rp-downloader.py
+uv run scripts/rawpixel/rp-downloader.py --urls my-urls.txt --headless
+```
+
+`rawpixel/setup-cookie.py`
+
+```bash
+uv run scripts/rawpixel/setup-cookie.py
 ```
 
 ## superstock
@@ -261,7 +318,25 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 
 | Script | What it does |
 |---|---|
+| [`tumblr/clippings_to_csv.py`](tumblr/clippings_to_csv.py) | saved markdown clippings (galleries, shops, libraries, ebooks) -&gt; one CSV per kind. |
+| [`tumblr/cutouts_to_csv.py`](tumblr/cutouts_to_csv.py) | saved assemblage.rocks category pages (markdown) -&gt; CSVs for Google Sheets. |
 | [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
+| [`tumblr/pages_to_csv.py`](tumblr/pages_to_csv.py) | two saved pages (ACE Double westerns, Reusable Art categories) -&gt; CSVs for Google Sheets. |
+| [`tumblr/source_headers_to_csv.py`](tumblr/source_headers_to_csv.py) | frontmatter and intro text of saved markdown pages -&gt; source-info.csv. |
+
+`tumblr/clippings_to_csv.py`
+
+```bash
+uv run scripts/tumblr/clippings_to_csv.py page.md another.md
+uv run scripts/tumblr/clippings_to_csv.py page.md --pages ebooks/
+```
+
+`tumblr/cutouts_to_csv.py`
+
+```bash
+uv run scripts/tumblr/cutouts_to_csv.py cutouts/*.md
+uv run scripts/tumblr/cutouts_to_csv.py cutouts/*.md --check
+```
 
 `tumblr/fetch_tagged_posts.py`
 
@@ -269,6 +344,19 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 uv run scripts/tumblr/fetch_tagged_posts.py
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt --split posts
+```
+
+`tumblr/pages_to_csv.py`
+
+```bash
+uv run scripts/tumblr/pages_to_csv.py ace.md borders.md
+uv run scripts/tumblr/pages_to_csv.py ace.md --source https://people.uncw.edu/smithms/D-series.html
+```
+
+`tumblr/source_headers_to_csv.py`
+
+```bash
+uv run scripts/tumblr/source_headers_to_csv.py page.md another.md
 ```
 
 ## unsplash
@@ -295,7 +383,9 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 | [`web/flickr_sort.py`](web/flickr_sort.py) | sort a list of Flickr URLs by type into a markdown file |
 | [`web/shopify_collection_products.py`](web/shopify_collection_products.py) | For each Shopify collection URL, list its products with title and image URLs. |
 | [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
+| [`web/sitemap_ends.py`](web/sitemap_ends.py) | first link, last link and link count for each sitemap URL. |
 | [`web/sitemap_images.py`](web/sitemap_images.py) | Match page URLs to their &lt;image:image&gt; URLs from a sitemap (Shopify style). |
+| [`web/sitemap_slug_types.py`](web/sitemap_slug_types.py) | count words like png, photo or mockup in each sitemap's link names. |
 
 `web/fetch_urls.py`
 
@@ -343,11 +433,42 @@ uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com -
 uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --seen alerts.csv --seen-column handle
 ```
 
+`web/sitemap_ends.py`
+
+```bash
+uv run scripts/web/sitemap_ends.py https://example.com/sitemap.xml
+uv run scripts/web/sitemap_ends.py --input sitemaps.txt --output sitemap-ends.csv
+```
+
 `web/sitemap_images.py`
 
 ```bash
 uv run scripts/web/sitemap_images.py --sitemap "https://www.inspiraggio.com/sitemap_collections_1.xml?from=608917193035&to=647521698123" --urls urls.txt
 uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt --output matched.csv
+```
+
+`web/sitemap_slug_types.py`
+
+```bash
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-types.csv
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --matches matches.csv
+```
+
+## webflow
+
+| Script | What it does |
+|---|---|
+| [`webflow/webflow_to_jekyll.py`](webflow/webflow_to_jekyll.py) | turn a Webflow site (export zip or live link) into a Jekyll theme. |
+
+`webflow/webflow_to_jekyll.py`
+
+```bash
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip             # writes ./my-site-jekyll/
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/     # read the published site
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip --out theme --name my-theme
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/ --zip        # also write a .zip
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/ --max-pages 20
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip --force     # replace an earlier theme folder
 ```
 
 ## wiki-ingest
@@ -480,6 +601,7 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 |---|---|
 | [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
+| [`wikimedia/commons_to_sheet_csv.py`](wikimedia/commons_to_sheet_csv.py) | Wikimedia Commons links (images, categories, galleries) -&gt; CSV with the columns of the "all images" Google Sheet tab. |
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
 | [`wikimedia/thumb_to_file.py`](wikimedia/thumb_to_file.py) | Wikimedia thumbnail URLs -&gt; File: page URL + original file URL. |
 | [`wikimedia/wiki_info.py`](wikimedia/wiki_info.py) | Wikipedia URLs -&gt; title, url, Wikidata Q-number, AutoDesc description. |
@@ -511,6 +633,16 @@ uv run scripts/wikimedia/commons_to_csv.py --sizes 250,500,1920 --limit 100 --no
 uv run scripts/wikimedia/commons_to_csv.py --md                     # newest CSV in commons-out -> gallery_<timestamp>.md
 uv run scripts/wikimedia/commons_to_csv.py --md commons-out/commons_2026-11-14_120000.csv --rows 1-20,35
 uv run scripts/wikimedia/commons_to_csv.py --md --category "Bellis" --tag daisy --size 500
+```
+
+`wikimedia/commons_to_sheet_csv.py`
+
+```bash
+uv run scripts/wikimedia/commons_to_sheet_csv.py                          # reads ./urls.txt
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md more-links.txt  # any text files with links in them
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --subcats 0     # no sub-categories (1 = one level down, ...)
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --limit 100     # at most 100 images per category, sub-category or gallery
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --output out_dir
 ```
 
 `wikimedia/sort_markdown.py`
