@@ -139,6 +139,19 @@ uv run scripts/discord/discord_export.py CHANNEL_ID [CHANNEL_ID ...] [options]
 uv run scripts/discord/discord_export.py --guild GUILD_ID [options]     # every readable text channel
 ```
 
+## exclassics
+
+| Script | What it does |
+|---|---|
+| [`exclassics/herbal_illustrations.py`](exclassics/herbal_illustrations.py) | Match Gerard's Herbal figure links to their image URLs. |
+
+`exclassics/herbal_illustrations.py`
+
+```bash
+uv run scripts/exclassics/herbal_illustrations.py list.txt --output herbal.csv
+uv run scripts/exclassics/herbal_illustrations.py list.txt --output herbal.csv --check
+```
+
 ## glam
 
 | Script | What it does |
