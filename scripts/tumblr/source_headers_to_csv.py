@@ -11,6 +11,8 @@ What it does:
 - "heading": the first heading, unless it only repeats the title.
 - "description_text": the intro prose before the first image, table or entry; on a page
   with no prose, the lines of its title page.
+- Firecrawl batch .json files: title, description, keywords, language, addresses and first
+  heading from each page's metadata; a value shared by several pages is listed once.
 - Makes no network requests.
 - Writes results-log-{timestamp}.txt in the current folder every run.
 
@@ -20,6 +22,7 @@ Usage:
 
 import argparse
 import csv
+import json
 import re
 from datetime import datetime
 from pathlib import Path
@@ -71,6 +74,18 @@ def header(text):
     return rows
 
 
+def scraped_header(text):
+    rows = []
+    for page in json.loads(text):
+        meta = page["metadata"]
+        found = [("title", meta.get("title")), ("source", meta.get("sourceURL")),
+                 ("description", meta.get("description")), ("keywords", meta.get("keywords")),
+                 ("language", meta.get("language")),
+                 ("heading", next((h["text"] for h in meta.get("headings", [])), ""))]
+        rows += [x for x in found if x[1] and x not in rows]
+    return sorted(rows)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("files", nargs="+")
@@ -80,8 +95,9 @@ def main():
     rows, done, empty, errors = [], [], [], []
     for name in args.files:
         try:
-            found = header(Path(name).read_text(encoding="utf-8-sig"))
-        except (OSError, UnicodeError) as exc:  # one bad file never stops the run
+            text = Path(name).read_text(encoding="utf-8-sig")
+            found = scraped_header(text) if name.lower().endswith(".json") else header(text)
+        except (OSError, UnicodeError, ValueError, KeyError, TypeError, AttributeError) as exc:  # one bad file never stops the run
             errors.append((name, str(exc)))
             continue
         if not found:

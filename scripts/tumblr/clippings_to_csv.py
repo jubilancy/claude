@@ -19,6 +19,7 @@ What it does:
     prints.csv         Public Domain Review print shop, one row per print or shop section
     source-library.csv  Source Library pages, one row per book, gallery image,
                        article or section text
+                       (also a Firecrawl batch .json of Source Library gallery pages)
     bodleian.csv       Digital Bodleian collections, one row per collection
     bodleian-links.csv  the plain link list at the end of a Digital Bodleian page
 - Illustration titles are paired with image files only when the link, or the page number
@@ -40,6 +41,7 @@ Usage:
 
 import argparse
 import csv
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -529,6 +531,28 @@ def source_library(text, name, out):
     return used
 
 
+def gallery_cards(pages, name, out):
+    """Source Library gallery search pages of a Firecrawl batch; "pages" is a list of (address, markdown)."""
+    card = re.compile(r"\[!\[(?P<alt>(?:\\.|[^\]\\])*)\]\((?P<image>https?://\S+?)\)(?P<words>(?:\\.|[^\]\\])*)\]"
+                      r"\((?P<link>https://sourcelibrary\.org/gallery/image/[^\s)]+)\)", re.S)
+    used = []
+    for address, text in pages:
+        kind = parse_qs(urlsplit(address).query).get("type", ["gallery"])[0]
+        for m in card.finditer(text):
+            lines = [re.sub(r"\\(?=[^\w\s])", "", x.rstrip("\\").strip()) for x in m["words"].splitlines()]
+            title, *byline = [x for x in lines if x]
+            if len(byline) > 1:
+                raise ValueError(f"unexpected lines in the card {m['link']}")
+            author, year = re.fullmatch(r"(.*?)(?:(?:^|, )(\d{3,4}))?", "".join(byline)).groups(default="")
+            row = dict.fromkeys(COLUMNS["source-library"], "")
+            row.update(section=kind, kind="gallery image", title=title, author=author, year=year,
+                       details=f"Listed on {address}", image_url=m["image"], link=m["link"], source_file=name,
+                       description=re.sub(r"\\(?=[^\w\s])", "", m["alt"]))
+            out["source-library"].append(list(row.values()))
+            used.append(m[0])
+    return used
+
+
 def bodleian(text, name, out):
     page, _, links = text.partition("# Copyright")
     source = re.search(r"\((https://digital\.bodleian\.ox\.ac\.uk/browse/)", page)[1]
@@ -574,7 +598,7 @@ def leftovers(text, name, out, used=()):
 def file_name(url):
     """The image's own file name, without the size prefix of Wikimedia thumbnails."""
     parts = urlsplit(url)
-    if parts.path == "/_next/image":  # a resized copy; the address holds the original
+    if parts.path in ("/_next/image", "/api/crop-image"):  # a resized or cropped copy; the address holds the original
         return file_name(parse_qs(parts.query)["url"][0])
     iiif = re.search(r"/iiif/image/([^/]+)/", parts.path)
     if iiif:  # every file is called default.jpg; the id is what tells them apart
@@ -624,8 +648,9 @@ def all_images(out):
                                         r["link"], ""])
     for r in rows("source-library"):
         words = "\n".join(filter(None, [r["year"], r["description"], r["image_text"]]))
+        listed = r["details"].partition("Listed on ")[2]
         found[r["source_file"]].append([r["section"], r["title"], words, r["author"], r["image_url"],
-                                        r["link"], ""])
+                                        r["link"], listed])
     for r in rows("bodleian"):
         found[r["source_file"]].append([": ".join(filter(None, [r["section"], r["group"]])),
                                         r["collection"], "", "", r["image_url"], r["link"],
@@ -634,8 +659,21 @@ def all_images(out):
             for row in group if row[4]]
 
 
+def scraped_pages(text):
+    """(address, markdown) of each page of a Firecrawl batch file, in address order."""
+    pages = [(p["metadata"]["sourceURL"], unescape(p["markdown"])) for p in json.loads(text)]
+    return sorted(pages, key=lambda p: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", p[0])])
+
+
 def convert(text, name, out, pages=None):
     used = ()
+    if name.lower().endswith(".json"):
+        scraped = scraped_pages(text)
+        if not all(address.startswith("https://sourcelibrary.org/gallery") for address, _ in scraped):
+            raise ValueError("no known layout")
+        used = gallery_cards(scraped, name, out)
+        leftovers("\n".join(words for _, words in scraped), name, out, used)
+        return
     text = unescape(re.sub(r"<(svg|iframe)\b.*?</\1>", "", text, flags=re.S))
     text = re.sub(r' src="blob:[^"]*"', "", text)  # an address that only worked in that browser tab
     if "superstock.com/asset/" in text:
