@@ -53,10 +53,10 @@ def header(text):
             rows.append((field[1].lower(), re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", field[2])))
         elif line.startswith(("|", "[Illustration", "**[Illustration")):
             break
-        elif line.startswith(("![", "[![", "[D-", "- ", "](")) or line == "[":
-            if prose or rows:
+        elif line.startswith(("[D-", "- ", "](")) or "![" in line or line == "[":
+            if prose or rows or (heading and not top):
                 break
-        elif re.fullmatch(r"(\[[^\]]*\]\([^)]*\)[;, ]*)+", line):  # nothing but links
+        elif re.fullmatch(r"(\[[^\]]*\]\([^)]*\)[;, ]*)+|slide \d+.*", line):  # nothing but links, or a page counter
             continue
         elif line:
             top.append(shown.strip("*_ "))

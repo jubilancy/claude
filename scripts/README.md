@@ -284,7 +284,7 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 
 | Script | What it does |
 |---|---|
-| [`tumblr/clippings_to_csv.py`](tumblr/clippings_to_csv.py) | saved markdown clippings (stock galleries, ebooks, GIF posts) -&gt; one CSV per kind. |
+| [`tumblr/clippings_to_csv.py`](tumblr/clippings_to_csv.py) | saved markdown clippings (galleries, shops, libraries, ebooks) -&gt; one CSV per kind. |
 | [`tumblr/cutouts_to_csv.py`](tumblr/cutouts_to_csv.py) | saved assemblage.rocks category pages (markdown) -&gt; CSVs for Google Sheets. |
 | [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
 | [`tumblr/pages_to_csv.py`](tumblr/pages_to_csv.py) | two saved pages (ACE Double westerns, Reusable Art categories) -&gt; CSVs for Google Sheets. |
