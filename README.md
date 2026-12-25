@@ -6,7 +6,7 @@ Scripts, notes and small projects, kept in one repo and slowly turning into dotf
 
 | Path | What lives there |
 |---|---|
-| [`scripts/`](scripts/README.md) | Command-line tools, one folder per topic (`books`, `cosmos`, `discord`, `tumblr`, `web`, `wikimedia`). Its README is generated. |
+| [`scripts/`](scripts/README.md) | Command-line tools, one folder per topic (`books`, `cosmos`, `discord`, `tumblr`, `web`, `webflow`, `wikimedia`). Its README is generated. |
 | [`arena/`](arena/README.md) | Pinterest and Flickr to Are.na scripts, plus `wiki_to_csv.py`. |
 | [`awesome/`](awesome) | Curated lists in Markdown: Claude Code CLI tools, RSS tools, GLAM tools. |
 | [`bluesky-bulk/`](bluesky-bulk) | Bulk-post to Bluesky from a CSV. |
@@ -16,7 +16,7 @@ Scripts, notes and small projects, kept in one repo and slowly turning into dotf
 | [`sept-01/`](sept-01) | A canvas sketch in plain HTML, CSS and JavaScript. |
 | [`isbn/`](isbn) | ISBN lookup results as CSV. |
 | [`data/`](data) | Loose data files that belong to no single tool. |
-| [`.claude/skills/`](.claude/skills) | Claude Code skills (`glossary`, `pinimg-dedupe`, `raindrop-organize`). |
+| [`.claude/skills/`](.claude/skills) | Claude Code skills (`glossary`, `pinimg-dedupe`, `raindrop-organize`, `webflow-to-jekyll`). |
 | [`CLAUDE.md`](CLAUDE.md), [`HANDOFF.md`](HANDOFF.md) | Standing instructions for Claude sessions, and notes from an earlier one. |
 
 ## Conventions

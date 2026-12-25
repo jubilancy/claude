@@ -433,6 +433,23 @@ uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-type
 uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --matches matches.csv
 ```
 
+## webflow
+
+| Script | What it does |
+|---|---|
+| [`webflow/webflow_to_jekyll.py`](webflow/webflow_to_jekyll.py) | turn a Webflow site (export zip or live link) into a Jekyll theme. |
+
+`webflow/webflow_to_jekyll.py`
+
+```bash
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip             # writes ./my-site-jekyll/
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/     # read the published site
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip --out theme --name my-theme
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/ --zip        # also write a .zip
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/ --max-pages 20
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip --force     # replace an earlier theme folder
+```
+
 ## wiki-ingest
 
 | Script | What it does |
