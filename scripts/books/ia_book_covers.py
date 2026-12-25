@@ -1,0 +1,107 @@
+# /// script
+# requires-python = ">=3.11"
+# ///
+"""ia_book_covers.py - pre-1931 book covers and metadata from the Internet Archive as CollectionBuilder-CSV rows
+
+Takes the most downloaded books in an Internet Archive collection published 1930 or
+earlier, checks that each cover image loads, and saves a thumbnail to thumbs/ for
+review. Writes book-covers.csv, left-out.csv and a results-log-*.txt to the current folder.
+
+Usage:
+    uv run scripts/books/ia_book_covers.py
+    uv run scripts/books/ia_book_covers.py --collection iacl --rows 60 --exclude exclude.txt
+(exclude.txt: one "identifier<TAB>reason" per line)
+"""
+import argparse, csv, html, json, pathlib, re, time, urllib.parse, urllib.request
+from datetime import datetime
+
+COLS = ["objectid", "title", "creator", "date", "description", "subject", "source", "identifier",
+        "type", "format", "language", "rights", "rightsstatement", "display_template",
+        "object_location", "image_small", "image_thumb", "image_alt_text"]
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "book-cover-fetch/1.0"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return r.read()
+
+
+def text(value):
+    if isinstance(value, list):
+        value = "; ".join(map(str, value))
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", str(value or ""))).split())
+
+
+def write(path, header, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        w.writerows(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--collection", default="iacl")
+    ap.add_argument("--rows", type=int, default=60)
+    ap.add_argument("--exclude")
+    args = ap.parse_args()
+    start = datetime.now()
+    skip = {}
+    if args.exclude:
+        skip = dict(line.split("\t", 1) for line in pathlib.Path(args.exclude).read_text().splitlines() if line)
+    done, left, errors, docs, seen = [], [], [], [], set()
+    query = f"collection:{args.collection} AND mediatype:texts AND date:[1800-01-01 TO 1930-12-31]"
+    fields = ["identifier", "title", "creator", "date", "description", "subject", "language"]
+    params = {"q": query, "fl[]": fields, "sort[]": "downloads desc", "rows": args.rows, "output": "json"}
+    try:
+        url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params, doseq=True)
+        docs = json.loads(get(url))["response"]["docs"]
+    except Exception as e:
+        errors.append((query, str(e)))
+    pathlib.Path("thumbs").mkdir(exist_ok=True)
+    for d in docs:
+        ident, title = d["identifier"], text(d.get("title"))
+        key = re.sub(r"\W+", "", title.lower())
+        if ident in skip:
+            left.append((ident, skip[ident]))
+            continue
+        if key in seen:
+            left.append((ident, "duplicate title"))
+            continue
+        base = f"https://archive.org/download/{ident}/page/cover"
+        try:
+            (pathlib.Path("thumbs") / f"{ident}.jpg").write_bytes(get(base + "_w300.jpg"))
+        except Exception as e:
+            errors.append((ident, f"cover did not load: {e}"))
+            continue
+        seen.add(key)
+        done.append([f"cover_{len(done) + 1:03}", title, text(d.get("creator")), d["date"][:4],
+                     text(d.get("description")), text(d.get("subject")),
+                     f"https://archive.org/details/{ident}", ident, "Image;StillImage", "image/jpeg",
+                     text(d.get("language")), "Public domain in the United States (published before 1931)",
+                     "http://rightsstatements.org/vocab/NoC-US/1.0/", "image",
+                     base + "_w1200.jpg", base + "_w800.jpg", base + "_w300.jpg", ""])
+        time.sleep(1)
+    write("book-covers.csv", COLS, done)
+    write("left-out.csv", ["identifier", "reason"], left + errors)
+    end = datetime.now()
+    log = f"results-log-{start:%Y-%m-%d_%H%M%S}.txt"
+
+    def section(head, items):
+        return [f"{head} ({len(items)})"] + ([f"{a}\n    {b}" for a, b in items] or ["(none)"]) + [""]
+
+    lines = [f"Run started : {start:%Y-%m-%d %H:%M:%S}",
+             f"Run finished: {end:%Y-%m-%d %H:%M:%S} ({(end - start).seconds}s)",
+             f"Input : {query}", "Output: book-covers.csv, left-out.csv, thumbs/", "",
+             "SUMMARY", f"total: {len(docs)}", f"done this run: {len(done)}",
+             "already done (skipped): 0", f"skipped on purpose: {len(left)}", f"errors: {len(errors)}", ""]
+    lines += section("SUCCESSFUL: WRITTEN", [(r[7], r[0]) for r in done])
+    lines += section("SKIPPED ON PURPOSE: duplicate or excluded", left)
+    lines += section("ERRORS", errors) + section("WARNINGS", [])
+    with open(log, "x", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    print(f"{len(done)} written, {len(left)} left out, {len(errors)} errors\nLog: {log}")
+
+
+if __name__ == "__main__":
+    main()
