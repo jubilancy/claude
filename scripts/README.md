@@ -300,6 +300,7 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 | [`tumblr/clippings_to_csv.py`](tumblr/clippings_to_csv.py) | saved markdown clippings (galleries, shops, libraries, ebooks) -&gt; one CSV per kind. |
 | [`tumblr/cutouts_to_csv.py`](tumblr/cutouts_to_csv.py) | saved assemblage.rocks category pages (markdown) -&gt; CSVs for Google Sheets. |
 | [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
+| [`tumblr/merge_sheet_tabs.py`](tumblr/merge_sheet_tabs.py) | turn a many-tab image sheet into two tabs: all-images and exclusions. |
 | [`tumblr/pages_to_csv.py`](tumblr/pages_to_csv.py) | two saved pages (ACE Double westerns, Reusable Art categories) -&gt; CSVs for Google Sheets. |
 | [`tumblr/source_headers_to_csv.py`](tumblr/source_headers_to_csv.py) | frontmatter and intro text of saved markdown pages -&gt; source-info.csv. |
 
@@ -323,6 +324,13 @@ uv run scripts/tumblr/cutouts_to_csv.py cutouts/*.md --check
 uv run scripts/tumblr/fetch_tagged_posts.py
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt --split posts
+```
+
+`tumblr/merge_sheet_tabs.py`
+
+```bash
+uv run scripts/tumblr/merge_sheet_tabs.py sheet.xlsx
+uv run scripts/tumblr/merge_sheet_tabs.py sheet.xlsx --out csv
 ```
 
 `tumblr/pages_to_csv.py`
