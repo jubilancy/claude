@@ -7,8 +7,10 @@ source_headers_to_csv.py - frontmatter and intro text of saved markdown pages ->
 
 What it does:
 - One row per frontmatter property (file, field, value).
-- "heading": the first heading, when the frontmatter has no title.
-- "description_text": the intro prose before the first image, table or entry.
+- One row per "**Field**: value" line at the top (Project Gutenberg pages have these).
+- "heading": the first heading, unless it only repeats the title.
+- "description_text": the intro prose before the first image, table or entry; on a page
+  with no prose, the lines of its title page.
 - Makes no network requests.
 - Writes results-log-{timestamp}.txt in the current folder every run.
 
@@ -38,22 +40,34 @@ def header(text):
         rows = [(k, "; ".join(filter(None, v))) for k, v in items.items() if any(v)]
         text = text[front.end():]
 
-    heading, prose = "", []
+    heading, prose, top = "", [], []
     for line in (x.strip() for x in text.splitlines()):
+        field = re.match(r"\*\*([^*]+)\*\*:\s*(.+)", line)
+        shown = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line)
         if line.startswith("#"):
-            if prose:
+            if prose or (top and heading):
                 break
-            heading = heading or line.lstrip("# ")
-        elif line.startswith(("![", "[![", "|", "[D-", "- ", "](")) or line == "[":
-            if prose:
+            if line.strip("# ") != "Untitled":
+                heading = heading or line.lstrip("# ")
+        elif field and not prose:
+            rows.append((field[1].lower(), re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", field[2])))
+        elif line.startswith(("|", "[Illustration", "**[Illustration")):
+            break
+        elif line.startswith(("[D-", "- ", "](")) or "![" in line or line == "[":
+            if prose or rows or (heading and not top):
                 break
-        elif len(line) > 80:
-            prose.append(re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line))
+        elif re.fullmatch(r"(\[[^\]]*\]\([^)]*\)[;, ]*)+|slide \d+.*", line):  # nothing but links, or a page counter
+            continue
+        elif line:
+            top.append(shown.strip("*_ "))
+            if len(line) > 80 and shown.strip() and not line.startswith("http"):
+                prose.append(shown)
 
-    if heading and not any(k == "title" for k, _ in rows):
+    if heading and heading not in (v for k, v in rows if k == "title"):
         rows.append(("heading", heading))
-    if prose:
-        rows.append(("description_text", "\n\n".join(prose)))
+    intro = "\n\n".join(prose) or ("" if rows[1:] else "\n".join(filter(None, top)))
+    if intro:
+        rows.append(("description_text", intro))
     return rows
 
 
