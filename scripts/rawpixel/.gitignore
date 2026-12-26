@@ -1,0 +1,5 @@
+.env
+.chrome-profile/
+urls.txt
+*.csv
+results-log-*.txt
