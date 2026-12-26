@@ -605,6 +605,7 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 | Script | What it does |
 |---|---|
 | [`wikimedia/commons_book_covers.py`](wikimedia/commons_book_covers.py) | public domain book covers from Wikimedia Commons to CollectionBuilder-CSV rows |
+| [`wikimedia/commons_files_to_collectionbuilder.py`](wikimedia/commons_files_to_collectionbuilder.py) | turn a list of Wikimedia Commons image links into CollectionBuilder rows |
 | [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
 | [`wikimedia/commons_to_sheet_csv.py`](wikimedia/commons_to_sheet_csv.py) | Wikimedia Commons links (images, categories, galleries) -&gt; CSV with the columns of the "all images" Google Sheet tab. |
@@ -621,6 +622,14 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 ```bash
 uv run scripts/wikimedia/commons_book_covers.py
 uv run scripts/wikimedia/commons_book_covers.py "Category:Art Nouveau book covers" --max 60
+```
+
+`wikimedia/commons_files_to_collectionbuilder.py`
+
+```bash
+uv run scripts/wikimedia/commons_files_to_collectionbuilder.py links.txt --tab my_posters --prefix poster
+uv run scripts/wikimedia/commons_files_to_collectionbuilder.py range.json --subject "Posters by Edward Penfield" --extra extra.csv
+uv run scripts/wikimedia/commons_files_to_collectionbuilder.py links.txt --start 513 --check-images
 ```
 
 `wikimedia/commons_search.py`
