@@ -40,6 +40,7 @@ uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excl
 | [`books/flickr_covers.py`](books/flickr_covers.py) | book cover photos from Flickr searches as CollectionBuilder-CSV rows |
 | [`books/goodreads_fetch.py`](books/goodreads_fetch.py) | Goodreads list / shelf fetcher |
 | [`books/ia_book_covers.py`](books/ia_book_covers.py) | book covers (pre-1931 by default) and metadata from the Internet Archive as CollectionBuilder-CSV rows |
+| [`books/ia_links_to_collectionbuilder.py`](books/ia_links_to_collectionbuilder.py) | turn a list of saved Internet Archive links into CollectionBuilder rows |
 
 `books/aukro_titles.py`
 
@@ -76,6 +77,13 @@ uv run scripts/books/goodreads_fetch.py --urls my.txt --out books --delay 5
 uv run scripts/books/ia_book_covers.py
 uv run scripts/books/ia_book_covers.py --collection iacl --rows 60 --exclude exclude.txt
 uv run scripts/books/ia_book_covers.py --publisher "McLoughlin" --publisher "Kelmscott" --rows 8
+```
+
+`books/ia_links_to_collectionbuilder.py`
+
+```bash
+uv run scripts/books/ia_links_to_collectionbuilder.py bookmarks.csv
+uv run scripts/books/ia_links_to_collectionbuilder.py range.json --skip-folder "IA Collections" --tab ia_items
 ```
 
 ## claude-project-exporter
