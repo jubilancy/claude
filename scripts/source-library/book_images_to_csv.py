@@ -11,13 +11,12 @@ What it does:
 - Joins it to a notes CSV written by hand or by Claude (one row per picture:
   scan_page, printed_page, title, kind, section, person, description, tags,
   page_text, citation_link, listed_image_url, crop).
-- image_url is the picture the site has already cut out (listed_image_url), or a
-  crop link made by the Internet Archive from the original scan (crop is an IIIF
-  region such as pct:17,15,60,55), or the full page scan when there is neither.
-  image_type says which. Crop links need no upload or hosting.
+- image_url is always the full page scan, uncropped.
 - Writes source-library.csv (one row per picture) and
-  source-library-exclusions.csv (the uncropped full page scans) in the output
-  folder. Rows of other books in those files are kept. Rows of the same book are
+  source-library-exclusions.csv (cropped versions) in the output folder. A
+  cropped version is the picture the site has already cut out
+  (listed_image_url), or a crop link made by the Internet Archive from the
+  original scan (crop is an IIIF region such as pct:17,15,60,55). Rows of other books in those files are kept. Rows of the same book are
   replaced, so a book can be run again.
 - Asks each image link for its headers and records the answer in link_status.
 - With --images FOLDER, also saves each picture there under its file_name.
@@ -129,27 +128,26 @@ def main():
             errors.append((f"page {page}", "not in the manifest"))
             continue
         name = re.sub(r"[^a-z0-9]+", "-", note["title"].lower()).strip("-")
+        crop, made_by = "", ""
         if note["listed_image_url"]:
-            image, kind = note["listed_image_url"], "cropped by Source Library"
+            crop, made_by = note["listed_image_url"], "Source Library"
         elif note.get("crop"):
-            image, kind = f"{crops[page]}/{note['crop']}/{CROP_WIDTH},/0/default.jpg", "cropped from the Internet Archive scan"
-        else:
-            image, kind = scans[page], "full page scan"
+            crop, made_by = f"{crops[page]}/{note['crop']}/{CROP_WIDTH},/0/default.jpg", "a crop link"
         shared = {"book_title": meta["Title"], "title": note["title"], "link": f"{book_url}?page={page}",
                   "scan_page": page, "printed_page": note["printed_page"], "book_url": book_url}
         rows.append({
             **shared,
             **{k: note[k] for k in ("person", "kind", "section", "description", "tags", "citation_link", "page_text")},
-            "file_name": f"{int(page):04d}-{name}.jpg", "image_url": image, "image_type": kind,
+            "file_name": f"{int(page):04d}-{name}.jpg", "image_url": scans[page], "image_type": "full page scan",
             "author": meta.get("Author", ""), "year": meta.get("Date", ""),
             "place": meta.get("Place of Publication", ""),
             "publisher": meta.get("Publisher", "").replace("|", "; "),
             "book_description": args.about, "original_scan": source,
             "license": re.sub(r"<[^>]+>", "", meta.get("License", "")),
         })
-        if image != scans[page]:
-            excluded.append({**shared, "image_url": scans[page],
-                             "reason": "full page scan; the cropped picture is in source-library.csv"})
+        if crop:
+            excluded.append({**shared, "image_url": crop,
+                             "reason": f"cropped version (by {made_by}); the full page is in source-library.csv"})
 
     urls = sorted({r["image_url"] for r in rows + excluded})
     with ThreadPoolExecutor(6) as pool:
@@ -184,9 +182,9 @@ def main():
               f"Output      : {main_csv.resolve()}, {excluded_csv.resolve()}",
               "", "SUMMARY", f"  total: {len(notes)}", f"  done this run: {len(rows)}",
               f"  already done (rows of other books, kept): {kept}",
-              f"  skipped on purpose (full page scans): {len(excluded)}", f"  errors: {len(errors)}"]
+              f"  skipped on purpose (cropped versions): {len(excluded)}", f"  errors: {len(errors)}"]
     for heading, items in (("SUCCESSFUL: WRITTEN", [(r["image_url"], r["title"]) for r in rows]),
-                           ("SKIPPED ON PURPOSE: full page scan, listed in exclusions",
+                           ("SKIPPED ON PURPOSE: cropped version, listed in exclusions",
                             [(r["image_url"], r["title"]) for r in excluded]),
                            ("ERRORS", errors), ("WARNINGS", warnings)):
         report += ["", f"{heading} ({len(items)})"]
