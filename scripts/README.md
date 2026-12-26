@@ -37,7 +37,9 @@ uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excl
 |---|---|
 | [`books/aukro_titles.py`](books/aukro_titles.py) | Aukro.cz listing URLs -&gt; full book titles (from each page's &lt;title&gt;). |
 | [`books/bookmark_titles.py`](books/bookmark_titles.py) | Raindrop bookmark dump (JSON) -&gt; clean list of book titles. |
+| [`books/flickr_covers.py`](books/flickr_covers.py) | book cover photos from Flickr searches as CollectionBuilder-CSV rows |
 | [`books/goodreads_fetch.py`](books/goodreads_fetch.py) | Goodreads list / shelf fetcher |
+| [`books/ia_book_covers.py`](books/ia_book_covers.py) | book covers (pre-1931 by default) and metadata from the Internet Archive as CollectionBuilder-CSV rows |
 
 `books/aukro_titles.py`
 
@@ -53,12 +55,27 @@ uv run scripts/books/bookmark_titles.py books.json
 uv run scripts/books/bookmark_titles.py books.json --csv titles.csv --txt titles.txt
 ```
 
+`books/flickr_covers.py`
+
+```bash
+uv run scripts/books/flickr_covers.py "https://www.flickr.com/search/?text=penguin+paperback+1960s"
+uv run scripts/books/flickr_covers.py URL URL --limit 60 --title-match "penguin|pelican"
+```
+
 `books/goodreads_fetch.py`
 
 ```bash
 uv run scripts/books/goodreads_fetch.py                       # urls.txt -> goodreads-out/
 uv run scripts/books/goodreads_fetch.py --format csv          # CSV only
 uv run scripts/books/goodreads_fetch.py --urls my.txt --out books --delay 5
+```
+
+`books/ia_book_covers.py`
+
+```bash
+uv run scripts/books/ia_book_covers.py
+uv run scripts/books/ia_book_covers.py --collection iacl --rows 60 --exclude exclude.txt
+uv run scripts/books/ia_book_covers.py --publisher "McLoughlin" --publisher "Kelmscott" --rows 8
 ```
 
 ## claude-project-exporter
@@ -578,6 +595,7 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 
 | Script | What it does |
 |---|---|
+| [`wikimedia/commons_book_covers.py`](wikimedia/commons_book_covers.py) | public domain book covers from Wikimedia Commons to CollectionBuilder-CSV rows |
 | [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
 | [`wikimedia/commons_to_sheet_csv.py`](wikimedia/commons_to_sheet_csv.py) | Wikimedia Commons links (images, categories, galleries) -&gt; CSV with the columns of the "all images" Google Sheet tab. |
@@ -588,6 +606,13 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 | [`wikimedia/wikidata_candidates.py`](wikimedia/wikidata_candidates.py) | terms -&gt; top Wikidata candidates (Q-id, label, description). |
 | [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
 | [`wikimedia/wp_tags.py`](wikimedia/wp_tags.py) | List every tag on a WordPress site (via its REST API), no posts fetched. |
+
+`wikimedia/commons_book_covers.py`
+
+```bash
+uv run scripts/wikimedia/commons_book_covers.py
+uv run scripts/wikimedia/commons_book_covers.py "Category:Art Nouveau book covers" --max 60
+```
 
 `wikimedia/commons_search.py`
 
