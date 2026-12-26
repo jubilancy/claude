@@ -37,8 +37,9 @@ uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excl
 |---|---|
 | [`books/aukro_titles.py`](books/aukro_titles.py) | Aukro.cz listing URLs -&gt; full book titles (from each page's &lt;title&gt;). |
 | [`books/bookmark_titles.py`](books/bookmark_titles.py) | Raindrop bookmark dump (JSON) -&gt; clean list of book titles. |
+| [`books/flickr_covers.py`](books/flickr_covers.py) | book cover photos from Flickr searches as CollectionBuilder-CSV rows |
 | [`books/goodreads_fetch.py`](books/goodreads_fetch.py) | Goodreads list / shelf fetcher |
-| [`books/ia_book_covers.py`](books/ia_book_covers.py) | pre-1931 book covers and metadata from the Internet Archive as CollectionBuilder-CSV rows |
+| [`books/ia_book_covers.py`](books/ia_book_covers.py) | book covers (pre-1931 by default) and metadata from the Internet Archive as CollectionBuilder-CSV rows |
 
 `books/aukro_titles.py`
 
@@ -52,6 +53,13 @@ uv run scripts/books/aukro_titles.py urls.txt --output titles.csv --force
 ```bash
 uv run scripts/books/bookmark_titles.py books.json
 uv run scripts/books/bookmark_titles.py books.json --csv titles.csv --txt titles.txt
+```
+
+`books/flickr_covers.py`
+
+```bash
+uv run scripts/books/flickr_covers.py "https://www.flickr.com/search/?text=penguin+paperback+1960s"
+uv run scripts/books/flickr_covers.py URL URL --limit 60 --title-match "penguin|pelican"
 ```
 
 `books/goodreads_fetch.py`

@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # ///
-"""ia_book_covers.py - pre-1931 book covers and metadata from the Internet Archive as CollectionBuilder-CSV rows
+"""ia_book_covers.py - book covers (pre-1931 by default) and metadata from the Internet Archive as CollectionBuilder-CSV rows
 
 Takes the most downloaded books in an Internet Archive collection published 1930 or
 earlier, checks that each cover image loads, and saves a thumbnail to thumbs/ for
@@ -11,7 +11,8 @@ Usage:
     uv run scripts/books/ia_book_covers.py
     uv run scripts/books/ia_book_covers.py --collection iacl --rows 60 --exclude exclude.txt
     uv run scripts/books/ia_book_covers.py --publisher "McLoughlin" --publisher "Kelmscott" --rows 8
-(--publisher searches all texts by publisher name, taking --rows books for each. exclude.txt: one "identifier<TAB>reason" per line)
+(--from-year and --to-year change the dates; books after 1930 may still be in copyright.
+--publisher searches all texts by publisher name, taking --rows books for each. exclude.txt: one "identifier<TAB>reason" per line)
 """
 import argparse, csv, html, json, pathlib, re, time, urllib.parse, urllib.request
 from datetime import datetime
@@ -46,6 +47,8 @@ def main():
     ap.add_argument("--rows", type=int, default=60)
     ap.add_argument("--exclude")
     ap.add_argument("--publisher", action="append")
+    ap.add_argument("--from-year", type=int, default=1800)
+    ap.add_argument("--to-year", type=int, default=1930)
     args = ap.parse_args()
     start = datetime.now()
     skip = {}
@@ -55,7 +58,7 @@ def main():
     scopes = [f'publisher:("{p}")' for p in args.publisher] if args.publisher else [f"collection:{args.collection}"]
     fields = ["identifier", "title", "creator", "date", "description", "subject", "language", "publisher"]
     for n, scope in enumerate(scopes):
-        query = f"{scope} AND mediatype:texts AND date:[1800-01-01 TO 1930-12-31]"
+        query = f"{scope} AND mediatype:texts AND date:[{args.from_year}-01-01 TO {args.to_year}-12-31]"
         params = {"q": query, "fl[]": fields, "sort[]": "downloads desc", "rows": args.rows, "output": "json"}
         try:
             url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params, doseq=True)
@@ -85,8 +88,8 @@ def main():
         done.append([f"cover_{len(done) + 1:03}", title, text(d.get("creator")), d["date"][:4],
                      text(d.get("description")), text(d.get("subject")),
                      f"https://archive.org/details/{ident}", ident, "Image;StillImage", "image/jpeg",
-                     text(d.get("language")), "Public domain in the United States (published before 1931)",
-                     "http://rightsstatements.org/vocab/NoC-US/1.0/", "image",
+                     text(d.get("language")), "Public domain in the United States (published before 1931)" if args.to_year <= 1930 else "Copyright not evaluated",
+                     "http://rightsstatements.org/vocab/NoC-US/1.0/" if args.to_year <= 1930 else "http://rightsstatements.org/vocab/CNE/1.0/", "image",
                      base + "_w1200.jpg", base + "_w800.jpg", base + "_w300.jpg", "", text(d.get("publisher")), d["searched"]])
         time.sleep(1)
     write("book-covers.csv", COLS, done)
