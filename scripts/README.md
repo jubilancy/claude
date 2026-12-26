@@ -596,6 +596,7 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 | Script | What it does |
 |---|---|
 | [`wikimedia/commons_book_covers.py`](wikimedia/commons_book_covers.py) | public domain book covers from Wikimedia Commons to CollectionBuilder-CSV rows |
+| [`wikimedia/commons_category_to_json.py`](wikimedia/commons_category_to_json.py) | Wikimedia Commons category (and its sub-categories) -&gt; one nested JSON file + results log. |
 | [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
 | [`wikimedia/commons_to_sheet_csv.py`](wikimedia/commons_to_sheet_csv.py) | Wikimedia Commons links (images, categories, galleries) -&gt; CSV with the columns of the "all images" Google Sheet tab. |
@@ -612,6 +613,15 @@ uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map
 ```bash
 uv run scripts/wikimedia/commons_book_covers.py
 uv run scripts/wikimedia/commons_book_covers.py "Category:Art Nouveau book covers" --max 60
+```
+
+`wikimedia/commons_category_to_json.py`
+
+```bash
+uv run scripts/wikimedia/commons_category_to_json.py "https://commons.wikimedia.org/wiki/Category:Endpieces_(book_illustration)"
+uv run scripts/wikimedia/commons_category_to_json.py "Category:Endpieces (book illustration)" --output out/
+uv run scripts/wikimedia/commons_category_to_json.py URL --depth 0      # this category only, no sub-categories
+uv run scripts/wikimedia/commons_category_to_json.py URL --no-meta      # titles/urls only, skip descriptions/licences
 ```
 
 `wikimedia/commons_search.py`
