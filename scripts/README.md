@@ -281,6 +281,20 @@ uv run scripts/rawpixel/rp-downloader.py --urls my-urls.txt --headless
 uv run scripts/rawpixel/setup-cookie.py
 ```
 
+## source-library
+
+| Script | What it does |
+|---|---|
+| [`source-library/book_images_to_csv.py`](source-library/book_images_to_csv.py) | add one Source Library book's pictures to the running source-library.csv. |
+
+`source-library/book_images_to_csv.py`
+
+```bash
+uv run scripts/source-library/book_images_to_csv.py BOOK_ID BOOK_SLUG notes.csv OUTPUT_FOLDER
+uv run scripts/source-library/book_images_to_csv.py BOOK_ID BOOK_SLUG notes.csv OUTPUT_FOLDER --about "Book description"
+uv run scripts/source-library/book_images_to_csv.py BOOK_ID BOOK_SLUG notes.csv OUTPUT_FOLDER --images pictures
+```
+
 ## superstock
 
 | Script | What it does |
