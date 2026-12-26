@@ -170,6 +170,19 @@ uv run scripts/glam/awesome_verify.py --seeds my-seeds.txt --output awesome/glam
 uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM Tools"
 ```
 
+## internet-archive
+
+| Script | What it does |
+|---|---|
+| [`internet-archive/costume_sheets_to_csv.py`](internet-archive/costume_sheets_to_csv.py) | the 125 color sheets of "Zur Geschichte der Kostüme" (Internet Archive) as one CSV row per sheet |
+
+`internet-archive/costume_sheets_to_csv.py`
+
+```bash
+uv run scripts/internet-archive/costume_sheets_to_csv.py
+uv run scripts/internet-archive/costume_sheets_to_csv.py --output sheets.csv --no-check
+```
+
 ## pinterest
 
 | Script | What it does |
