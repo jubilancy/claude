@@ -281,6 +281,18 @@ uv run scripts/rawpixel/rp-downloader.py --urls my-urls.txt --headless
 uv run scripts/rawpixel/setup-cookie.py
 ```
 
+## sheets
+
+| Script | What it does |
+|---|---|
+| [`sheets/merge_image_sheets.py`](sheets/merge_image_sheets.py) | put every row of eliana's 10 image spreadsheets in one filterable tab |
+
+`sheets/merge_image_sheets.py`
+
+```bash
+uv run --with openpyxl scripts/sheets/merge_image_sheets.py <folder of .xlsx> <output.xlsx>
+```
+
 ## superstock
 
 | Script | What it does |
