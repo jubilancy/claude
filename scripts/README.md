@@ -285,7 +285,14 @@ uv run scripts/rawpixel/setup-cookie.py
 
 | Script | What it does |
 |---|---|
+| [`superstock/story_to_csv.py`](superstock/story_to_csv.py) | Turn a SuperStock story (a themed picture set) into a CSV, one row per picture. |
 | [`superstock/superstock_curated_csv.py`](superstock/superstock_curated_csv.py) | Turn a curated SuperStock SKU list into a CSV with checked preview images. |
+
+`superstock/story_to_csv.py`
+
+```bash
+uv run scripts/superstock/story_to_csv.py --story story.json --connector connector.json --output story.csv
+```
 
 `superstock/superstock_curated_csv.py`
 
