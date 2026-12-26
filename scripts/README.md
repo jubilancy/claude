@@ -84,6 +84,7 @@ uv run scripts/books/ia_book_covers.py --publisher "McLoughlin" --publisher "Kel
 ```bash
 uv run scripts/books/ia_links_to_collectionbuilder.py bookmarks.csv
 uv run scripts/books/ia_links_to_collectionbuilder.py range.json --skip-folder "IA Collections" --tab ia_items
+uv run scripts/books/ia_links_to_collectionbuilder.py range.json --every-link --start 89
 ```
 
 ## claude-project-exporter

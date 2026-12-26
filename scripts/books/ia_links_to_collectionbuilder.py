@@ -14,6 +14,7 @@ of a cover. image_alt_text and genre are left empty to fill in by hand.
 Usage:
     uv run scripts/books/ia_links_to_collectionbuilder.py bookmarks.csv
     uv run scripts/books/ia_links_to_collectionbuilder.py range.json --skip-folder "IA Collections" --tab ia_items
+    uv run scripts/books/ia_links_to_collectionbuilder.py range.json --every-link --start 89
 """
 import argparse, csv, html, json, pathlib, re, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -72,6 +73,8 @@ def main():
     ap.add_argument("--skip-folder", action="append", default=[], help="leave out folders ending in this")
     ap.add_argument("--tab", default="ia_items", help="value for source_tab")
     ap.add_argument("--prefix", default="ia", help="objectid prefix")
+    ap.add_argument("--start", type=int, default=1, help="first objectid number")
+    ap.add_argument("--every-link", action="store_true", help="keep each link to the same item, such as an account's sub-pages")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
     start = datetime.now()
@@ -84,13 +87,13 @@ def main():
             skipped.append((r["url"], "not an archive.org item link"))
         elif folder in args.skip_folder:
             skipped.append((r["url"], f"folder: {folder}"))
-        elif m[1] in seen:
-            skipped.append((r["url"], f"same item as {seen[m[1]]}"))
+        elif (key := r["url"] if args.every_link else m[1]) in seen:
+            skipped.append((r["url"], f"same item as {seen[key]}"))
         else:
-            seen[m[1]] = r["url"]
+            seen[key] = r["url"]
             r["id"], r["folder"] = m[1], folder
     pathlib.Path("thumbs").mkdir(exist_ok=True)
-    keep = [r for r in rows if "id" in r and seen.get(r["id"]) == r["url"]]
+    keep = [r for r in rows if "id" in r]
 
     def convert(job):
         n, r = job
@@ -107,6 +110,9 @@ def main():
         title = text(meta.get("title"), " ") or saved
         if account:
             title = ident[1:] if saved.startswith(GENERIC) else saved
+        page = r["url"].split(ident, 1)[1].strip("/")
+        if page:
+            title += f" ({page})"
         desc = text(meta.get("description"), " ")
         if account or not desc:
             desc = r["excerpt"] or r["note"]
@@ -117,6 +123,8 @@ def main():
         year = year[1] if year else ""
         subjects = [s.strip() for s in re.split(r";", text(meta.get("subject"))) if s.strip()]
         group = re.sub(r"^\d\d ", "", r["folder"])
+        if group == "IA Collections":
+            subjects.append("Internet Archive collections")
         if group.lower() not in NOT_SUBJECTS and not group.startswith(("Results for", "IA ")):
             subjects.append(group)
         base = f"https://archive.org/download/{ident}/page/cover"
@@ -139,7 +147,7 @@ def main():
             (pathlib.Path("thumbs") / f"{obj}.jpg").write_bytes(data)
         row = dict(zip(COLS, [
             args.tab, obj, title, creator, year, shorten(desc), "; ".join(dict.fromkeys(subjects)),
-            ident, language, f"https://archive.org/details/{ident}", "Image;StillImage", "image/jpeg",
+            ident, language, f"https://archive.org/details/{ident}" + (f"/{page}" if page else ""), "Image;StillImage", "image/jpeg",
             "Public domain in the United States (published before 1931)" if old else "Copyright not evaluated",
             "http://rightsstatements.org/vocab/NoC-US/1.0/" if old else "http://rightsstatements.org/vocab/CNE/1.0/",
             "image", large, small, thumb, "", "", text(meta.get("publisher"))]))
@@ -147,7 +155,7 @@ def main():
         return row
 
     with ThreadPoolExecutor(args.workers) as pool:
-        done = list(pool.map(convert, enumerate(keep, 1)))
+        done = list(pool.map(convert, enumerate(keep, args.start)))
     with open("items.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, COLS)
         w.writeheader()
