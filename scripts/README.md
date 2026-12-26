@@ -40,6 +40,7 @@ uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excl
 | [`books/flickr_covers.py`](books/flickr_covers.py) | book cover photos from Flickr searches as CollectionBuilder-CSV rows |
 | [`books/goodreads_fetch.py`](books/goodreads_fetch.py) | Goodreads list / shelf fetcher |
 | [`books/ia_book_covers.py`](books/ia_book_covers.py) | book covers (pre-1931 by default) and metadata from the Internet Archive as CollectionBuilder-CSV rows |
+| [`books/oxford_to_collectionbuilder.py`](books/oxford_to_collectionbuilder.py) | merge an Oxford World's Classics book list into a CollectionBuilder sheet. |
 
 `books/aukro_titles.py`
 
@@ -76,6 +77,16 @@ uv run scripts/books/goodreads_fetch.py --urls my.txt --out books --delay 5
 uv run scripts/books/ia_book_covers.py
 uv run scripts/books/ia_book_covers.py --collection iacl --rows 60 --exclude exclude.txt
 uv run scripts/books/ia_book_covers.py --publisher "McLoughlin" --publisher "Kelmscott" --rows 8
+```
+
+`books/oxford_to_collectionbuilder.py`
+
+```bash
+uv run scripts/books/oxford_to_collectionbuilder.py all-items.xlsx oxford.xlsx merge.xlsx
+uv run scripts/books/oxford_to_collectionbuilder.py all-items.xlsx oxford.xlsx merge.xlsx --check-covers
+
+# after pasting, confirm that every book and detail arrived
+uv run scripts/books/oxford_to_collectionbuilder.py merged-all-items.xlsx oxford.xlsx --verify
 ```
 
 ## claude-project-exporter
