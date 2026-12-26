@@ -67,6 +67,7 @@ uv run scripts/books/goodreads_fetch.py --urls my.txt --out books --delay 5
 ```bash
 uv run scripts/books/ia_book_covers.py
 uv run scripts/books/ia_book_covers.py --collection iacl --rows 60 --exclude exclude.txt
+uv run scripts/books/ia_book_covers.py --publisher "McLoughlin" --publisher "Kelmscott" --rows 8
 ```
 
 ## claude-project-exporter
