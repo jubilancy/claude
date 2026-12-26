@@ -379,6 +379,7 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 | [`web/flickr_sort.py`](web/flickr_sort.py) | sort a list of Flickr URLs by type into a markdown file |
 | [`web/shopify_collection_products.py`](web/shopify_collection_products.py) | For each Shopify collection URL, list its products with title and image URLs. |
 | [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
+| [`web/site_export.py`](web/site_export.py) | Mirror a published website (Cargo, Framer, Webflow, Wix...) into an offline, static ZIP. |
 | [`web/sitemap_ends.py`](web/sitemap_ends.py) | first link, last link and link count for each sitemap URL. |
 | [`web/sitemap_images.py`](web/sitemap_images.py) | Match page URLs to their &lt;image:image&gt; URLs from a sitemap (Shopify style). |
 | [`web/sitemap_slug_types.py`](web/sitemap_slug_types.py) | count words like png, photo or mockup in each sitemap's link names. |
@@ -427,6 +428,18 @@ uv run scripts/web/shopify_collection_products.py --input urls.txt --force
 uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --status seed --output seed.csv
 uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --seen seen.txt --output new.csv
 uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --seen alerts.csv --seen-column handle
+```
+
+`web/site_export.py`
+
+```bash
+uv run scripts/web/site_export.py https://example.cargo.site
+uv run scripts/web/site_export.py https://example.cargo.site --output my-site
+uv run scripts/web/site_export.py https://example.cargo.site --max-pages 50 --depth 3
+uv run scripts/web/site_export.py https://example.cargo.site --keep-scripts
+uv run scripts/web/site_export.py https://example.cargo.site --no-zip --force
+uv run scripts/web/site_export.py https://example.cargo.site -o my-site --offline   # package a stopped run, no network
+uv run python -m http.server -d my-site 8000      # preview the copy
 ```
 
 `web/sitemap_ends.py`
