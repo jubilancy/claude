@@ -18,12 +18,35 @@ uv run scripts/awesome-mac/github_search_verify.py queries.txt --output repos.cs
 uv run scripts/awesome-mac/github_search_verify.py queries.txt --delay 8
 ```
 
+## blogger
+
+| Script | What it does |
+|---|---|
+| [`blogger/book_posts_to_csv.py`](blogger/book_posts_to_csv.py) | pasted book-cover pages (markdown) -&gt; one CSV row per cover. |
+
+`blogger/book_posts_to_csv.py`
+
+```bash
+uv run scripts/blogger/book_posts_to_csv.py paste.md
+uv run scripts/blogger/book_posts_to_csv.py a.md b.md --output covers.csv --excluded left-out.csv
+```
+
 ## books
 
 | Script | What it does |
 |---|---|
+| [`books/aukro_titles.py`](books/aukro_titles.py) | Aukro.cz listing URLs -&gt; full book titles (from each page's &lt;title&gt;). |
 | [`books/bookmark_titles.py`](books/bookmark_titles.py) | Raindrop bookmark dump (JSON) -&gt; clean list of book titles. |
+| [`books/flickr_covers.py`](books/flickr_covers.py) | book cover photos from Flickr searches as CollectionBuilder-CSV rows |
 | [`books/goodreads_fetch.py`](books/goodreads_fetch.py) | Goodreads list / shelf fetcher |
+| [`books/ia_book_covers.py`](books/ia_book_covers.py) | book covers (pre-1931 by default) and metadata from the Internet Archive as CollectionBuilder-CSV rows |
+
+`books/aukro_titles.py`
+
+```bash
+uv run scripts/books/aukro_titles.py urls.txt
+uv run scripts/books/aukro_titles.py urls.txt --output titles.csv --force
+```
 
 `books/bookmark_titles.py`
 
@@ -32,12 +55,27 @@ uv run scripts/books/bookmark_titles.py books.json
 uv run scripts/books/bookmark_titles.py books.json --csv titles.csv --txt titles.txt
 ```
 
+`books/flickr_covers.py`
+
+```bash
+uv run scripts/books/flickr_covers.py "https://www.flickr.com/search/?text=penguin+paperback+1960s"
+uv run scripts/books/flickr_covers.py URL URL --limit 60 --title-match "penguin|pelican"
+```
+
 `books/goodreads_fetch.py`
 
 ```bash
 uv run scripts/books/goodreads_fetch.py                       # urls.txt -> goodreads-out/
 uv run scripts/books/goodreads_fetch.py --format csv          # CSV only
 uv run scripts/books/goodreads_fetch.py --urls my.txt --out books --delay 5
+```
+
+`books/ia_book_covers.py`
+
+```bash
+uv run scripts/books/ia_book_covers.py
+uv run scripts/books/ia_book_covers.py --collection iacl --rows 60 --exclude exclude.txt
+uv run scripts/books/ia_book_covers.py --publisher "McLoughlin" --publisher "Kelmscott" --rows 8
 ```
 
 ## claude-project-exporter
@@ -64,6 +102,22 @@ node --test scripts/claude-project-exporter/claude-project-exporter.test.js
 
 ```bash
 node scripts/claude-project-exporter/ui-smoke.js [screenshot.png]
+```
+
+## convert
+
+| Script | What it does |
+|---|---|
+| [`convert/convert_data.py`](convert/convert_data.py) | convert every JSON/XML/CSV file in a folder to one target format, streaming so large files work. |
+
+`convert/convert_data.py`
+
+```bash
+uv run convert_data.py json              # every .xml/.csv in this folder -> .json
+uv run convert_data.py csv               # every .json/.xml in this folder -> .csv
+uv run convert_data.py xml --dir data    # convert the files in ./data instead
+uv run convert_data.py json --outdir out # write into ./out
+uv run convert_data.py json --force      # overwrite existing outputs
 ```
 
 ## cosmos
@@ -114,6 +168,19 @@ uv run scripts/discord/discord_export.py --guild GUILD_ID [options]     # every 
 uv run scripts/glam/awesome_verify.py                                   # seeds: scripts/glam/glam-seeds.txt
 uv run scripts/glam/awesome_verify.py --seeds my-seeds.txt --output awesome/glam-tools.md
 uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM Tools"
+```
+
+## pinterest
+
+| Script | What it does |
+|---|---|
+| [`pinterest/pins_to_csv.py`](pinterest/pins_to_csv.py) | merged Pinterest pin notes (markdown) -&gt; one CSV row per pin. |
+
+`pinterest/pins_to_csv.py`
+
+```bash
+uv run scripts/pinterest/pins_to_csv.py merged.md
+uv run scripts/pinterest/pins_to_csv.py merged.md --output pins.csv --source-name "My board.md" --check
 ```
 
 ## raindrop
@@ -169,6 +236,51 @@ uv run scripts/raindrop/wiki_count_by_collection.py everything.json
 uv run scripts/raindrop/wiki_count_by_collection.py everything.json --all-matches
 ```
 
+## rawpixel
+
+| Script | What it does |
+|---|---|
+| [`rawpixel/decode_image_urls.py`](rawpixel/decode_image_urls.py) | images.rawpixel.com URLs in any text file -&gt; CSV with base64 path parts decoded. |
+| [`rawpixel/list_from_links.py`](rawpixel/list_from_links.py) | Rawpixel image page links -&gt; list CSV and a urls.txt for rp-downloader.py. |
+| [`rawpixel/rawpixel_to_csv.py`](rawpixel/rawpixel_to_csv.py) | copy/pasted Rawpixel search pages (.md) -&gt; timestamped CSVs of image, link, title, license. |
+| [`rawpixel/rp-downloader.py`](rawpixel/rp-downloader.py) | export Rawpixel image metadata to a CSV (no images are downloaded). |
+| [`rawpixel/setup-cookie.py`](rawpixel/setup-cookie.py) | log in to Rawpixel in a browser window and save the session cookie to .env. |
+
+`rawpixel/decode_image_urls.py`
+
+```bash
+uv run scripts/rawpixel/decode_image_urls.py pasted.md
+uv run scripts/rawpixel/decode_image_urls.py a.md b.csv --output decoded.csv
+```
+
+`rawpixel/list_from_links.py`
+
+```bash
+uv run scripts/rawpixel/list_from_links.py links.csv
+uv run scripts/rawpixel/list_from_links.py links.csv --output list.csv --urls urls.txt
+```
+
+`rawpixel/rawpixel_to_csv.py`
+
+```bash
+uv run scripts/rawpixel/rawpixel_to_csv.py                       # every .md next to the script
+uv run scripts/rawpixel/rawpixel_to_csv.py --input-dir ~/notes   # a different folder
+uv run scripts/rawpixel/rawpixel_to_csv.py --keep-fragment       # leave the #tracking part on links
+```
+
+`rawpixel/rp-downloader.py`
+
+```bash
+uv run scripts/rawpixel/rp-downloader.py
+uv run scripts/rawpixel/rp-downloader.py --urls my-urls.txt --headless
+```
+
+`rawpixel/setup-cookie.py`
+
+```bash
+uv run scripts/rawpixel/setup-cookie.py
+```
+
 ## superstock
 
 | Script | What it does |
@@ -202,7 +314,25 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 
 | Script | What it does |
 |---|---|
-| [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Tumblr post fetcher |
+| [`tumblr/clippings_to_csv.py`](tumblr/clippings_to_csv.py) | saved markdown clippings (galleries, shops, libraries, ebooks) -&gt; one CSV per kind. |
+| [`tumblr/cutouts_to_csv.py`](tumblr/cutouts_to_csv.py) | saved assemblage.rocks category pages (markdown) -&gt; CSVs for Google Sheets. |
+| [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
+| [`tumblr/pages_to_csv.py`](tumblr/pages_to_csv.py) | two saved pages (ACE Double westerns, Reusable Art categories) -&gt; CSVs for Google Sheets. |
+| [`tumblr/source_headers_to_csv.py`](tumblr/source_headers_to_csv.py) | frontmatter and intro text of saved markdown pages -&gt; source-info.csv. |
+
+`tumblr/clippings_to_csv.py`
+
+```bash
+uv run scripts/tumblr/clippings_to_csv.py page.md another.md
+uv run scripts/tumblr/clippings_to_csv.py page.md --pages ebooks/
+```
+
+`tumblr/cutouts_to_csv.py`
+
+```bash
+uv run scripts/tumblr/cutouts_to_csv.py cutouts/*.md
+uv run scripts/tumblr/cutouts_to_csv.py cutouts/*.md --check
+```
 
 `tumblr/fetch_tagged_posts.py`
 
@@ -210,6 +340,19 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 uv run scripts/tumblr/fetch_tagged_posts.py
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt
 uv run scripts/tumblr/fetch_tagged_posts.py --urls urls.txt --split posts
+```
+
+`tumblr/pages_to_csv.py`
+
+```bash
+uv run scripts/tumblr/pages_to_csv.py ace.md borders.md
+uv run scripts/tumblr/pages_to_csv.py ace.md --source https://people.uncw.edu/smithms/D-series.html
+```
+
+`tumblr/source_headers_to_csv.py`
+
+```bash
+uv run scripts/tumblr/source_headers_to_csv.py page.md another.md
 ```
 
 ## unsplash
@@ -231,15 +374,36 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 | Script | What it does |
 |---|---|
 | [`web/fetch_urls.py`](web/fetch_urls.py) | all-in-one polite scraper |
+| [`web/fetch_urls_auto.py`](web/fetch_urls_auto.py) | save each URL as Markdown; plain HTTP first, headless Chromium when blocked or JS-rendered. |
+| [`web/flickr_csv.py`](web/flickr_csv.py) | one metadata CSV for every Flickr URL in url.txt, no API key needed |
 | [`web/flickr_sort.py`](web/flickr_sort.py) | sort a list of Flickr URLs by type into a markdown file |
 | [`web/shopify_collection_products.py`](web/shopify_collection_products.py) | For each Shopify collection URL, list its products with title and image URLs. |
 | [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
+| [`web/sitemap_ends.py`](web/sitemap_ends.py) | first link, last link and link count for each sitemap URL. |
 | [`web/sitemap_images.py`](web/sitemap_images.py) | Match page URLs to their &lt;image:image&gt; URLs from a sitemap (Shopify style). |
+| [`web/sitemap_slug_types.py`](web/sitemap_slug_types.py) | count words like png, photo or mockup in each sitemap's link names. |
 
 `web/fetch_urls.py`
 
 ```bash
 uv run scripts/web/fetch_urls.py [urls.txt] [output_dir] [options]
+```
+
+`web/fetch_urls_auto.py`
+
+```bash
+uv run scripts/web/fetch_urls_auto.py                          # urls.txt -> ./output
+uv run scripts/web/fetch_urls_auto.py urls.txt award-book-list
+uv run scripts/web/fetch_urls_auto.py urls.txt out --js        # always use the browser
+uv run scripts/web/fetch_urls_auto.py urls.txt out --force     # redo existing files
+```
+
+`web/flickr_csv.py`
+
+```bash
+uv run scripts/web/flickr_csv.py                      # reads ./url.txt, writes ./flickr-csv/
+uv run scripts/web/flickr_csv.py links.txt -o out     # other input and output folder
+uv run scripts/web/flickr_csv.py --force              # redo existing CSVs
 ```
 
 `web/flickr_sort.py`
@@ -265,6 +429,13 @@ uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com -
 uv run scripts/web/shopify_new_products.py --store https://www.inspiraggio.com --seen alerts.csv --seen-column handle
 ```
 
+`web/sitemap_ends.py`
+
+```bash
+uv run scripts/web/sitemap_ends.py https://example.com/sitemap.xml
+uv run scripts/web/sitemap_ends.py --input sitemaps.txt --output sitemap-ends.csv
+```
+
 `web/sitemap_images.py`
 
 ```bash
@@ -272,19 +443,177 @@ uv run scripts/web/sitemap_images.py --sitemap "https://www.inspiraggio.com/site
 uv run scripts/web/sitemap_images.py --sitemap collections.xml --urls urls.txt --output matched.csv
 ```
 
+`web/sitemap_slug_types.py`
+
+```bash
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --output slug-types.csv
+uv run scripts/web/sitemap_slug_types.py --input sitemaps.txt --matches matches.csv
+```
+
+## webflow
+
+| Script | What it does |
+|---|---|
+| [`webflow/webflow_to_jekyll.py`](webflow/webflow_to_jekyll.py) | turn a Webflow site (export zip or live link) into a Jekyll theme. |
+
+`webflow/webflow_to_jekyll.py`
+
+```bash
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip             # writes ./my-site-jekyll/
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/     # read the published site
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip --out theme --name my-theme
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/ --zip        # also write a .zip
+uv run scripts/webflow/webflow_to_jekyll.py https://my-site.webflow.io/ --max-pages 20
+uv run scripts/webflow/webflow_to_jekyll.py my-site.webflow.zip --force     # replace an earlier theme folder
+```
+
+## wiki-ingest
+
+| Script | What it does |
+|---|---|
+| [`wiki-ingest/clean_notes.py`](wiki-ingest/clean_notes.py) | Dedupe, tidy and re-describe the pages of the wiki, logging everything it takes out. |
+| [`wiki-ingest/compile_notes.py`](wiki-ingest/compile_notes.py) | Build Obsidian topic notes from raw files, following a TOML spec. |
+| [`wiki-ingest/inventory.py`](wiki-ingest/inventory.py) | Inventory a folder of notes and find exact and near duplicates. |
+| [`wiki-ingest/links_to_csv.py`](wiki-ingest/links_to_csv.py) | Turn link-list page dumps (Markdown) into one master CSV. |
+| [`wiki-ingest/outline.py`](wiki-ingest/outline.py) | Write a titles-and-headings outline of a notes folder, grouped by source set. |
+| [`wiki-ingest/polish_notes.py`](wiki-ingest/polish_notes.py) | Second tidy-up of the wiki pages: leftover HTML, ASCII art, thin descriptions, private strings. |
+| [`wiki-ingest/publish_notes.py`](wiki-ingest/publish_notes.py) | Flip pages between draft: true (hidden from the Quartz site) and draft: false (published). |
+| [`wiki-ingest/restructure_wiki.py`](wiki-ingest/restructure_wiki.py) | Split the wiki's big notes into one note per source file, file them in topic folders, add full frontmatter. |
+| [`wiki-ingest/set_aside.py`](wiki-ingest/set_aside.py) | Copy generated and template files into a separate folder so they can be reviewed later. |
+| [`wiki-ingest/sync_to_quartz.py`](wiki-ingest/sync_to_quartz.py) | Copy the wiki's markdown into a Quartz site's content folder. |
+| [`wiki-ingest/verify_cleanup.py`](wiki-ingest/verify_cleanup.py) | Prove clean_notes.py lost nothing and left every page well formed. |
+| [`wiki-ingest/verify_notes.py`](wiki-ingest/verify_notes.py) | Check that every word and URL in the source files reached a note or an exclusions file. |
+| [`wiki-ingest/verify_restructure.py`](wiki-ingest/verify_restructure.py) | Prove the restructured wiki lost nothing and every note is complete. |
+| [`wiki-ingest/wiki_assign.py`](wiki-ingest/wiki_assign.py) | Shared helper for compile_notes.py and verify_notes.py (imported, not run). |
+
+`wiki-ingest/clean_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/clean_notes.py --wiki wiki --exclusions exclusions
+uv run scripts/wiki-ingest/clean_notes.py --wiki wiki --exclusions exclusions --dry-run
+```
+
+`wiki-ingest/compile_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/compile_notes.py topics/small-web-and-indie-web.toml
+uv run scripts/wiki-ingest/compile_notes.py topics/*.toml --raw raw --wiki wiki --exclusions exclusions
+uv run scripts/wiki-ingest/compile_notes.py topics/music-and-listening.toml --force
+uv run scripts/wiki-ingest/compile_notes.py topics/*.toml --assign topics/batch2-assignments.tsv --dedupe inventory-2/duplicates.csv
+```
+
+`wiki-ingest/inventory.py`
+
+```bash
+uv run scripts/wiki-ingest/inventory.py                      # ./raw -> ./inventory
+uv run scripts/wiki-ingest/inventory.py --input raw --output inventory
+uv run scripts/wiki-ingest/inventory.py --threshold 0.9      # stricter near-duplicates
+uv run scripts/wiki-ingest/inventory.py --force              # redo files already inventoried
+```
+
+`wiki-ingest/links_to_csv.py`
+
+```bash
+uv run scripts/wiki-ingest/links_to_csv.py --assign topics/batch2-assignments.tsv --raw raw --output data/links-master.csv
+uv run scripts/wiki-ingest/links_to_csv.py --files raw/a.md raw/b.md --output links.csv
+uv run scripts/wiki-ingest/links_to_csv.py --assign topics/batch2-assignments.tsv --force
+```
+
+`wiki-ingest/outline.py`
+
+```bash
+uv run scripts/wiki-ingest/outline.py                       # ./raw + ./inventory/inventory.csv -> ./inventory/outline.md
+uv run scripts/wiki-ingest/outline.py --input raw --inventory inventory/inventory.csv --output inventory
+uv run scripts/wiki-ingest/outline.py --max-headings 12
+```
+
+`wiki-ingest/polish_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/polish_notes.py --wiki wiki --exclusions exclusions --redact-email a@example.com --redact-email b@example.com
+uv run scripts/wiki-ingest/polish_notes.py --wiki wiki --exclusions exclusions --dry-run
+```
+
+`wiki-ingest/publish_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/publish_notes.py wiki/culture/music                 # publish a folder
+uv run scripts/wiki-ingest/publish_notes.py wiki/culture wiki/index.md          # several paths
+uv run scripts/wiki-ingest/publish_notes.py wiki/culture/music --unpublish      # hide again
+uv run scripts/wiki-ingest/publish_notes.py wiki --all                          # every page (check privacy first)
+```
+
+`wiki-ingest/restructure_wiki.py`
+
+```bash
+uv run scripts/wiki-ingest/restructure_wiki.py --old old-wiki --new wiki --map topics/restructure-map.toml --topics topics --assign topics/batch2-assignments.tsv
+uv run scripts/wiki-ingest/restructure_wiki.py --old old-wiki --new wiki --map topics/restructure-map.toml --no-regroup
+uv run scripts/wiki-ingest/restructure_wiki.py --old old-wiki --new wiki --map topics/restructure-map.toml --force
+```
+
+`wiki-ingest/set_aside.py`
+
+```bash
+uv run scripts/wiki-ingest/set_aside.py topics/set-aside.txt
+uv run scripts/wiki-ingest/set_aside.py topics/set-aside.txt --raw raw --dest excluded-files --exclusions exclusions
+uv run scripts/wiki-ingest/set_aside.py topics/set-aside.txt --force
+```
+
+`wiki-ingest/sync_to_quartz.py`
+
+```bash
+uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-site
+uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-site --prune
+uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-site --include-drafts
+uv run scripts/wiki-ingest/sync_to_quartz.py --wiki wiki --site ../my-quartz-site --content content --force
+```
+
+`wiki-ingest/verify_cleanup.py`
+
+```bash
+git archive main wiki | tar -x -C /tmp/old      # the wiki before the cleanup
+uv run scripts/wiki-ingest/verify_cleanup.py --old /tmp/old/wiki --new wiki --exclusions exclusions/cleanup-2026-12-06.md
+```
+
+`wiki-ingest/verify_notes.py`
+
+```bash
+uv run scripts/wiki-ingest/verify_notes.py topics/*.toml
+uv run scripts/wiki-ingest/verify_notes.py topics/music-and-listening.toml --raw raw --wiki wiki --exclusions exclusions
+uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --window 16   # stricter
+uv run scripts/wiki-ingest/verify_notes.py topics/*.toml --assign topics/batch2-assignments.tsv --dedupe inventory-2/duplicates.csv --links-csv data/links-master.csv
+```
+
+`wiki-ingest/verify_restructure.py`
+
+```bash
+uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map topics/restructure-map.toml
+uv run scripts/wiki-ingest/verify_restructure.py --old old-wiki --new wiki --map topics/restructure-map.toml --vocab data/tag-vocabulary.txt
+```
+
 ## wikimedia
 
 | Script | What it does |
 |---|---|
+| [`wikimedia/commons_book_covers.py`](wikimedia/commons_book_covers.py) | public domain book covers from Wikimedia Commons to CollectionBuilder-CSV rows |
 | [`wikimedia/commons_category_to_json.py`](wikimedia/commons_category_to_json.py) | Wikimedia Commons category (and its sub-categories) -&gt; one nested JSON file + results log. |
 | [`wikimedia/commons_search.py`](wikimedia/commons_search.py) | Search any Wikimedia wiki, or look up page URLs from urls.txt, and save JSON/CSV/Markdown. |
 | [`wikimedia/commons_to_csv.py`](wikimedia/commons_to_csv.py) | Wikimedia Commons File:/Category: URLs -&gt; timestamped CSV (sizes, title, description, categories, taxonomy, tags) + matching log, --info counts, --md gallery. |
+| [`wikimedia/commons_to_sheet_csv.py`](wikimedia/commons_to_sheet_csv.py) | Wikimedia Commons links (images, categories, galleries) -&gt; CSV with the columns of the "all images" Google Sheet tab. |
 | [`wikimedia/sort_markdown.py`](wikimedia/sort_markdown.py) | sort wiki_to_markdown.py's .md files into folder/subfolder by their front-matter categories |
 | [`wikimedia/thumb_to_file.py`](wikimedia/thumb_to_file.py) | Wikimedia thumbnail URLs -&gt; File: page URL + original file URL. |
 | [`wikimedia/wiki_info.py`](wikimedia/wiki_info.py) | Wikipedia URLs -&gt; title, url, Wikidata Q-number, AutoDesc description. |
 | [`wikimedia/wiki_to_markdown.py`](wikimedia/wiki_to_markdown.py) | pull full Wikimedia articles into clean, frontmatter-rich Obsidian-safe markdown files. |
+| [`wikimedia/wikidata_candidates.py`](wikimedia/wikidata_candidates.py) | terms -&gt; top Wikidata candidates (Q-id, label, description). |
 | [`wikimedia/wikitext_split.py`](wikimedia/wikitext_split.py) | split a merged wikitext file into one Markdown file per content type. |
 | [`wikimedia/wp_tags.py`](wikimedia/wp_tags.py) | List every tag on a WordPress site (via its REST API), no posts fetched. |
+
+`wikimedia/commons_book_covers.py`
+
+```bash
+uv run scripts/wikimedia/commons_book_covers.py
+uv run scripts/wikimedia/commons_book_covers.py "Category:Art Nouveau book covers" --max 60
+```
 
 `wikimedia/commons_category_to_json.py`
 
@@ -318,6 +647,16 @@ uv run scripts/wikimedia/commons_to_csv.py --sizes 250,500,1920 --limit 100 --no
 uv run scripts/wikimedia/commons_to_csv.py --md                     # newest CSV in commons-out -> gallery_<timestamp>.md
 uv run scripts/wikimedia/commons_to_csv.py --md commons-out/commons_2026-11-14_120000.csv --rows 1-20,35
 uv run scripts/wikimedia/commons_to_csv.py --md --category "Bellis" --tag daisy --size 500
+```
+
+`wikimedia/commons_to_sheet_csv.py`
+
+```bash
+uv run scripts/wikimedia/commons_to_sheet_csv.py                          # reads ./urls.txt
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md more-links.txt  # any text files with links in them
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --subcats 0     # no sub-categories (1 = one level down, ...)
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --limit 100     # at most 100 images per category, sub-category or gallery
+uv run scripts/wikimedia/commons_to_sheet_csv.py links.md --output out_dir
 ```
 
 `wikimedia/sort_markdown.py`
@@ -357,6 +696,13 @@ uv run scripts/wikimedia/wiki_info.py --force               # redo URLs already 
 uv run scripts/wikimedia/wiki_to_markdown.py                  # reads ./urls.txt, writes ./corpus/
 uv run scripts/wikimedia/wiki_to_markdown.py --input other.txt --output out_dir
 uv run scripts/wikimedia/wiki_to_markdown.py --force          # re-download even if file exists
+```
+
+`wikimedia/wikidata_candidates.py`
+
+```bash
+uv run scripts/wikimedia/wikidata_candidates.py terms.txt
+uv run scripts/wikimedia/wikidata_candidates.py terms.txt --output cands.csv --top 5 --force
 ```
 
 `wikimedia/wikitext_split.py`
