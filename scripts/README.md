@@ -170,6 +170,20 @@ uv run scripts/glam/awesome_verify.py --seeds my-seeds.txt --output awesome/glam
 uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM Tools"
 ```
 
+## met
+
+| Script | What it does |
+|---|---|
+| [`met/met_to_sheet_csv.py`](met/met_to_sheet_csv.py) | Public domain works by one artist or maker at The Met -&gt; CSV with the columns of the "all-images" Google Sheet tab. |
+
+`met/met_to_sheet_csv.py`
+
+```bash
+uv run scripts/met/met_to_sheet_csv.py "George S. Harris"
+uv run scripts/met/met_to_sheet_csv.py "George S. Harris" --source-page "https://www.metmuseum.org/art/collection/search?..."
+uv run scripts/met/met_to_sheet_csv.py "George S. Harris" --dataset path/to/MetObjects.csv --limit 10
+```
+
 ## pinterest
 
 | Script | What it does |
