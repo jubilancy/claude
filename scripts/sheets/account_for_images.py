@@ -148,7 +148,7 @@ def main():
     S = pickle.load(open(a.work / "sheets.pkl", "rb"))
     files = json.loads((a.work / "files.json").read_text())
     dbcols = list(db[0]) + NEW_COLS
-    checked = {r["row_id"] for r in csv.DictReader(open(a.work / "gallery-list.csv", encoding="utf-8-sig"))}
+    checked = {r["row_id"] for r in csv.DictReader(open(a.work / "gallery-list.csv", encoding="utf-8-sig")) if r["row_id"] and not r["reason"].startswith("Suggestive")}
 
     excl, add, sources, warnings = [], [], [], []
     next_id = max(int(r["row_id"]) for r in db) + 1
