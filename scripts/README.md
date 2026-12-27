@@ -187,6 +187,7 @@ uv run scripts/jekyll/wrap_liquid.py path/to/repo
 | Script | What it does |
 |---|---|
 | [`loc/loc_json.py`](loc/loc_json.py) | loc.gov links -&gt; complete JSON, every page of results merged into one file per link. |
+| [`loc/loc_json_to_sheet.py`](loc/loc_json_to_sheet.py) | JSON files from loc_json.py -&gt; one spreadsheet with no doubles, plus a log. |
 
 `loc/loc_json.py`
 
@@ -195,6 +196,13 @@ uv run scripts/loc/loc_json.py "https://www.loc.gov/collections/cabinet-of-ameri
 uv run scripts/loc/loc_json.py --input urls.txt --out-dir loc
 uv run scripts/loc/loc_json.py --input urls.txt --count      # only report how many results each link has
 uv run scripts/loc/loc_json.py --input urls.txt --force      # fetch finished links again
+```
+
+`loc/loc_json_to_sheet.py`
+
+```bash
+uv run scripts/loc/loc_json_to_sheet.py loc-json --output loc-covers.xlsx
+uv run scripts/loc/loc_json_to_sheet.py loc-json --output loc-covers.xlsx --also "Free to Use=free.csv"
 ```
 
 ## pinterest

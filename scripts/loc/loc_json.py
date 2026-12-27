@@ -8,6 +8,8 @@ loc_json.py - loc.gov links -> complete JSON, every page of results merged into 
 What it does:
 - Takes loc.gov collection, search, format (/photos/, /books/ ...) and item links,
   as arguments or from a text file (one per line, # comments ok).
+- Also takes older www.loc.gov/pictures/ links (related, search, collection), which
+  have exact subject and format headings and sometimes more items than the newer site.
 - Asks for the JSON version of each link and pages through to the last result.
   Filters and search words already in the link (q, fa, dates, sb) are kept.
 - Writes one <name>.json per link: the source link, title, description, the total
@@ -52,6 +54,7 @@ MAX_ITEMS = 100_000  # loc.gov does not page past this
 PAGE_SIZE = 100  # bigger pages often arrive cut off; must halve cleanly
 MIN_PAGE_SIZE = 25
 BLOCK_WAITS = (60, 180)  # seconds to wait after a 429 or CAPTCHA before giving up
+OLD_CATALOG = "https://www.loc.gov/pictures/"  # Prints & Photographs Online Catalog
 DROP_PARAMS = {"fo", "c", "sp", "at", "at!", "st"}
 
 _last_request = 0.0
@@ -127,8 +130,14 @@ def normalize(link: str) -> tuple[str, list[tuple[str, str]]]:
     item = re.match(r"/pictures/(?:.*/)?item/([^/]+)/", path)
     if item:
         path = f"/item/{item[1]}/"
-    elif path.startswith("/pictures/"):
-        raise SkipLink("older /pictures/ page; use the matching www.loc.gov/collections/ or /photos/ link")
+    old = re.match(r"/pictures/(?:(related|search)/|collection/([^/]+)/)", path)
+    if old and not item:  # Prints & Photographs Online Catalog, which has its own JSON
+        params = [(k, v) for k, v in up.parse_qsl(parts.query) if k not in DROP_PARAMS]
+        if old[2] and not any(k == "co" for k, _ in params):
+            params.append(("co", old[2]))
+        return f"https://www.loc.gov/pictures/{old[1] or 'search'}/", params
+    if path.startswith("/pictures/"):
+        raise SkipLink("a /pictures/ page without a list of results")
     coll = re.match(r"/collections/[^/]+/", path)
     if coll:
         path = coll[0]  # drops about-this-collection/ and similar tabs
@@ -152,9 +161,14 @@ def slug(base: str, params: list) -> str:
 
 def fetch_span(base: str, params: list, offset: int, size: int) -> dict:
     """Results offset..offset+size. A page that keeps breaking is fetched in halves."""
-    url = build(base, params, at="results,pagination", c=size, sp=offset // size + 1)
+    old = base.startswith(OLD_CATALOG)
+    extra = {} if old else {"at": "results,pagination"}
+    url = build(base, params, **extra, c=size, sp=offset // size + 1)
     try:
-        return fetch_retry(url, 2 if size > MIN_PAGE_SIZE else 4)
+        d = fetch_retry(url, 2 if size > MIN_PAGE_SIZE else 4)
+        if old:
+            d = {"results": d.get("results") or [], "pagination": {"of": d["search"]["hits"]}}
+        return d
     except BadPage:
         if size <= MIN_PAGE_SIZE:
             raise
@@ -198,7 +212,7 @@ def run_link(link: str, out_dir: Path, *, force: bool, count_only: bool) -> tupl
         return "done", f"single item -> {out}", []
 
     if count_only:
-        d = fetch_retry(build(base, params, at="pagination", c=MIN_PAGE_SIZE), 4)
+        d = fetch_span(base, params, 0, MIN_PAGE_SIZE)
         if not isinstance(d.get("pagination"), dict):
             raise SkipLink("this page has no list of results")
         return "done", f"{d['pagination']['of']:,} results", []
@@ -214,7 +228,7 @@ def run_link(link: str, out_dir: Path, *, force: bool, count_only: bool) -> tupl
         total = max(total, page["total"])  # loc.gov's count can change slightly between pages
         done_to[page["sort"]] = page["next_offset"]
         for r in page["results"]:
-            unique.setdefault(r.get("id") or json.dumps(r, sort_keys=True), r)
+            unique.setdefault(r.get("id") or r.get("pk") or json.dumps(r, sort_keys=True), r)
 
     def save(page: dict) -> None:
         add(page)
@@ -236,7 +250,9 @@ def run_link(link: str, out_dir: Path, *, force: bool, count_only: bool) -> tupl
     # miss a few. Passes in other orders fill the gaps, and stop once nothing is missing.
     own = dict(params).get("sb")
     rest = [(k, v) for k, v in params if k != "sb"]
-    for sort in dict.fromkeys([own or "title_s", "date", "title_s_desc"]):
+    # The older catalog is read in its own order first ("" = no sort given).
+    first = own or ("" if base.startswith(OLD_CATALOG) else "title_s")
+    for sort in dict.fromkeys([first, "date", "title_s_desc"]):
         if done_to and len(unique) >= min(total, MAX_ITEMS):
             break
         offset = done_to.get(sort, 0)
@@ -247,7 +263,7 @@ def run_link(link: str, out_dir: Path, *, force: bool, count_only: bool) -> tupl
         latest = total
         while offset == 0 or offset < min(total, MAX_ITEMS):
             try:
-                d = fetch_span(base, [*rest, ("sb", sort)], offset, PAGE_SIZE)
+                d = fetch_span(base, [*rest, ("sb", sort)] if sort else rest, offset, PAGE_SIZE)
             except urllib.error.HTTPError:
                 if offset and offset >= latest:
                     break  # past the end by loc.gov's latest count
