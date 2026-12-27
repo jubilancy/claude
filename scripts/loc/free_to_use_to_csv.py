@@ -11,7 +11,7 @@ What it does:
 - Downloads the official dataset (https://data.labs.loc.gov/free-to-use/) and
   adds creator, date, subjects, rights and so on to pictures it recognises.
   Pictures are matched on the file id in the link, so nothing is guessed;
-  unmatched pictures keep their row with those columns empty. Very long cells
+  unmatched pictures keep their row with n/a in those columns. Very long cells
   (some rights notes) are cut at 2,000 characters.
 - Writes one row per picture per set. "type" is the set's title. A picture in
   two sets has two rows.
@@ -227,7 +227,7 @@ def main():
     with args.output.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, COLUMNS)
         w.writeheader()
-        w.writerows(rows)
+        w.writerows({k: v or "n/a" for k, v in r.items()} for r in rows)
 
     finished = datetime.now()
     log = Path(f"results-log-{started:%Y-%m-%d_%H%M%S}.txt")
