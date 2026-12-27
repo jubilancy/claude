@@ -183,6 +183,18 @@ uv run scripts/internet-archive/costume_sheets_to_csv.py
 uv run scripts/internet-archive/costume_sheets_to_csv.py --output sheets.csv --no-check
 ```
 
+## jekyll
+
+| Script | What it does |
+|---|---|
+| [`jekyll/wrap_liquid.py`](jekyll/wrap_liquid.py) | Stop Jekyll (GitHub Pages) reading {{ }} and {% %} in Markdown as Liquid. |
+
+`jekyll/wrap_liquid.py`
+
+```bash
+uv run scripts/jekyll/wrap_liquid.py path/to/repo
+```
+
 ## pinterest
 
 | Script | What it does |
