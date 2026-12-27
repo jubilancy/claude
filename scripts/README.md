@@ -182,6 +182,21 @@ uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM T
 uv run scripts/jekyll/wrap_liquid.py path/to/repo
 ```
 
+## loc
+
+| Script | What it does |
+|---|---|
+| [`loc/loc_json.py`](loc/loc_json.py) | loc.gov links -&gt; complete JSON, every page of results merged into one file per link. |
+
+`loc/loc_json.py`
+
+```bash
+uv run scripts/loc/loc_json.py "https://www.loc.gov/collections/cabinet-of-american-illustration/"
+uv run scripts/loc/loc_json.py --input urls.txt --out-dir loc
+uv run scripts/loc/loc_json.py --input urls.txt --count      # only report how many results each link has
+uv run scripts/loc/loc_json.py --input urls.txt --force      # fetch finished links again
+```
+
 ## pinterest
 
 | Script | What it does |
