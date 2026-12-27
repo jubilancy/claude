@@ -187,6 +187,7 @@ uv run scripts/jekyll/wrap_liquid.py path/to/repo
 | Script | What it does |
 |---|---|
 | [`loc/free_to_use_to_csv.py`](loc/free_to_use_to_csv.py) | Library of Congress Free to Use sets -&gt; one CSV with a type column. |
+| [`loc/free_to_use_to_image_db.py`](loc/free_to_use_to_image_db.py) | Free to Use CSV -&gt; .xlsx rows for the image database sheet. |
 
 `loc/free_to_use_to_csv.py`
 
@@ -195,6 +196,13 @@ uv run scripts/loc/free_to_use_to_csv.py                        # every set -> .
 uv run scripts/loc/free_to_use_to_csv.py --only cats,dogs       # some sets
 uv run scripts/loc/free_to_use_to_csv.py --urls urls.txt        # only the set URLs in a file
 uv run scripts/loc/free_to_use_to_csv.py --cache loc-cache --output out.csv
+```
+
+`loc/free_to_use_to_image_db.py`
+
+```bash
+uv run scripts/loc/free_to_use_to_image_db.py free-to-use.csv out.xlsx --first-row-id 55432
+uv run scripts/loc/free_to_use_to_image_db.py free-to-use.csv out.xlsx --first-row-id 55432 --older links.txt
 ```
 
 ## pinterest
