@@ -170,6 +170,18 @@ uv run scripts/glam/awesome_verify.py --seeds my-seeds.txt --output awesome/glam
 uv run scripts/glam/awesome_verify.py --max-age-days 365 --title "Awesome GLAM Tools"
 ```
 
+## inspiraggio
+
+| Script | What it does |
+|---|---|
+| [`inspiraggio/new_products.py`](inspiraggio/new_products.py) | Build sheet rows for Inspiraggio products not yet listed. |
+
+`inspiraggio/new_products.py`
+
+```bash
+uv run scripts/inspiraggio/new_products.py --known handles.json --pages dl --out rows.json
+```
+
 ## jekyll
 
 | Script | What it does |
