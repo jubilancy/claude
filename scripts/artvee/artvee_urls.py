@@ -91,6 +91,8 @@ def read_listing(client: ArtveeClient, url: str, warnings: list, errors: list) -
     head = soup.select_one(".page-title")
     h1 = head.find("h1") if head else None
     title = clean(h1.get_text(" ")) if h1 else base.rsplit("/", 1)[-1]
+    for button in head.select(".wpw-fp-follow-btn-wrapper") if head else []:
+        button.decompose()  # the "Follow" button on artist pages
     details = clean(head.get_text(" ")).removeprefix(title).strip() if head else ""
     listing = {"listing_url": base + "/", "listing_title": title, "listing_details": details}
 
