@@ -4,13 +4,16 @@
 # dependencies = ["artvee-scraper>=4", "beautifulsoup4", "requests"]
 # ///
 """
-artvee_urls.py - Run artvee-scraper on a list of Artvee URLs (books, artists, categories).
+artvee_urls.py - Run artvee-scraper on a list of Artvee URLs (books, artists, searches, single pictures).
 
 What it does:
 - https://github.com/zduclos/artvee-scraper can only scrape whole categories.
   This script reuses its client (parsing, retries, image download) for any
-  Artvee listing page: /books/..., /artist/..., /c/..., /collection/...
-- Reads every page of each listing, 70 items at a time.
+  Artvee listing page: /books/..., /artist/..., /c/..., /collection/...,
+  searches (/main/?s=...), user collections (/s_collection/...), and for
+  single pictures (/dl/...).
+- Reads every page of each listing, 70 items at a time (--limit N stops
+  after the first N items of each listing).
 - Saves each picture as <out>/<listing slug>/<artwork slug>.jpg (Artvee's
   standard-size download, up to 1800 px on the long side) and one CSV per listing.
 - Pictures already on disk are not downloaded again (use --force to redo them).
@@ -21,6 +24,7 @@ Usage:
     uv run scripts/artvee/artvee_urls.py https://artvee.com/books/modern-book-illustrators-and-their-work/
     uv run scripts/artvee/artvee_urls.py --input urls.txt --out artvee    # one URL per line, # comments ok
     uv run scripts/artvee/artvee_urls.py --input urls.txt --no-images     # CSV only
+    uv run scripts/artvee/artvee_urls.py "https://artvee.com/main/?s=paris" --limit 500
 """
 
 import argparse
@@ -32,7 +36,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from artvee_scraper.artvee_client import ArtveeClient
 from artvee_scraper.artwork import CategoryType
@@ -49,6 +53,19 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
 
 
+def slug_for(url: str) -> str:
+    """Name for the CSV and the picture folder."""
+    parts = urlsplit(url)
+    query = parse_qs(parts.query)
+    if "s" in query:
+        words = ["search", *query["s"], *query.get("_categories", [])]
+    else:
+        words = parts.path.strip("/").split("/")[-1:]
+        if parts.path.startswith("/s_collection/"):
+            words = ["collection", *words]
+    return re.sub(r"[^\w]+", "-", " ".join(words).lower()).strip("-")
+
+
 def get_soup(client: ArtveeClient, url: str, params: dict) -> BeautifulSoup:
     resp = client._session.get(url, params=params, timeout=(5, 30))
     resp.raise_for_status()
@@ -58,6 +75,8 @@ def get_soup(client: ArtveeClient, url: str, params: dict) -> BeautifulSoup:
 
 def parse_item(item, listing: dict, position: int) -> dict:
     bottom = item.find("div", class_="product-element-bottom")
+    if not bottom.find("div", class_="tbmc linko"):  # user collections use another class
+        bottom.find("div", class_="linko")["class"] = ["tbmc", "linko"]
     # The library wants a category from its fixed list; the real one is read below.
     art = ArtveeClient._parse_artist_metadata(bottom, CategoryType.ILLUSTRATION)
     img = ArtveeClient._parse_image_metadata(bottom)
@@ -80,36 +99,90 @@ def parse_item(item, listing: dict, position: int) -> dict:
             "resource": art.resource, "_img": img}
 
 
-def read_listing(client: ArtveeClient, url: str, warnings: list, errors: list) -> list:
-    base = url.split("?")[0].rstrip("/")
-    params = {"per_page": PER_PAGE, "orderby": "title_asc"}
-    soup = get_soup(client, base + "/", params)
-    count = soup.find("p", class_="woocommerce-result-count")
-    if not count:
+def read_single(client: ArtveeClient, url: str) -> list:
+    """One /dl/ page: rebuild the listing markup from it, so parse_item can read it."""
+    page = get_soup(client, url, {})
+    title = page.select_one("h1.product_title a")
+    artist = page.select_one(".summary-inner .woodmart-product-brands-links")
+    image = page.select_one(".product-image-wrap img")
+    standard = page.select_one(".dl_med .media-heading")
+    if not (title and image and standard):
+        raise ValueError("no picture found on the page")
+    key = image["src"].rsplit("/", 1)[-1].removesuffix(".jpg")
+    text = clean(standard.get_text(" "))
+    size = re.search(r"\d+ x \d+px", text)
+    file_size = re.search(r"Size: ([\d.]+ \w+)", text)
+    largest, largest_file = page.select_one(".hdldi"), page.select_one(".hdlsi")
+    sizes = {"sk": key, "sdlimagesize": size[0] if size else "", "sdlfilesize": file_size[1] if file_size else "",
+             "hdlimagesize": clean(largest.get_text()) if largest else "",
+             "hdlfilesize": clean(largest_file.get_text()) if largest_file else ""}
+    item = BeautifulSoup(
+        f'<div><div class="product-element-top"><img src="https://mdl.artvee.com/ft/{key}.jpg"></div>'
+        f'<div class="product-element-bottom"><div class="tbmc linko"><h3 class="product-title"></h3></div></div></div>',
+        "html.parser")
+    item.select_one(".linko")["data-sk"] = json.dumps(sizes)
+    item.h3.append(title)
+    if artist:
+        item.select_one(".product-element-bottom").append(artist)
+    listing = {"listing_url": url, "listing_title": "Single pictures", "listing_details": ""}
+    return [parse_item(item, listing, 1)]
+
+
+def read_listing(client: ArtveeClient, url: str, warnings: list, errors: list, limit: int = 0) -> list:
+    parts = urlsplit(url)
+    base = url.split("?")[0].split("#")[0].rstrip("/")
+    query = parse_qs(parts.query)
+    is_search, is_user = "s" in query, parts.path.startswith("/s_collection/")
+
+    def page_soup(page: int) -> BeautifulSoup:
+        if is_search:
+            return get_soup(client, base + "/", {**query, "_per_page": PER_PAGE, "_paged": page})
+        if is_user:
+            return get_soup(client, f"{base}/{page}/" if page > 1 else base + "/", {})
+        address = f"{base}/page/{page}/" if page > 1 else base + "/"
+        return get_soup(client, address, {"per_page": PER_PAGE, "orderby": "title_asc"})
+
+    soup = page_soup(1)
+    if is_search:
+        found = re.search(r'"total_rows":(\d+)', str(soup))
+    elif is_user:
+        found = re.search(r"([\d,]+) Items?\b", str(soup.select_one(".snax-collection-item-count") or ""))
+    else:
+        found = soup.find("p", class_="woocommerce-result-count")
+        found = re.search(r"([\d,]+)", found.get_text()) if found else None
+    if not found:
         raise ValueError("no item count found; is this an Artvee listing page?")
-    total = int(re.sub(r"\D", "", count.get_text()))
+    total = int(found[1].replace(",", ""))
+    wanted = min(total, limit) if limit else total
     head = soup.select_one(".page-title")
     h1 = head.find("h1") if head else None
     title = clean(h1.get_text(" ")) if h1 else base.rsplit("/", 1)[-1]
+    if is_search:
+        title = "Search: " + " / ".join([*query["s"], *query.get("_categories", [])])
+        head = None
     for button in head.select(".wpw-fp-follow-btn-wrapper") if head else []:
         button.decompose()  # the "Follow" button on artist pages
     details = clean(head.get_text(" ")).removeprefix(title).strip() if head else ""
-    listing = {"listing_url": base + "/", "listing_title": title, "listing_details": details}
+    listing = {"listing_url": url if is_search else base + "/", "listing_title": title,
+               "listing_details": details}
+    per_page = 20 if is_user else PER_PAGE
 
     rows, seen, position = [], set(), 0
-    for page in range(1, math.ceil(total / PER_PAGE) + 1):
+    for page in range(1, math.ceil(wanted / per_page) + 1):
         try:
             if page > 1:
-                soup = get_soup(client, f"{base}/page/{page}/", params)
+                soup = page_soup(page)
         except Exception as exc:
-            errors.append((f"{base}/page/{page}/", str(exc)))
+            errors.append((f"{url} page {page}", str(exc)))
             continue
         for item in soup.select(".product-grid-item"):
+            if position >= wanted:
+                break
             position += 1
             try:
                 row = parse_item(item, listing, position)
             except Exception as exc:
-                errors.append((f"{base}/ item {position}", f"could not read it: {exc!r}"))
+                errors.append((f"{url} item {position}", f"could not read it: {exc!r}"))
                 continue
             if row["page_url"] in seen:
                 warnings.append((row["page_url"], "listed twice; kept once"))
@@ -117,7 +190,8 @@ def read_listing(client: ArtveeClient, url: str, warnings: list, errors: list) -
             seen.add(row["page_url"])
             rows.append(row)
     if len(rows) != total:
-        warnings.append((url, f"Artvee says {total} items, {len(rows)} were read"))
+        why = f" (--limit {limit})" if wanted < total else ""
+        warnings.append((url, f"Artvee says {total} items, {len(rows)} were read{why}"))
     return rows
 
 
@@ -149,6 +223,7 @@ def main() -> None:
     ap.add_argument("--input", type=Path, help="text file with one URL per line")
     ap.add_argument("--out", type=Path, default=Path("artvee"), help="output folder (default: ./artvee)")
     ap.add_argument("--no-images", action="store_true", help="write the CSV only")
+    ap.add_argument("--limit", type=int, default=0, help="read only the first N items of each listing")
     ap.add_argument("--force", action="store_true", help="download pictures again")
     ap.add_argument("--workers", type=int, default=3, help="pictures to download at once (default: 3)")
     args = ap.parse_args()
@@ -167,16 +242,19 @@ def main() -> None:
 
     for url in urls:
         parts = urlsplit(url)
-        if parts.netloc.removeprefix("www.") != "artvee.com" or parts.path.startswith("/dl/"):
+        if parts.netloc.removeprefix("www.") != "artvee.com" or parts.path.endswith(".xml"):
             skipped.append((url, "not an Artvee listing page"))
             continue
         try:
-            rows = read_listing(client, url, warnings, errors)
+            if parts.path.startswith("/dl/"):
+                rows = read_single(client, url)
+            else:
+                rows = read_listing(client, url, warnings, errors, args.limit)
         except Exception as exc:
             errors.append((url, str(exc)))
             continue
         total += len(rows)
-        slug = parts.path.strip("/").rsplit("/", 1)[-1]
+        slug = slug_for(url)
         folder = args.out / slug
         folder.mkdir(parents=True, exist_ok=True)
         print(f"{url}: {len(rows)} items")

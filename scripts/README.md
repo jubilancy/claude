@@ -8,7 +8,7 @@ Command-line tools, one folder per topic. Python scripts run with [uv](https://d
 
 | Script | What it does |
 |---|---|
-| [`artvee/artvee_urls.py`](artvee/artvee_urls.py) | Run artvee-scraper on a list of Artvee URLs (books, artists, categories). |
+| [`artvee/artvee_urls.py`](artvee/artvee_urls.py) | Run artvee-scraper on a list of Artvee URLs (books, artists, searches, single pictures). |
 
 `artvee/artvee_urls.py`
 
@@ -16,6 +16,7 @@ Command-line tools, one folder per topic. Python scripts run with [uv](https://d
 uv run scripts/artvee/artvee_urls.py https://artvee.com/books/modern-book-illustrators-and-their-work/
 uv run scripts/artvee/artvee_urls.py --input urls.txt --out artvee    # one URL per line, # comments ok
 uv run scripts/artvee/artvee_urls.py --input urls.txt --no-images     # CSV only
+uv run scripts/artvee/artvee_urls.py "https://artvee.com/main/?s=paris" --limit 500
 ```
 
 ## awesome-mac
