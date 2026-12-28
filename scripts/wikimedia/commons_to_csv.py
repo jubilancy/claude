@@ -139,7 +139,7 @@ class Client:
                 resp.raise_for_status()
             if attempt == MAX_RETRIES:
                 raise RuntimeError("gave up after repeated rate limiting; try again later or raise --delay")
-            wait = float(retry_after) if retry_after.isdigit() else wait_default * 2 ** attempt
+            wait = max(float(retry_after), 2.0 ** attempt) if retry_after.isdigit() else wait_default * 2 ** attempt
             wait = min(max(wait, 1.0), RETRY_MAX_WAIT_SECONDS)
             print(f"  HTTP {resp.status_code if body is None else 'maxlag'}, waiting {wait:.0f}s (retry {attempt + 1}/{MAX_RETRIES})")
             time.sleep(wait)

@@ -1,0 +1,75 @@
+/* Change these to restyle the whole site. */
+:root {
+  --bg: #fff5f7;
+  --card: #ffffff;
+  --text: #4a3b47;
+  --soft: #ffdbe6;
+  --accent: #e5668b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #241d29;
+    --card: #322a39;
+    --text: #f6eaf1;
+    --soft: #4b3a50;
+    --accent: #ff9dbb;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bg) radial-gradient(var(--soft) 2px, transparent 2px) 0 0 / 28px 28px;
+  color: var(--text);
+  font: 1.05rem/1.6 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  text-align: center;
+}
+
+.card {
+  width: min(100%, 24rem);
+  padding: 2rem 1.5rem;
+  background: var(--card);
+  border: 3px solid var(--soft);
+  border-radius: 2rem;
+  box-shadow: 0 8px 0 var(--soft);
+}
+
+.blob {
+  display: inline-grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  font-size: 3rem;
+  background: var(--soft);
+  border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
+}
+
+h1 { margin: 1rem 0 0.5rem; color: var(--accent); font-size: 1.8rem; }
+
+nav { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+
+a {
+  display: block;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--soft);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.15s;
+}
+
+a:hover, a:focus-visible { background: var(--soft); transform: translateY(-2px); }
+
+footer { font-size: 0.9rem; background: var(--bg); padding: 0 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
+}
