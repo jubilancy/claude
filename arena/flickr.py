@@ -11,7 +11,14 @@
 
 urls.txt takes anything gallery-dl's Flickr extractor takes (photos, albums, galleries, group
 pools, favorites, user photostreams, search results). Nothing is downloaded: gallery-dl only looks
-up each photo's information.
+up each photo's information. No API key or Flickr Pro is needed: gallery-dl retrieves Flickr's
+public website key itself.
+
+An album list URL (.../photos/NAME/albums/) is written to <out>_albums.csv (one row per album);
+add --all-albums to fetch every photo of every album instead. --no-contexts skips the per-photo
+albums / groups / galleries lookups, which is much faster for large albums.
+
+Every fetch writes results-log-{timestamp}.txt in the current folder.
 
 Every step can be stopped with Ctrl+C and run again:
   fetch   skips photos already in the metadata CSV (no API calls spent on them)
@@ -28,6 +35,7 @@ import html
 import importlib.util
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +44,10 @@ META_COLUMNS = [
     "photo_id", "title", "description", "creator", "creator_profile",
     "tags", "image_url", "flickr_url", "license", "attribution",
     "albums", "groups", "galleries", "source_url",
+    "large_url", "square_url", "width", "height", "original_width", "original_height",
+    "date_taken", "date_uploaded", "album_title",
 ]
+ALBUM_COLUMNS = ["album_id", "title", "description", "photos", "album_url", "source_url"]
 ARENA_COLUMNS = ["value", "title", "description", "original_source_url", "original_source_title", "alt_text"]
 
 # ───────────────────────── Step 1: look up the photos ─────────────────────────
@@ -92,7 +103,19 @@ def build_row(photo, galleries, source_url):
     if isinstance(tags, list):
         tags = ", ".join(str(t) for t in tags)
 
+    static = f"https://live.staticflickr.com/{photo.get('server')}/{photo_id}_{photo.get('secret')}"
+    has_static = photo.get("server") and photo.get("secret")
+
     return {
+        "large_url": f"{static}_b.jpg" if has_static else "",
+        "square_url": f"{static}_q.jpg" if has_static else "",
+        "width": photo.get("width", ""),
+        "height": photo.get("height", ""),
+        "original_width": photo.get("o_width", ""),
+        "original_height": photo.get("o_height", ""),
+        "date_taken": photo.get("datetaken", ""),
+        "date_uploaded": photo.get("date", ""),
+        "album_title": (photo.get("album") or {}).get("title", ""),
         "photo_id": photo_id,
         "title": title,
         "description": text_of(photo.get("description")),
@@ -130,16 +153,18 @@ def load_seen(path):
         return set(), True
     ends_cleanly = path.read_bytes().endswith(b"\n")
     with open(path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        rows = list(reader)
+        outdated = reader.fieldnames != META_COLUMNS
     good = [r for r in rows
             if r.get("photo_id") and r.get("source_url")
             and None not in r and None not in r.values()]
-    if len(good) != len(rows) or not ends_cleanly:
+    if len(good) != len(rows) or not ends_cleanly or outdated:
         print(f"Cleaning up {len(rows) - len(good)} incomplete row(s) in {path}")
         with open(path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=META_COLUMNS)
             writer.writeheader()
-            writer.writerows({k: r[k] for k in META_COLUMNS} for r in good)
+            writer.writerows({k: r.get(k, "") for k in META_COLUMNS} for r in good)
     return {str(r["photo_id"]) for r in good}, False
 
 
@@ -158,13 +183,32 @@ def skip_lookups_for_seen(seen):
     FlickrAPI._extract_metadata = patched
 
 
-def configure_gallery_dl(conf=None):
+def tolerate_missing_sizes():
+    """A photo with no size links in the album listing needs one more API call. When that call is
+    refused (429), gallery-dl crashes and drops the rest of the album, so build the large
+    static URL instead and leave width/height empty."""
+    from gallery_dl.extractor.flickr import FlickrAPI
+
+    original = FlickrAPI._extract_photo
+
+    def patched(self, photo):
+        try:
+            return original(self, photo)
+        except Exception as exc:
+            print(f"    no size list for {photo['id']} ({type(exc).__name__}); width/height left empty")
+            photo["url"] = f"https://live.staticflickr.com/{photo['server']}/{photo['id']}_{photo['secret']}_b.jpg"
+            return photo
+
+    FlickrAPI._extract_photo = patched
+
+
+def configure_gallery_dl(conf=None, contexts=True):
     """Ask for the license and the albums / groups of every photo, then let gallery-dl.conf
     override that."""
     from gallery_dl import config
 
     config.set(("extractor", "flickr"), "metadata", True)  # license, date taken, original format...
-    config.set(("extractor", "flickr"), "contexts", True)  # the albums and groups a photo is in
+    config.set(("extractor", "flickr"), "contexts", contexts)  # the albums and groups a photo is in
     for path in ([Path(conf)] if conf else [HERE / "gallery-dl.conf", Path("gallery-dl.conf")]):
         if path.exists():
             config.load([str(path)])
@@ -172,12 +216,42 @@ def configure_gallery_dl(conf=None):
             return
 
 
-def fetch(urls_file, out_file, conf=None):
+def write_log(start, urls_file, out_file, total, added, skipped, listed, errors):
+    path = Path(f"results-log-{start:%Y-%m-%d_%H%M%S}.txt")
+    end = datetime.now()
+    lines = [
+        "flickr fetch results log",
+        f"Run started : {start:%Y-%m-%d %H:%M:%S}",
+        f"Run finished: {end:%Y-%m-%d %H:%M:%S} ({(end - start).total_seconds():.0f}s)",
+        f"Input       : {urls_file.resolve()}",
+        f"Output      : {out_file.resolve()}",
+        "",
+        "SUMMARY",
+        f"  total URLs: {total}",
+        f"  photos done this run: {added}",
+        f"  photos already done (skipped): {sum(n for _, n in skipped)}",
+        "  skipped on purpose: 0",
+        f"  errors: {len(errors)}",
+    ]
+    for name, items in (("SUCCESSFUL: WRITTEN", listed),
+                        ("SUCCESSFUL: SKIPPED, ALREADY IN OUTPUT", skipped), ("ERRORS", errors)):
+        lines += ["", f"{name} ({len(items)})"]
+        for url, detail in items:
+            lines += [f"  {url}", f"      {detail}"]
+        if not items:
+            lines.append("  (none)")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Log: {path.resolve()}")
+
+
+def fetch(urls_file, out_file, conf=None, contexts=True, all_albums=False):
     from gallery_dl import extractor
     from gallery_dl.extractor.message import Message
 
     urls_file, out_file = Path(urls_file), Path(out_file)
-    configure_gallery_dl(conf)
+    configure_gallery_dl(conf, contexts)
+    start = datetime.now()
+    listed, already, errors, album_rows = [], [], [], {}
 
     urls = [
         line.strip() for line in urls_file.read_text(encoding="utf-8-sig").splitlines()
@@ -189,6 +263,7 @@ def fetch(urls_file, out_file, conf=None):
     if seen:
         print(f"Resuming: {len(seen)} photo(s) already in {out_file}")
     skip_lookups_for_seen(seen)
+    tolerate_missing_sizes()
 
     added = 0
     with open(out_file, "a", newline="", encoding="utf-8") as f:
@@ -197,39 +272,76 @@ def fetch(urls_file, out_file, conf=None):
             writer.writeheader()
 
         try:
-            for n, url in enumerate(urls, 1):
-                print(f"[{n}/{len(urls)}] {url}")
+            queue = list(dict.fromkeys(urls))
+            for n, url in enumerate(queue, 1):  # --all-albums appends to queue as it goes
+                print(f"[{n}/{len(queue)}] {url}")
                 ex = extractor.find(url)
                 if ex is None:
                     print("    unsupported URL, skipping")
+                    errors.append((url, "unsupported URL"))
                     continue
-                skipped = 0
+                skipped, new, albums, found = 0, 0, 0, 0
                 try:
                     for msg in ex:
+                        if msg[0] == Message.Queue:
+                            albums += 1
+                            if all_albums:
+                                if msg[1] not in queue:
+                                    queue.append(msg[1])
+                                continue
+                            info = msg[2]
+                            album_rows[msg[1]] = {
+                                "album_id": info.get("id", ""),
+                                "title": text_of(info.get("title")),
+                                "description": text_of(info.get("description")),
+                                "photos": info.get("count_photos", ""),
+                                "album_url": msg[1],
+                                "source_url": url,
+                            }
+                            continue
                         if msg[0] != Message.Url:
                             continue
+                        found += 1
                         photo = msg[2]
                         pid = str(photo.get("id"))
                         if pid in seen:
                             skipped += 1
                             continue
-                        seen.add(pid)
-                        galleries = get_galleries(ex, pid)
+                        galleries = get_galleries(ex, pid) if contexts else []
                         writer.writerow(build_row(photo, galleries, url))
                         f.flush()
+                        seen.add(pid)
                         added += 1
-                        print(f"    + {pid}  {str(text_of(photo.get('title')))[:50]}  (new: {added})")
+                        new += 1
+                        if new % 100 == 0:
+                            print(f"    {new} photos so far")
                 except Exception as exc:
                     print(f"    failed: {exc}")
                     print("    (run again to retry; finished photos are kept)")
+                    errors.append((url, f"{exc} ({new} photos written before the failure)"))
+                    continue
                 if skipped:
                     print(f"    skipped {skipped} already in CSV")
+                    already.append((url, skipped))
+                if new or albums:
+                    listed.append((url, f"{albums} albums" if albums else f"{new} photos"))
+                elif not found:
+                    errors.append((url, "nothing returned"))
         except KeyboardInterrupt:
             print("\nStopped. Run the same command again to resume.")
-            return False
+            errors.append(("(run)", "stopped with Ctrl+C"))
+
+    if album_rows:
+        albums_file = out_file.with_name(out_file.stem + "_albums.csv")
+        with open(albums_file, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=ALBUM_COLUMNS)
+            w.writeheader()
+            w.writerows(album_rows.values())
+        print(f"{len(album_rows)} albums -> {albums_file}")
+    write_log(start, urls_file, out_file, len(urls), added, already, listed, errors)
 
     print(f"Added {added} new photo(s); {len(seen)} total in {out_file}")
-    return True
+    return not errors
 
 
 # ───────────────────────── Step 2: make the upload CSV ─────────────────────────
@@ -343,6 +455,8 @@ def main():
     p.add_argument("urls", nargs="?", default="urls.txt")
     p.add_argument("out", nargs="?", default="flickr_metadata.csv")
     p.add_argument("--config", help="gallery-dl.conf to use (default: next to this script, then the current folder)")
+    p.add_argument("--no-contexts", action="store_true", help="skip per-photo albums/groups/galleries lookups")
+    p.add_argument("--all-albums", action="store_true", help="for album list URLs, fetch every album's photos")
 
     p = sub.add_parser("convert", help="turn the metadata CSV into the Are.na upload CSV")
     p.add_argument("src", nargs="?", default="flickr_metadata.csv")
@@ -366,7 +480,7 @@ def main():
 
     a = ap.parse_args()
     if a.cmd == "fetch":
-        sys.exit(0 if fetch(a.urls, a.out, a.config) else 1)
+        sys.exit(0 if fetch(a.urls, a.out, a.config, not a.no_contexts, a.all_albums) else 1)
     if a.cmd == "convert":
         convert(a.src, a.dst, a.channel)
     elif a.cmd == "upload":

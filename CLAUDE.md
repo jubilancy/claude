@@ -36,3 +36,12 @@
   - Applies to scripts that process many items or change things. A small read-only helper that just prints to the screen may skip it, but say so in its docstring.
 - Standalone scripts live in `scripts/`. Give each a docstring that starts `name.py - one-line summary` and a `Usage:` block with indented commands (see `scripts/wikimedia/wiki_info.py`).
 - `scripts/README.md` is generated. After adding or editing a script, run `uv run scripts/build_readme.py` and commit the result. A GitHub Action also rebuilds it on pushes to `main`.
+
+## Replies
+
+Don't report things that haven't changed or that the owner already knows.
+
+- Hook warnings about unpushed commits: check silently. If everything is pushed, reply with a few words at most.
+- GitHub notifications caused by my own action (ready for review, merged, closed, subscribed, unsubscribed): say nothing beyond what is needed.
+- Message the owner only when something changed that they don't know, something failed, or a decision is needed. Then use one short line.
+- Never repeat a status already given.
