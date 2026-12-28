@@ -4,6 +4,20 @@
 
 Command-line tools, one folder per topic. Python scripts run with [uv](https://docs.astral.sh/uv/) and declare their own dependencies inline, so there is nothing to install first. Run everything from the repository root.
 
+## artvee
+
+| Script | What it does |
+|---|---|
+| [`artvee/artvee_urls.py`](artvee/artvee_urls.py) | Run artvee-scraper on a list of Artvee URLs (books, artists, categories). |
+
+`artvee/artvee_urls.py`
+
+```bash
+uv run scripts/artvee/artvee_urls.py https://artvee.com/books/modern-book-illustrators-and-their-work/
+uv run scripts/artvee/artvee_urls.py --input urls.txt --out artvee    # one URL per line, # comments ok
+uv run scripts/artvee/artvee_urls.py --input urls.txt --no-images     # CSV only
+```
+
 ## awesome-mac
 
 | Script | What it does |
