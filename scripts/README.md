@@ -175,6 +175,7 @@ uv run scripts/discord/discord_export.py --guild GUILD_ID [options]     # every 
 | Script | What it does |
 |---|---|
 | [`flickr/account_albums_to_csv.py`](flickr/account_albums_to_csv.py) | every photo in every album of one Flickr account, one CSV row per photo |
+| [`flickr/group_pool_to_csv.py`](flickr/group_pool_to_csv.py) | every photo in the pool of one Flickr group, one CSV row per photo |
 
 `flickr/account_albums_to_csv.py`
 
@@ -182,6 +183,13 @@ uv run scripts/discord/discord_export.py --guild GUILD_ID [options]     # every 
 uv run scripts/flickr/account_albums_to_csv.py 26518458@N05 -o photos.csv
 uv run scripts/flickr/account_albums_to_csv.py 26518458@N05 -o new.csv --known old-links.txt
 uv run scripts/flickr/account_albums_to_csv.py 26518458@N05 -o photos.csv --cache cache/
+```
+
+`flickr/group_pool_to_csv.py`
+
+```bash
+uv run scripts/flickr/group_pool_to_csv.py https://www.flickr.com/groups/NAME/ -o pool.csv
+uv run scripts/flickr/group_pool_to_csv.py 49652971@N00 -o new.csv --known old-links.txt
 ```
 
 ## glam
