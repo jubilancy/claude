@@ -2,3 +2,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
+
+# The tag list page is shown in an iframe on Tumblr, so allow framing there only.
+/tags
+  ! X-Frame-Options
