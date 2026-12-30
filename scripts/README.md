@@ -307,6 +307,18 @@ uv run scripts/rawpixel/rp-downloader.py --urls my-urls.txt --headless
 uv run scripts/rawpixel/setup-cookie.py
 ```
 
+## sheets
+
+| Script | What it does |
+|---|---|
+| [`sheets/account_for_images.py`](sheets/account_for_images.py) | put every image row of a project in the database or the exclusions |
+
+`sheets/account_for_images.py`
+
+```bash
+uv run scripts/sheets/account_for_images.py --work <folder> --out <folder>
+```
+
 ## superstock
 
 | Script | What it does |
