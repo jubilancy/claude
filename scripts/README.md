@@ -412,6 +412,7 @@ uv run scripts/unsplash/unsplash_metadata.py --input urls.txt --force
 | [`web/fetch_urls_auto.py`](web/fetch_urls_auto.py) | save each URL as Markdown; plain HTTP first, headless Chromium when blocked or JS-rendered. |
 | [`web/flickr_csv.py`](web/flickr_csv.py) | one metadata CSV for every Flickr URL in url.txt, no API key needed |
 | [`web/flickr_sort.py`](web/flickr_sort.py) | sort a list of Flickr URLs by type into a markdown file |
+| [`web/image_sizes_by_group.py`](web/image_sizes_by_group.py) | Estimate the download size of picture links, per group, from a sample. |
 | [`web/shopify_collection_products.py`](web/shopify_collection_products.py) | For each Shopify collection URL, list its products with title and image URLs. |
 | [`web/shopify_new_products.py`](web/shopify_new_products.py) | List a Shopify store's products and pick out the ones not seen before. |
 | [`web/sitemap_ends.py`](web/sitemap_ends.py) | first link, last link and link count for each sitemap URL. |
@@ -446,6 +447,13 @@ uv run scripts/web/flickr_csv.py --force              # redo existing CSVs
 ```bash
 uv run scripts/web/flickr_sort.py urls.txt
 uv run scripts/web/flickr_sort.py urls.txt -o flickr_sorted.md
+```
+
+`web/image_sizes_by_group.py`
+
+```bash
+uv run scripts/web/image_sizes_by_group.py links.csv --column image_url --group tab
+uv run scripts/web/image_sizes_by_group.py links.csv --sample 100 --delay 1
 ```
 
 `web/shopify_collection_products.py`
