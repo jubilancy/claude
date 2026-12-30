@@ -170,6 +170,20 @@ uv run scripts/discord/discord_export.py CHANNEL_ID [CHANNEL_ID ...] [options]
 uv run scripts/discord/discord_export.py --guild GUILD_ID [options]     # every readable text channel
 ```
 
+## flickr
+
+| Script | What it does |
+|---|---|
+| [`flickr/account_albums_to_csv.py`](flickr/account_albums_to_csv.py) | every photo in every album of one Flickr account, one CSV row per photo |
+
+`flickr/account_albums_to_csv.py`
+
+```bash
+uv run scripts/flickr/account_albums_to_csv.py 26518458@N05 -o photos.csv
+uv run scripts/flickr/account_albums_to_csv.py 26518458@N05 -o new.csv --known old-links.txt
+uv run scripts/flickr/account_albums_to_csv.py 26518458@N05 -o photos.csv --cache cache/
+```
+
 ## glam
 
 | Script | What it does |
