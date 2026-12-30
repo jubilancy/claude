@@ -340,11 +340,20 @@ uv run --with gallery-dl gallery-dl -i batches/Pets.txt -d downloads/Pets   # do
 
 | Script | What it does |
 |---|---|
+| [`tumblr/build_art_posts.py`](tumblr/build_art_posts.py) | Saved art clippings (.md) -&gt; Tumblr-ready markdown posts in one zip. |
 | [`tumblr/clippings_to_csv.py`](tumblr/clippings_to_csv.py) | saved markdown clippings (galleries, shops, libraries, ebooks) -&gt; one CSV per kind. |
 | [`tumblr/cutouts_to_csv.py`](tumblr/cutouts_to_csv.py) | saved assemblage.rocks category pages (markdown) -&gt; CSVs for Google Sheets. |
 | [`tumblr/fetch_tagged_posts.py`](tumblr/fetch_tagged_posts.py) | Fetch Tumblr posts by tag or from a list of URLs, as rich JSON. |
 | [`tumblr/pages_to_csv.py`](tumblr/pages_to_csv.py) | two saved pages (ACE Double westerns, Reusable Art categories) -&gt; CSVs for Google Sheets. |
 | [`tumblr/source_headers_to_csv.py`](tumblr/source_headers_to_csv.py) | frontmatter and intro text of saved markdown pages -&gt; source-info.csv. |
+
+`tumblr/build_art_posts.py`
+
+```bash
+uv run scripts/tumblr/build_art_posts.py --input clippings/ --output out/
+uv run scripts/tumblr/build_art_posts.py --input clippings/ --output out/ --vam vam/          # V&A API records, one O123.json each
+uv run scripts/tumblr/build_art_posts.py --input clippings/ --output out/ --larger larger.tsv  # url <TAB> larger url
+```
 
 `tumblr/clippings_to_csv.py`
 
