@@ -1,0 +1,126 @@
+# sheet|Bilderbogen no.|title printed on the sheet|title in English|artist as printed|period|places and peoples
+1|296|Erstes Drittel des XVII. Jahrhunderts|First third of the 17th century|M. Heil|17th century|Netherlands; Spain
+2|305|Zweites Drittel des XVII. Jahrhunderts|Second third of the 17th century||17th century|Germany; France
+3|321|Letztes Drittel des XVII. Jahrhunderts|Last third of the 17th century||17th century|France; Netherlands
+4|322|Erstes Drittel des XVI. Jahrhunderts|First third of the 16th century|M. Heil|16th century|Germany
+5|343|Zweites Drittel des XVI. Jahrhunderts|Second third of the 16th century||16th century|Germany; France; Spain
+6|349|Erstes Drittel des XVIII. Jahrhunderts|First third of the 18th century||18th century|Germany; France
+7|373|Zweite Hälfte des XVIII. Jahrhunderts|Second half of the 18th century|M. Heil|18th century|France
+8|382|Letztes Drittel des XVI. Jahrhunderts|Last third of the 16th century|M. Heil|16th century|Germany; France
+9|391|Letzte Hälfte des XV. Jahrhunderts|Last half of the 15th century||15th century|Germany; France
+10|401|Letztes Drittel des XVIII. Jahrhunderts|Last third of the 18th century|M. Heil|18th century; 19th century|Germany; France
+11|419|Erstes Drittel des XVI. Jahrhunderts|First third of the 16th century|E. Fröhlich|16th century|Germany
+12|420|Erstes Drittel des XVI. Jahrhunderts|First third of the 16th century|E. Fröhlich|16th century|Germany; France
+13|437|Erste Hälfte des XV. Jahrhunderts|First half of the 15th century|F. Rothbart|15th century|Burgundy; Germany
+14|449|Zweites Drittel des XVII. Jahrhunderts|Second third of the 17th century|W. Diez|17th century|Germany; France; Netherlands
+15|463|XIV. Jahrhundert|14th century|F. Rothbart|14th century|Germany; England
+16|466|Bayern. (Neuzeit.)|Bavaria (modern times)||modern times|Germany; Bavaria
+17|479|Holland. (Neuzeit)|Holland (modern times)|E. Fröhlich|modern times|Netherlands
+18|484|Bayern. (Neuzeit.)|Bavaria (modern times)||modern times|Germany; Bavaria
+19|490|XIV. Jahrhundert|14th century||14th century|Germany
+20|499|Holland. (Neuzeit.)|Holland (modern times)|E. Fröhlich|modern times|Netherlands
+21|506|Polnische und russische Kostüme des XVI. Jahrhunderts|Polish and Russian costumes of the 16th century|M. Gierymski|16th century|Poland; Russia
+22|513|Schweiz. (Neuzeit)|Switzerland (modern times)||modern times|Switzerland
+23|526|Erste Hälfte des XV. Jahrhunderts|First half of the 15th century|F. Rothbart|15th century|Germany; France; Italy
+24|531|Griechen. Vorchristliche Zeit|Greeks. Before the Christian era|A. Müller|antiquity|Greece
+25|538|Assyrer, Meder, Ägypter. (Vorchristliche Zeit.)|Assyrians, Medes, Egyptians (before the Christian era)|A. Müller|antiquity|Assyria; Medes; Egypt
+26|558|Römer|Romans|Andreas Müller|antiquity|Rome
+27|566|Juden|Jews|Andreas Müller|antiquity|Jews
+28|579|Byzantiner|Byzantines|A. Müller|middle ages|Byzantium
+29|592|X. Jahrhundert|10th century|A. Müller|10th century|Germany; Franks
+30|596|XII. Jahrhundert|12th century|A. Müller|12th century|Germany; Italy
+31|602|XIII. Jahrhundert|13th century||13th century|Germany; Italy
+32|611|XI. Jahrhundert|11th century||11th century|Franks; Normans
+33|627|Ägypter, Mauren, Türken|Egyptians, Moors, Turks|A. Müller||Egypt; Moors; Turkey
+34|635|Assyrer, Perser, Meder|Assyrians, Persians, Medes|A. Müller|antiquity|Assyria; Persia; Medes
+35|653|XVI. Jahrhundert. Italien|16th century. Italy|H. Schneider|16th century|Italy
+36|661|Erstes Jahrzehnt des XIX. Jahrhunderts. (Empire.)|First decade of the 19th century (Empire)|J. Watter|19th century|France
+37|675|Geistliche Ordenstrachten|Costumes of religious orders|M. Adamo||Church
+38|693|XV. und XVI. Jahrhundert|15th and 16th century|K. Weigand|15th century; 16th century|Germany
+39|701|Ende des XVIII. Jahrhunderts. Weibliche Ordenstrachten|End of the 18th century. Costumes of women's religious orders|A. Müller|18th century|Church
+40|707|IV. bis VI. Jahrhundert|4th to 6th century|A. Müller|4th century; 5th century; 6th century|Arabia; Rome
+41|714|XVI. und XVII. Jahrhundert. Kirchliche Gewänder|16th and 17th century. Church vestments|A. Müller|16th century; 17th century|Church
+42|722|V. bis X. Jahrhundert. (Vorchristliche Zeit Alt-Ägypter.)|5th to 10th century (ancient Egyptians before the Christian era)||antiquity; middle ages|Egypt; Byzantium; Germany; Franks
+43|733|XII. und XIII. Jahrhundert|12th and 13th century||12th century; 13th century|Germany; Church
+44|747|Letztes Drittel des XVII. Jahrhunderts|Last third of the 17th century||17th century|France
+45|760|Erstes Drittel des achtzehnten Jahrhunderts|First third of the 18th century||18th century|France; Austria
+46|774|Zweite Hälfte des XVIII. Jahrhunderts|Second half of the 18th century|C. Häberlin|18th century|Germany; Prussia; Austria
+47|786|Tirol (Neuzeit)|Tyrol (modern times)|H. Engl|modern times|Austria; Tyrol
+48|800|Letztes Drittel des XVIII. Jahrhunderts|Last third of the 18th century||18th century|France
+49|810|Spanien. (Neuzeit.)|Spain (modern times)|J. Watter|modern times|Spain
+50|818|Erstes Drittel des XVI. Jahrhunderts|First third of the 16th century||16th century|Germany
+51|828|Erstes Drittel des XVII. Jahrhunderts|First third of the 17th century|C. Häberlin|17th century|Germany
+52|840|Frankreich (Neuzeit.)|France (modern times)||modern times|France; Brittany
+53|844|Erste Hälfte des XVII. Jahrhunderts|First half of the 17th century||17th century|Germany; England; Netherlands
+54|857|Letztes Drittel des XVIII. Jahrhunderts. Französische Republik|Last third of the 18th century. French Republic|C. Häberlin|18th century|France
+55|866|Italien (Neuzeit)|Italy (modern times)|C. Häberlin|modern times|Italy
+56|876|XVII. und XVIII. Jahrhundert. Russen|17th and 18th century. Russians||17th century; 18th century|Russia
+57|885|Asiaten|Asians|C. Häberlin|modern times|Arabia; India; Siberia; Lebanon; Syria
+58|891|Europäische Türkei. (Neuzeit)|European Turkey (modern times)|C. Häberlin|modern times|Turkey
+59|900|Russen. (Neuzeit.)|Russians (modern times)|C. Häberlin|modern times|Russia
+60|908|Italien. Ende des XVI. Jahrhunderts|Italy. End of the 16th century|C. Häberlin|16th century|Italy
+61|913|Japaner. (Neuzeit.)|Japanese (modern times)|C. Häberlin|modern times|Japan
+62|921|Zweites Drittel des XVII. Jahrhunderts. Schweiz|Second third of the 17th century. Switzerland|C. Häberlin|17th century|Switzerland
+63|933|Erstes Drittel des XVII. Jahrhunderts. Norwegen und Dänemark|First third of the 17th century. Norway and Denmark|Karl Häberlin|17th century|Norway; Denmark
+64|938|Dalmatien (Neuzeit)|Dalmatia (modern times)|C. Häberlin|modern times|Austria; Dalmatia
+65|944|Klein-Asiaten|People of Asia Minor|C. Häberlin|modern times|Asia Minor; Lebanon; Syria
+66|950|Ägypten|Egypt|C. Häberlin|modern times|Egypt
+67|956|(Karolinger 700–800.)|Carolingians, 700–800|C. Häberlin|8th century|Franks
+68|962|Holländer und Burgunder|Dutch and Burgundians|C. Häberlin|15th century|Netherlands; Burgundy
+69|968|Erstes Viertel des XVI. Jahrhunderts. — Landsknechte|First quarter of the 16th century. Landsknechts (mercenary foot soldiers)|C. Häberlin|16th century|Germany
+70|975|XVIII. Jahrhundert (1770—1790). Bürgerliche Trachten|18th century (1770–1790). Townspeople's costumes|C. Häberlin|18th century|Germany; France; Austria
+71|982|Germanen|Germanic peoples|J. Gehrts|antiquity|Germany
+72|986|Asiatisches Rußland. (Neuzeit.)|Asian Russia (modern times)||modern times|Russia; Siberia
+73|990|XIX. Jahrhundert|19th century||19th century|Germany; France
+74|997|Anfang des XVIII. Jahrhunderts. Schweiz. (Kanton Zürich.)|Beginning of the 18th century. Switzerland (canton of Zurich)|C. Häberlin|18th century|Switzerland
+75|1004|XIX. Jahrhundert. Bayerisches Militär|19th century. Bavarian military|L. Braun|19th century|Germany; Bavaria
+76|1010|Asiaten (Neuzeit.)|Asians (modern times)|C. Häberlin|modern times|Ceylon
+77|1017|XVII. und erste Hälfte des XVIII. Jahrhunderts. Türken|17th and first half of the 18th century. Turks|C. Häberlin|17th century; 18th century|Turkey
+78|1024|XV. Jahrhundert. Engländer und Franzosen|15th century. English and French|C. Häberlin|15th century|England; France
+79|1030|Kaukasien. (Neuzeit.)|Caucasus (modern times)|C. Häberlin|modern times|Russia; Caucasus
+80|1034|Asiaten (Jetztzeit). Ostindien|Asians (present day). East Indies|Karl Häberlin|modern times|India
+81|1041|Schweiz. Ende des XVIII. Jahrhunderts|Switzerland. End of the 18th century|C. Häberlin|18th century|Switzerland
+82|1047|Burgunder. Mitte des XV. Jahrhunderts|Burgundians. Middle of the 15th century|C. Häberlin|15th century|Burgundy
+83|1053|Zentral-Asiaten (Jetztzeit)|Central Asians (present day)|Karl Häberlin|modern times|Central Asia
+84|1058|Asiaten der Jetztzeit (1886)|Asians of the present day (1886)|C. Häberlin|19th century; modern times|Siam; Burma
+85|1065|Franzosen. Mitte des XVII. Jahrhunderts|French. Middle of the 17th century|Karl Häberlin|17th century|France
+86|1071|Schweiz. Ende des XVIII. Jahrhunderts|Switzerland. End of the 18th century|C. Häberlin|18th century|Switzerland
+87|1077|Frankreich. XVIII. Jahrhundert|France. 18th century|C. Häberlin|18th century|France
+88|1083|Frankreich. XVI. Jahrhundert|France. 16th century|Karl Häberlin|16th century|France
+89|1090|Engländer. XVI. Jahrhundert|English. 16th century|C. Häberlin|16th century|England; Scotland
+90|1097|XIX. Jahrhundert|19th century|C. Häberlin|19th century|Germany
+91|1102|Italien. Zweite Hälfte des XIV. Jahrhunderts|Italy. Second half of the 14th century|C. Häberlin|14th century|Italy
+92|1107|Asiaten. Chinesen in Ostindien. (Jetztzeit 1880.)|Asians. Chinese in the East Indies (present day, 1880)||19th century; modern times|China; Malaya
+93|1114|Schweiz. Ende des XVIII. Jahrhunderts|Switzerland. End of the 18th century||18th century|Switzerland
+94|1119|Engländer. XIV. Jahrhundert|English. 14th century||14th century|England
+95|1124|Asiaten. (Jetztzeit 1880.)|Asians (present day, 1880)||19th century; modern times|Indonesia
+96|1131|Asien. (Jetztzeit.)|Asia (present day)|C. Häberlin|modern times|India; Ceylon; Siam
+97|1137|Norddeutschland (Neuzeit)|North Germany (modern times)|C. Häberlin|modern times|Germany; Friesland; Hamburg; Hannover; Schleswig-Holstein
+98|1144|Erste Hälfte des VI. Jahrhunderts. Byzantiner|First half of the 6th century. Byzantines|C. Häberlin|6th century|Byzantium
+99|1150|XVII. Jahrhundert. Straßburger|17th century. People of Strasbourg|C. Häberlin|17th century|Germany; Strasbourg
+100|1155|XVIII. Jahrhundert. Deutsches und österreichisches Militär|18th century. German and Austrian military|Karl Häberlin|18th century|Germany; Austria
+101|1161|XVII. Jahrhundert. Deutschland|17th century. Germany|C. Häberlin|17th century|Germany
+102|1168|Deutschland. (Jetztzeit.) Baden|Germany (present day). Baden|C. Häberlin|modern times|Germany; Baden
+103|1174|Asien. (Jetztzeit.)|Asia (present day)|C. Häberlin|modern times|Afghanistan; India
+104|1180|England. XVI. und XVII. Jahrhundert|England. 16th and 17th century|C. Häberlin|16th century; 17th century|England
+105|1186|Asien. (Jetztzeit.)|Asia (present day)|C. Häberlin|modern times|Tibet; Kashmir
+106|1192|Deutschland. XVI. Jahrhundert|Germany. 16th century|C. Häberlin|16th century|Germany
+107|1198|Baden (Neuzeit)|Baden (modern times)|C. Häberlin|modern times|Germany; Baden
+108|1201|Friesland. XVI. Jahrhundert|Friesland. 16th century|C. Häberlin|16th century|Germany; Friesland
+109|1202|Elsaß (Jetztzeit)|Alsace (present day)|C. Häberlin|modern times|Germany; Alsace
+110|1203|Deutschland|Germany|Karl Häberlin|18th century|Germany
+111|1204|Baden (Jetztzeit)|Baden (present day)|C. Häberlin|modern times|Germany; Baden
+112|1205|Holland, Böhmen, Spanien, England, Frankreich, Polen. XVI.—XVII. Jahrhundert|Holland, Bohemia, Spain, England, France, Poland. 16th–17th century|Karl Häberlin|16th century; 17th century|Netherlands; Bohemia; Spain; England; France; Poland
+113|1206|Deutschland. XVIII. Jahrhundert|Germany. 18th century|F. Simm|18th century|Germany
+114|1207|Erste Hälfte des XIX. Jahrhunderts. Deutschland|First half of the 19th century. Germany|F. Simm|19th century|Germany
+115|1208|XV. Jahrhundert. Deutschland|15th century. Germany|C. Häberlin|15th century|Germany
+116|1209|Ende des XVII. und Anfang des XVIII. Jahrhunderts|End of the 17th and beginning of the 18th century|C. Häberlin|17th century; 18th century|Germany; England; France; Sweden
+117|1210|XVII. Jahrhundert. Engländer|17th century. English||17th century|England
+118|1211|XV. Jahrhundert. Italien|15th century. Italy||15th century|Italy
+119|1212|XVI. Jahrhundert. Deutschland|16th century. Germany|C. Häberlin|16th century|Germany
+120|1213|Schweiz. XV. Jahrhundert|Switzerland. 15th century|C. Häberlin|15th century|Switzerland
+121|1214|Frankreich. XV. Jahrhundert|France. 15th century|C. Häberlin|15th century|France
+122|1215|Asiaten. (Neuzeit.)|Asians (modern times)|C. Häberlin|modern times|Vietnam; Burma
+123|1216|Deutschland. XIV. Jahrhundert|Germany. 14th century|C. Häberlin|14th century|Germany
+124|1217|Tirol (Neuzeit)|Tyrol (modern times)|Karl Häberlin|modern times|Austria; Tyrol
+125|1218|Tirol (ältere und neuere Zeit)|Tyrol (older and more recent times)|Karl Häberlin|modern times|Austria; Tyrol
