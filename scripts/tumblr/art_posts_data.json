@@ -259,6 +259,450 @@
   "75": "University Hall—from the Campus|Johns Hopkins University",
   "76": "University Hall—Entrance Portico and Auditorium|Johns Hopkins University"
  },
+ "dead_links": [
+  "https://fioxis.carrd.co/",
+  "http://www.towntopics.com/jul0809/obits.php#obit2",
+  "https://iapsop.com/archive/materials/wing_lessons/c1903__new_thought_publishing_co_ltd___flyer_for_the_power_within.pdf",
+  "https://iapsop.com/archive/materials/wing_lessons/columbia_scientific_academy/c1902_columbia_scientific_academy_ki-magi_promotional_materials.pdf",
+  "https://iapsop.com/archive/materials/wing_lessons/c1903__research_publishing_co___samples_of_letters_received.pdf"
+ ],
+ "tags": [
+  [
+   "1960s-graphic-design-articles*",
+   "hans-hillmann, saul-bass, savo, bob-salpeter, henrion-design-associates, die-kleine-filmkunstreihe, idea-magazine",
+   "matchbox-labels, indian-matchboxes, phillumeny, lottery-tickets, japanese-lottery-tickets, washing-powder-advertising, egyptian-advertising, movie-titles, film-titles, title-sequences, corporate-identity, psychedelia, japanese-modernism, oz-magazine, graphis, graphic-design, 1960s-graphic-design, mid-century-modern, mid-century-design, modernism, modernist-design, swiss-style, international-typographic-style, typography, lettering, poster-design, print-design, packaging-design, advertising, commercial-art, illustration, vintage-design, retro-design, retro-graphics, ephemera, printed-ephemera, printed-matter, design-history, design-archive, visual-culture, visual-identity, art-direction, colour-and-form, design-inspiration, 20th-century-design"
+  ],
+  [
+   "1960s-graphic-design",
+   "crate-labels, fruit-crate-labels, california-fruit-labels, wim-crouwel, herb-lubalin, willem-sandberg, ken-garland, total-design",
+   "karl-oskar-blase, hans-hillmann, jurriaan-schrofer, kazumasa-nagai, ryuichi-yamashiro, packing-labels, fruit-labels, produce-labels, americana, california, orchards, citrus-and-grapes, 1960s, sixties, dutch-design, graphic-design, 1960s-graphic-design, mid-century-modern, mid-century-design, modernism, modernist-design, swiss-style, international-typographic-style, typography, lettering, poster-design, print-design, packaging-design, advertising, commercial-art, illustration, vintage-design, retro-design, retro-graphics, ephemera, printed-ephemera, printed-matter, design-history, design-archive, visual-culture, visual-identity, art-direction, colour-and-form, design-inspiration, 20th-century-design"
+  ],
+  [
+   "a-catalogue*",
+   "thomas-basset, the-history-of-philosophy, thomas-stanley, booksellers-catalogue, fleet-street, 1687",
+   "book-catalogue, book-list, booksellers, book-trade, printers-and-publishers, stationers, london-booksellers, 17th-century-books, 17th-century, restoration-england, stuart-england, law-books, john-speed, sir-walter-raleigh, chaucer, montaigne, early-english-books, bibliography, book-advertisements, philosophy, ancient-philosophy, history-of-ideas, intellectual-history, metaphysics, mysticism, theology, spirituality, consciousness, mind-and-body, natural-philosophy, history-of-science, rare-books, old-books, antiquarian-books, early-modern-books, book-history, title-pages, typography, digital-library, source-library, primary-sources, western-esotericism, hermeticism, scholarship, dark-academia, knowledge"
+  ],
+  [
+   "a-page-of*",
+   "aristotle, de-anima, on-the-soul, tertullian, three-books-on-life, hayy-ibn-yaqzan, leviathan, critique-of-judgment",
+   "bekker, marsilio-ficino, roger-bacon, thomas-hobbes, immanuel-kant, schopenhauer, robert-fludd, ibn-tufayl, sendivogius, william-james, gustav-fechner, hathayogapradipika, soul, the-soul, psyche, greek-text, ancient-greek, greek-manuscripts, longevity, philosophy, ancient-philosophy, history-of-ideas, intellectual-history, metaphysics, mysticism, theology, spirituality, consciousness, mind-and-body, natural-philosophy, history-of-science, rare-books, old-books, antiquarian-books, early-modern-books, book-history, title-pages, typography, digital-library, source-library, primary-sources, western-esotericism, hermeticism, scholarship, dark-academia, knowledge"
+  ],
+  [
+   "a-portrait*",
+   "james-joyce, a-portrait-of-the-artist-as-a-young-man, martin-rosenzweig, time-reading-program, stephen-dedalus, time-inc",
+   "halftone, halftone-dots, dot-screen, op-art, steve-wolfe, irish-literature, irish-writers, modernist-literature, modernism, bildungsroman, coming-of-age, 1964, 1960s-design, mid-century-design, paperbacks, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "alices*",
+   "alices-adventures-in-wonderland, alice-in-wonderland, john-tenniel, lewis-carroll, gentleman-dressed-in-paper, tenniel-illustrations",
+   "wonderland, childrens-literature, childrens-books, nonsense-literature, fairy-tale, whimsical, victorian-literature, victorian-illustration, 1865, storybook, curiouser-and-curiouser, english-literature, transparent-png, png, cut-outs, clip-art, collage, collage-elements, digital-collage, collage-material, scrapbooking, junk-journal, journaling, paper-crafts, ephemera, vintage-ephemera, vintage-illustration, antique-illustration, book-illustration, engraving, wood-engraving, printmaking, design-resources, free-images, creative-commons-zero, cc0, public-domain, public-domain-art, copyright-free"
+  ],
+  [
+   "alone-and*",
+   "alone-and-unafraid, desert-prowler, trevor-paglen, black-ops-patch, military-patch, area-51",
+   "black-projects, classified-programs, secret-programs, covert-operations, groom-lake, stealth, stealth-aircraft, drones, uav, unmanned-aircraft, lockheed-martin, us-air-force, surveillance, electronic-warfare, all-seeing-eye, omega, lightning-bolt, roman-numerals, insignia, unit-patches, embroidered-patches, morale-patch, military-heraldry, iconography, symbolism, secrecy, conspiracy, nevada-desert, aerospace, aviation-history, military-history, black-world"
+  ],
+  [
+   "alphabets*",
+   "alphabet-album, joseph-balthazar-sylvestre, the-model-book-of-calligraphy, organic-type, the-postures-of-the-mouth, the-funny-alphabet, victorian-slang, letters-to-dead-authors",
+   "alphabets, letterforms, letters, lettering, typography, calligraphy, penmanship, handwriting, illuminated-letters, ornamental-letters, decorative-alphabets, human-alphabets, writing-systems, linguistics, language, grammar, sentence-diagrams, phonetics, speech, slang, dictionaries, word-nerd, book-history, rare-books, 17th-century, 19th-century, illustrated-books, public-domain-review, public-domain"
+  ],
+  [
+   "book-covers*",
+   "william-blake, kazimir-malevich, tom-seidmann-freud, julie-de-graag, randolph-caldecott, bedford-hours, the-book-of-thel, zangezi",
+   "the-first-book-of-urizen, das-wunderhaus, ottheinrich-bible, book-of-hours, illuminated-manuscripts, illuminations, medieval-manuscripts, bookbinding, leather-binding, book-covers, frontispieces, childrens-book-illustration, avant-garde, suprematism, botanical-illustration, illustrated-books, reading, readers, books-in-art, book-lovers, bibliophile, literature, literary-art, bookish, dark-academia, light-academia, art-history, fine-art, classical-art, classic-paintings, european-art, museum-art, historical-art, vintage-art, old-books, antique-books, library-aesthetic, scholarship, learning, quiet-moments, public-domain, public-domain-art, copyright-free-art"
+  ],
+  [
+   "book-png*",
+   "pegasus, fools-cap, specimen-book, anatomical-illustration, sobotta, book-png",
+   "winged-horse, greek-mythology, mythical-creatures, jester, jester-hat, foolscap, watermark, anatomy, medical-illustration, scientific-illustration, type-specimen, title-page-ornament, woodcut, printers-ornaments, transparent-png, png, cut-outs, clip-art, collage, collage-elements, digital-collage, collage-material, scrapbooking, junk-journal, journaling, paper-crafts, ephemera, vintage-ephemera, vintage-illustration, antique-illustration, book-illustration, engraving, wood-engraving, printmaking, design-resources, free-images, creative-commons-zero, cc0, public-domain, public-domain-art, copyright-free"
+  ],
+  [
+   "books-in-sacred*",
+   "saint-jerome, saint-john-the-evangelist, rembrandt, artemisia-gentileschi, carlo-crivelli, filippino-lippi, nicolas-poussin, giotto",
+   "clio, luca-giordano, briton-riviere, raja-ravi-varma, domenichino, prospero-and-ariel, sacred-art, religious-art, christian-art, biblical-art, old-testament, saints, mary-magdalene, virgin-and-child, tobias-and-the-angel, mythology, muses, saraswati, minerva, allegory, visions, prophets, renaissance-art, baroque-art, oil-painting, reading, readers, books-in-art, book-lovers, bibliophile, literature, literary-art, bookish, dark-academia, light-academia, art-history, fine-art, classical-art, classic-paintings, european-art, museum-art, historical-art, vintage-art, old-books, antique-books, library-aesthetic, scholarship, learning, quiet-moments, public-domain"
+  ],
+  [
+   "bowes*",
+   "bowes-and-bowes, booksellers-labels, bookseller-labels, cambridge-bookshops, michael-kunze, seven-roads",
+   "book-trade-labels, bookshop-labels, book-labels, labels, stickers, ex-libris, bookplates, endpapers, bookshops, booksellers, second-hand-bookshops, old-bookstores, antiquarian-booksellers, cambridge, cambridge-england, 1920s, 1950s, paper-ephemera, printed-ephemera, ephemera, tiny-things, miniature-design, lettering, typography, vintage-typography, book-history, book-trade, provenance, bibliophilia, book-collecting, marks-in-books, bookish"
+  ],
+  [
+   "bradley-and-thanksgiving*",
+   "horace-walter-nicholls, peace-thanksgiving-in-pretoria, basil-bradley, james-gillray, christopher-robin, the-souls-thanksgiving, charing-cross-road",
+   "thanksgiving, gratitude, e-h-shepard, winnie-the-pooh, beethoven, kings-college-chapel, bookshop, booksellers, boer-war, south-africa, dog-drawings, dogs-in-art, caricature, satirical-prints, sheet-music, mezzotint, photography, vintage-photography, carbon-print, documentary-photography, drawings, prints, works-on-paper, victoria-and-albert-museum, v-and-a, museum-collections, museum-objects, british-history, british-art, british-design, london, design-history, material-culture, art-history, decorative-arts, applied-arts, archives, collections, heritage, vintage, history"
+  ],
+  [
+   "bradley-at*",
+   "whirlpools, tampico, martin-bradley, allan-walton-textiles, h-and-r-daniel, nora-bradley, liberty-of-london",
+   "furnishing-fabric, textile-design, textiles, printed-fabric, screen-printed-fabric, pattern-design, surface-pattern, repeat-pattern, fabric-swatches, fashion-history, 1960s-dress, embroidery, wool-embroidery, hats, millinery, ceramic-design, teacups, porcelain-patterns, pattern-books, bottle-tickets, silverware, mid-century-textiles, 1930s-design, 1950s-design, victoria-and-albert-museum, v-and-a, museum-collections, museum-objects, british-history, british-art, british-design, london, design-history, material-culture, art-history, decorative-arts, applied-arts, archives, collections, heritage, vintage, history"
+  ],
+  [
+   "chinese-paintings*",
+   "guo-xi, early-spring, li-tang, juran, sun-guoting, a-hundred-steeds, huizong, yan-liben",
+   "wind-in-pines-among-a-myriad-valleys, guo-zhongshu, spring-in-kiangnan, xiao-yi-and-the-lanting-scroll, chinese-painting, ink-painting, ink-wash, shan-shui, landscape-painting, mountains, misty-mountains, handscroll, hanging-scroll, silk-painting, calligraphy, chinese-calligraphy, song-dynasty, tang-dynasty, horses-in-art, buddhist-temple, fishing, rivers-and-boats, china, chinese-art, chinese-history, imperial-china, confucianism, chinese-philosophy, taoism, buddhism, sinology, orientalism, east-asia, asian-art, art-history, historical-art, antique-prints, engravings, 19th-century-prints, travel-literature, cultural-exchange, east-meets-west, museum-art, public-domain, public-domain-art, copyright-free-art, history, heritage"
+  ],
+  [
+   "confucius-and-china*1",
+   "confucius, kongzi, confucius-sinarum-philosophus, shen-fu-tsung, godfrey-kneller, du-halde, sakyamuni-lao-tzu-and-confucius",
+   "laozi, lao-tzu, the-three-teachings, jesuits-in-china, jesuit-missionaries, chinese-convert, beijing-observatory, tapestry, chinoiserie, 1687, 17th-century, 18th-century, frontispiece, philosopher-portraits, map-of-china, chinese-costume, qing-dynasty, tartars, china, chinese-art, chinese-history, imperial-china, confucianism, chinese-philosophy, taoism, buddhism, sinology, orientalism, east-asia, asian-art, art-history, historical-art, antique-prints, engravings, 19th-century-prints, travel-literature, cultural-exchange, east-meets-west, museum-art, public-domain, public-domain-art, copyright-free-art, history, heritage"
+  ],
+  [
+   "confucius-and-china*2",
+   "confucius, the-three-religions, han-huang, guo-xi, early-spring, johan-nieuhof, zha-shibiao, ma-lin",
+   "dong-yuan, juran, kao-ko-kung, nine-dragons, analects-of-confucius, shrine-of-confucius, orchid-pavilion, dutch-embassy, chinese-painting, ink-painting, landscape-painting, shan-shui, song-dynasty, dragons, dragon-art, scholars-in-landscape, pine-trees, poetry, laozi, the-three-teachings, temples, china, chinese-art, chinese-history, imperial-china, confucianism, chinese-philosophy, taoism, buddhism, sinology, orientalism, east-asia, asian-art, art-history, historical-art, antique-prints, engravings, 19th-century-prints, travel-literature, cultural-exchange, east-meets-west, museum-art, public-domain, public-domain-art, copyright-free-art, history, heritage"
+  ],
+  [
+   "de-bry-flowers*1",
+   "theodor-de-bry, jacob-kempener, roman-emperors, orgueille-et-follie, ornamented-dishes, sardanapalus",
+   "tazza-designs, dish-designs, medallions, portrait-medallions, william-of-orange, pride-and-folly, metalwork-design, silversmiths, flowers, vases, flower-vases, bouquets, still-life, botanical-prints, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "de-bry-flowers*2",
+   "theodor-de-bry, jacob-kempener, the-golden-age, langlois, flowers-in-vases, a-feast-of-love",
+   "perseus-and-andromeda, diana-and-actaeon, proserpine, classical-mythology, ovid, bouquets, flower-vases, floral-engraving, floral-art, botanical-prints, flowers, vases, marriage-satire, engraved-bowls, metalwork-design, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "de-bry-grotesque*1",
+   "theodor-de-bry, johann-israel-de-bry, johann-theodor-de-bry, grotesque-ornament, grotisch-fur-alle-kunstler",
+   "hybrid-creatures, fantastical-creatures, monsters, drolleries, masks, satyrs, birds-and-beasts, oval-frames, friezes, borders, decorative-borders, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "de-bry-grotesque*2",
+   "theodor-de-bry, nova-alphati, johann-theodor-de-bry, erasmus, grotisch-fur-alle-kunstler",
+   "desiderius-erasmus, after-albrecht-durer, alphabets, ornamental-alphabet, decorative-letters, figurative-initials, initials, lettering, portrait-roundels, medallion-portraits, humanists, fantastical-creatures, hybrid-creatures, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "de-bry-pendants*1",
+   "theodor-de-bry, johann-theodor-de-bry, henri-le-roy, spitzen-und-laubwerck, chatelaines, thimbles",
+   "jewellery-design, jewelry-design, renaissance-jewellery, renaissance-jewelry, pendants, brooches, rings, bracelets, girdles, buttons, collars, goldsmiths, goldsmiths-designs, metalwork, key-pendants, sewing-tools, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "de-bry-pendants*2",
+   "daniel-mignot, johann-theodor-de-bry, henri-le-roy, adam-and-eve, pendant-designs, theodor-de-bry, antoine-jacquard",
+   "michel-le-blon, temperance, the-virtues, cardinal-virtues, garden-of-eden, original-sin, jewellery-design, jewelry-design, renaissance-jewellery, renaissance-jewelry, pendants, brooches, gemstones, goldsmiths, goldsmiths-designs, blackwork, enamel-patterns, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "de-bry-sir*",
+   "sir-philip-sidney, thomas-lant, vitae-et-icones-sultanorum-turcicorum, ottoman-sultans, jean-jacques-boissard, theodor-de-bry",
+   "funeral-procession, state-funeral, obsequies, mourning, elizabethan-england, elizabethan-poets, tudor-history, heraldry, ottoman-empire, turkish-sultans, turbans, sultans, portraits, portrait-engraving, historical-portraits, processions, 1587, 1596, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "design-themes",
+   "food-and-drink, mascots, birds, the-sun, type-only, film-related, olympics, stars-and-stripes",
+   "christmas, travel, music, mascots-and-characters, sunbursts, suns, bird-illustration, olympic-design, christmas-ephemera, travel-brochures, menus, beer-mats, matchbox-labels, jazz, film-posters, american-flag, luggage-labels, fritz-buhler, graphic-design, 1960s-graphic-design, mid-century-modern, mid-century-design, modernism, modernist-design, swiss-style, international-typographic-style, typography, lettering, poster-design, print-design, packaging-design, advertising, commercial-art, illustration, vintage-design, retro-design, retro-graphics, ephemera, printed-ephemera, printed-matter, design-history, design-archive, visual-culture, visual-identity, art-direction, colour-and-form, design-inspiration, 20th-century-design"
+  ],
+  [
+   "edward-gorey*1953*",
+   "edward-gorey, doubleday-anchor, anchor-books, lafcadios-adventures, the-wanderer, the-secret-agent, amerika, redburn",
+   "joseph-conrad, franz-kafka, henry-james, herman-melville, marcel-proust, colette, charles-dickens, edgar-allan-poe, gorey-illustration, gothic, gothic-illustration, macabre, whimsical-macabre, crosshatching, pen-and-ink, hand-lettering, 1950s-paperbacks, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "edward-gorey*1958*",
+   "edward-gorey, the-war-of-the-worlds, old-possums-book-of-practical-cats, freaky-friday, a-hero-of-our-time, the-sot-weed-factor, come-back-dr-caligari, the-house-with-a-clock-in-its-walls",
+   "h-g-wells, t-s-eliot, john-bellairs, donald-barthelme, anton-chekhov, w-b-yeats, wilkie-collins, rainer-maria-rilke, gorey-illustration, gothic, gothic-illustration, macabre, whimsical-macabre, crosshatching, pen-and-ink, hand-lettering, cats, childrens-books, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "edward-penfield-harpers*",
+   "edward-penfield, harpers, harpers-magazine, posters-in-miniature, three-gringos-in-central-america-and-venezuela, harpers-christmas",
+   "richard-harding-davis, penfield-posters, belle-epoque, poster-craze, christmas, autumn, reading-in-art, literary-magazines, vintage-posters, poster-art, art-posters, literary-posters, magazine-posters, magazine-covers, american-illustration, golden-age-of-illustration, golden-age-illustration, illustrators, commercial-art, advertising-art, vintage-advertising, art-nouveau, japonisme, flat-colour, bold-outlines, lithography, colour-lithography, printmaking, graphic-design, graphic-design-history, 1890s, fin-de-siecle, turn-of-the-century, gilded-age, print-ephemera, public-domain-art"
+  ],
+  [
+   "edward-penfield-colliers*",
+   "edward-penfield, colliers, colliers-weekly, ainslees-magazine, the-popular-magazine, pierce-arrow, george-ade",
+   "penfield-illustration, early-automobiles, motoring, carriages, horses-and-carriages, fourth-of-july, new-woman, 1900s, edwardian, progressive-era, outdoor-america, leisure, sporting-life, vintage-posters, poster-art, art-posters, literary-posters, magazine-posters, magazine-covers, american-illustration, golden-age-of-illustration, golden-age-illustration, illustrators, commercial-art, advertising-art, vintage-advertising, art-nouveau, japonisme, flat-colour, bold-outlines, lithography, colour-lithography, printmaking, graphic-design, graphic-design-history, 1890s, fin-de-siecle, turn-of-the-century, gilded-age, print-ephemera, public-domain-art"
+  ],
+  [
+   "engravings*",
+   "melencolia-i, albrecht-durer, school-of-athens, raphael, petrus-christus, a-goldsmith-in-his-shop, leviathan, pamphilian-obelisk",
+   "pythagoras, melancholy, a-palace-concert, athanasius-kircher, robert-fludd, thomas-hobbes, monochord, music-of-the-spheres, cosmic-harmony, sacred-geometry, hieroglyphs, obelisks, frontispieces, allegory, engravings, renaissance-art, court-ladies, chinese-painting, tibetan-manuscripts, yoga-history, philosophy, ancient-philosophy, history-of-ideas, intellectual-history, metaphysics, mysticism, theology, spirituality, consciousness, mind-and-body, natural-philosophy, history-of-science, rare-books, old-books, antiquarian-books, early-modern-books, book-history, title-pages, typography, digital-library, source-library, primary-sources, western-esotericism, hermeticism, scholarship, dark-academia, knowledge"
+  ],
+  [
+   "francis-wilfred*",
+   "francis-wilfred-lawson, f-w-lawson, dalziel-brothers, lettice-lisle, stone-edge, lady-marys-judgment",
+   "mary-eaglestones-lover, home-again-france-1870, the-gentle-craft, the-chained-book, courtship, love-stories, rural-life, harvest, haymaking, cottage-interiors, victorian-women, wood-engraving, wood-engravings, victorian-illustration, victorian-art, 1860s, sixties-illustrators, periodical-illustration, magazine-illustration, serial-fiction, victorian-literature, victorian-novels, book-illustration, narrative-art, black-and-white-illustration, pen-and-ink, printmaking, engravers-proofs, english-illustration, british-art, 19th-century-art, domestic-scenes, genre-scenes, sentimental-art, storytelling, art-uk, ashmolean-museum, art-history, public-domain-art"
+  ],
+  [
+   "from-the*1",
+   "theodor-de-bry, auguste-raffet, travelling-in-congo, the-hidden-king, leslie-hurry, de-brys-america",
+   "voyages, travel-prints, exploration, crimea, southern-russia, new-world, congo, sedan-chairs, litters, hero-and-leander, costume-design, theatre-design, stoneware, tankards, inkstands, snuffboxes, armchairs, knives, historical-objects, emblem-books, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history"
+  ],
+  [
+   "from-the*2",
+   "james-ward, abraham-cooper, a-chinese-sow, a-donkey-and-a-spaniel-in-a-stable, johann-theodor-de-bry, theodor-de-bry",
+   "animal-painting, animals-in-art, farm-animals, livestock, pigs, donkeys, horses, cows, cattle, spaniels, dogs-in-art, stables, countryside, pastoral, rural-scenes, british-painting, romanticism, sea-monsters, cabinets, pistols, pitchers, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections"
+  ],
+  [
+   "harper*jacket*",
+   "harper-perennial-classics, harper-and-row, jacket-illustration, alan-cober, ellen-raskin, seymour-chwast, larry-lurin, jim-spanfeller",
+   "mozelle-thompson, tom-allen, milton-charles, paul-laune, american-illustrators, 1960s-illustration, 1960s-design, 1960s-book-covers, mark-twain, charles-dickens, jane-eyre, walden, treasure-island, paperbacks, paperback-classics, series-design, line-drawing, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "harper*series*",
+   "harper-perennial-classics, harper-and-row, harpers-modern-classics, leonard-baskin, great-short-works, bob-pepper",
+   "jack-london, joseph-conrad, series-design, paperback-series, paperbacks, paperback-classics, uniform-editions, classic-reprints, publishers-series, 1965, 1960s-design, 1960s-book-covers, colophons, title-pages, a-series-of-series, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "hyp*houghton*",
+   "hypnerotomachia-poliphili, poliphilo, poliphili, houghton-library, harvard-university, wkr-3-5-4",
+   "polia, library-collections, special-collections, dream-of-poliphilo, strife-of-love-in-a-dream, francesco-colonna, aldus-manutius, aldine-press, incunabula, incunable, early-printed-books, 1499, 15th-century, woodcuts, woodcut-illustration, italian-renaissance, renaissance-books, venetian-printing, venice, dream-vision, dreamscape, allegory, allegorical-journey, love-quest, nymphs, enchanted-gardens, classical-ruins, imaginary-architecture, architectural-fantasy, obelisks, triumphal-processions, book-design, typography, rare-books, book-history, bibliophilia, esoteric-books, renaissance-humanism, public-domain-art"
+  ],
+  [
+   "hyp*met*",
+   "hypnerotomachia-poliphili, poliphilo, poliphili, le-songe-de-poliphile, eustache-le-sueur, alfred-prunaire, the-met",
+   "polia, claudius-popelin, metropolitan-museum-of-art, leon-battista-alberti, bathing-nymphs, french-painting, french-translation, dream-of-poliphilo, strife-of-love-in-a-dream, francesco-colonna, aldus-manutius, aldine-press, incunabula, incunable, early-printed-books, 1499, 15th-century, woodcuts, woodcut-illustration, italian-renaissance, renaissance-books, venetian-printing, venice, dream-vision, dreamscape, allegory, allegorical-journey, love-quest, nymphs, enchanted-gardens, classical-ruins, imaginary-architecture, architectural-fantasy, obelisks, triumphal-processions, book-design, typography, rare-books, book-history, bibliophilia, esoteric-books, renaissance-humanism, public-domain-art"
+  ],
+  [
+   "hyp*scans*",
+   "hypnerotomachia-poliphili, poliphilo, poliphili, a336080, poliphilos-dream",
+   "polia, xylography, engraving, page-scans, digitized-books, dream-of-poliphilo, strife-of-love-in-a-dream, francesco-colonna, aldus-manutius, aldine-press, incunabula, incunable, early-printed-books, 1499, 15th-century, woodcuts, woodcut-illustration, italian-renaissance, renaissance-books, venetian-printing, venice, dream-vision, dreamscape, allegory, allegorical-journey, love-quest, nymphs, enchanted-gardens, classical-ruins, imaginary-architecture, architectural-fantasy, obelisks, triumphal-processions, book-design, typography, rare-books, book-history, bibliophilia, esoteric-books, renaissance-humanism, public-domain-art"
+  ],
+  [
+   "joseph-swain*",
+   "joseph-swain, francis-wilfred-lawson, f-w-lawson, an-appeal-for-protection, i-shall-go-to-him, lettice-lisle",
+   "swain-engraver, engravers, springtide, a-fairy-tale, melodrama, courtship, love-stories, victorian-women, dramatic-scenes, wood-engraving, wood-engravings, victorian-illustration, victorian-art, 1860s, sixties-illustrators, periodical-illustration, magazine-illustration, serial-fiction, victorian-literature, victorian-novels, book-illustration, narrative-art, black-and-white-illustration, pen-and-ink, printmaking, engravers-proofs, english-illustration, british-art, 19th-century-art, domestic-scenes, genre-scenes, sentimental-art, storytelling, art-uk, ashmolean-museum, art-history, public-domain-art"
+  ],
+  [
+   "keys*",
+   "keys-klubhouse, floaty-key, plant-lover-key, catnip-claude, fioxis, noctemist, osonio, tinytarot",
+   "bloodwitch, necroyalty, pixel-art, pixel-graphics, animated-gif, gifs, character-art, character-design, original-character, oc-art, mascot, chibi, cute-art, kawaii, cats, plants, plant-lover, tombstone, spooky-cute, commissioned-art, digital-art, digital-illustration, indie-web, small-web, old-web, web-revival, neocities, personal-websites, webcore, retro-web, net-art, web-graphics, internet-nostalgia, artist-credits"
+  ],
+  [
+   "les-danseuses*",
+   "les-danseuses-de-lopera, alophe, marie-taglioni, emma-livry, carolina-rosati, la-sylphide, marco-spada, le-corsaire",
+   "ballet, ballerinas, ballet-dancers, dancers, danseuses, romantic-ballet, ballet-history, ballet-costume, tutus, paris-opera, opera-de-paris, second-empire, paris, french-lithographs, lithographs, lithography, theatrical-prints, theatre-costume, stage-costume, costume-history, dance-history, 19th-century, 1860s, victorian-era, portrait-prints, performing-arts, balletcore, dance-aesthetic, guillaume-tell, fiocre, h-beard-print-collection, victoria-and-albert-museum, public-domain-art"
+  ],
+  [
+   "life-and*",
+   "confucius, kongzi, confucius-sinarum-philosophus, prospero-intorcetta, philippe-couplet, life-and-works-of-confucius",
+   "analects, confucian-classics, jesuits-in-china, jesuit-missionaries, jesuit-china-mission, latin-translation, 1687, 17th-century, 17th-century-books, philosopher-portraits, scholars, imperial-academy, frontispiece, engraving, china, chinese-art, chinese-history, imperial-china, confucianism, chinese-philosophy, taoism, buddhism, sinology, orientalism, east-asia, asian-art, art-history, historical-art, antique-prints, engravings, 19th-century-prints, travel-literature, cultural-exchange, east-meets-west, museum-art, public-domain, public-domain-art, copyright-free-art, history, heritage"
+  ],
+  [
+   "magazines*part-1-*",
+   "2-dimensioni, architectural-review, art-and-industry, ambit, all-american-ads, archiv-fur-buchgewerbe, architectural-design, american-fabrics",
+   "annual-of-advertising-art-in-japan, ark, alphabet-and-image, amateur-cine-world, architecture-magazines, arabic-magazines, art-magazines, avant-garde-magazines, airline-magazines, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-10*",
+   "pm-magazine, print-magazine, projekt, polen, raygun, punch, progressive-architecture, scientific-american",
+   "posters-and-publicity, publicite, pubblicita-in-italia, reklama, rassegna, the-poster, rat, sd-space-design, polish-design, polish-posters, architecture-magazines, grunge-typography, science-magazines, satirical-magazines, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-11*",
+   "typographica, typografia, the-studio, stile-industria, shochikuza-news, ty-i-ja, studio-international, tvar",
+   "social-kunst, structure, slanted, shufu-no-tomo, sociotype, type-talks, japanese-magazines, polish-magazines, czech-design, italian-design, industrial-design, art-magazines, typography-magazines, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-12*",
+   "typographische-monatsblatter, typographische-mitteilungen, u-and-lc, visible-language, ulm, westvaco-inspiration-for-printers, wet-magazine, al-hilal",
+   "typographische-jahrbucher, typography-papers, typos, werk-und-zeit, warsaw-international-poster-biennale, xlr8r, womans-home-companion, al-manar, arabic-magazines, arabic-typography, typography-magazines, swiss-typography, swiss-style, hfg-ulm, german-design, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-2*",
+   "art-direction, arts-et-metiers-graphiques, avant-garde-magazine, bauhaus, bauen-und-wohnen, arts-and-architecture, blanco-y-negro, the-british-printer",
+   "art-et-decoration, aujourdhui, the-bowater-papers, bricks-from-the-kiln, back-cover, best-dutch-book-designs, atelier, architecture-magazines, art-magazines, art-deco, printing-trade, paper-samples, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-3*",
+   "casabella, commercial-art, das-plakat, der-druckspiegel, de-reclame, the-chapbook, the-colophon, city-limits",
+   "cocorico, delineator, de-8-en-opbouw, the-complete-commercial-artist, dutch-design, german-posters, architecture-magazines, fashion-magazines, printing-trade, window-display, art-nouveau, concrete-architecture, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-4*",
+   "domus, emigre, dot-dot-dot, design-quarterly, die-neue-linie, deutsche-kunst-und-dekoration, drukkersweekblad, daci-i-dalla",
+   "design-magazine, die-reklame, die-woche, deutscher-drucker, the-ephemerist, council-of-industrial-design, dutch-design, german-design, czech-design, italian-design, industrial-design, interiors, bauhaus-era, digital-typography, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-5*",
+   "eros-magazine, esquire, eye-magazine, the-face, fact-magazine, form, forum, fuse",
+   "fortune, film-quarterly, filmkritik, fine-print, ford-times, funoon-arabiah, farbe-und-form, film-magazines, style-magazines, business-magazines, experimental-typography, 1960s-magazines, 1980s-magazines, car-magazines, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-6*",
+   "gebrauchsgraphik, graphis, idea-magazine, gard-sivik, hard-werken, i-d-magazine, holiday-magazine, the-graphic",
+   "graphis-annual, icographic, guinness-time, ginza-graphic-gallery, future-books, graphische-revue, grafik, hq-high-quality, japanese-design, swiss-design, german-design, dutch-design, travel-magazines, style-magazines, street-fashion, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-7*",
+   "jugend, the-inland-printer, international-times, industrial-design, idn, interiors, jazz-journal, inque",
+   "la-femme-chez-elle, la-petite-illustration, japan-typography-yearbook, journal-of-typographic-research, international-poster-annual, kerstnummer, landscape-architecture, the-lady, jugendstil, art-nouveau, underground-press, counterculture, jazz, printing-trade, womens-magazines, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-8*",
+   "le-rire, life-magazine, lillustration, linea-grafica, monotype-recorder, modern-publicity, metropolis, museumjournaal",
+   "lart-decoratif, lithopinion, migrant-journal, modern-packaging, magazine-of-art, man-about-town, most-beautiful-swiss-books, the-london-magazine, the-national-grid, nederlandse-postzegels, monotype, french-magazines, satirical-magazines, belle-epoque, dutch-design, stamp-design, packaging, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magazines*part-9*",
+   "neue-grafik, novum-gebrauchsgraphik, octavo, oz-magazine, the-penrose-annual, omni, neue-werbung, ottagono",
+   "new-graphic-design, new-scientist, opus-international, oase, objectif-58, philobiblon, nuevo-mundo, packaging-design, swiss-style, swiss-design, psychedelia, counterculture, underground-press, science-fiction, science-magazines, bookplates, magazine-covers, vintage-magazines, periodicals, journals, back-issues, graphic-design, design-magazines, editorial-design, cover-design, cover-art, print-design, publication-design, art-direction, layout, typography, type-design, lettering, illustration, commercial-art, advertising, advertising-design, modernism, modernist-design, 20th-century-design, design-history, visual-culture, print-culture, ephemera, printed-matter, design-archive, design-inspiration, bradford"
+  ],
+  [
+   "magic-by*",
+   "mail-order-magic, sydney-flower, de-laurence, amorc, paul-foster-case, personal-magnetism, h-spencer-lewis",
+   "mail-order-occultism, correspondence-courses, correspondence-schools, tarot, hypnotism, mesmerism, brotherhood-of-light, weird-tales, popular-mechanics, pulp-magazines, vintage-advertising, magazine-advertisements, mail-order-catalogues, postal-service, allan-johnson, iapsop, early-20th-century, self-help, quackery, occultism, the-occult, esotericism, western-esotericism, mysticism, magic, occult-history, spiritualism, seances, new-thought, metaphysics, hermeticism, rosicrucianism, secret-societies, initiation, ritual, hidden-knowledge, arcane, supernatural, spirit-world, religious-history, alternative-religion, american-history, 19th-century, print-culture, essays, long-reads, forgotten-history, public-domain-review"
+  ],
+  [
+   "oxford*1907*",
+   "worlds-classics, oxford-worlds-classics, grant-richards, henry-frowde, john-ruskin, a-joy-for-ever, ruskin-house",
+   "george-allen, oxford-university-press, the-two-paths, series-design, publishers-series, pocket-editions, classic-reprints, bookbinding, publishers-bindings, cloth-bindings, gold-stamping, endpapers, art-nouveau, edwardian, 1900s, a-series-of-series, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "oxford*1929*",
+   "worlds-classics, oxford-worlds-classics, oxford-university-press, the-english-constitution, walter-bagehot, west-african-explorers",
+   "london-labour-and-the-london-poor, robbery-under-arms, anthony-trollope, phineas-finn, five-pre-shakespearean-comedies, series-design, publishers-series, pocket-editions, classic-reprints, cloth-bindings, 1920s, 1930s, 1950s, mid-century-design, a-series-of-series, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "pantographia*",
+   "pantographia, edmund-fry, specimen-book-of-alphabets, all-the-alphabets-known-on-earth, 1799, hunter-dukes",
+   "alphabets, ancient-alphabets, writing-systems, scripts, letterforms, lettering, type-founding, type-specimens, typography, type-history, linguistics, languages, language-history, philology, tower-of-babel, lost-languages, hieroglyphs, rosetta-stone, kabbalah, jewish-mysticism, johanna-drucker, oulipo, printing-history, 18th-century, rare-books, illustrated-books, internet-archive, wellcome-collection, public-domain-review, public-domain"
+  ],
+  [
+   "pdr*",
+   "pdr-press, public-domain-review, overture, swanns-way, passing-english-of-the-victorian-era, may-sinclair, pocket-sized-books",
+   "marcel-proust, in-search-of-lost-time, victorian-slang, j-r-ware, uncanny-stories, ghost-stories, weird-fiction, mini-books, small-books, pocket-books, paperbacks, small-press, independent-publishing, new-editions, madeleine, memory, childhood, dictionaries, slang, language, modernist-literature, women-writers, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm"
+  ],
+  [
+   "portraits*16th*",
+   "hans-eworth, godfrey-kneller, jan-van-eyck, elisabetta-sirani, bronzino, jean-marc-nattier, carel-fabritius, jean-etienne-liotard",
+   "robert-boyle, john-vanbrugh, margaret-van-eyck, mary-neville-lady-dacre, dante, louise-depinay, maria-van-oosterwijck, heinrich-bullinger, jacob-tonson, renaissance-portraits, baroque-portraits, tudor-portraits, rococo, 16th-century-art, 17th-century-art, 18th-century-art, self-portraits, women-artists, portraits, portraiture, portrait-painting, historical-portraits, sitters-with-books, books-in-art, holding-a-book, readers, oil-painting, oil-on-canvas, old-masters, european-painting, aristocracy, nobility, high-society, statesmen, scholars, historical-fashion, costume-history, period-dress, power-and-status, court-life, art-history, classical-art, fine-art, dark-academia, history, public-domain-art"
+  ],
+  [
+   "portraits*part-1",
+   "gilbert-stuart, john-ruskin, dido-elizabeth-belle, sir-walter-scott, oscar-wilde, emanuel-swedenborg, george-washington, thackeray",
+   "james-madison, napoleon-sarony, henry-raeburn, francesco-hayez, david-martin, metastasio, cavour, presidents, writers, authors, victorian-photography, daguerreotype, romantic-era, georgian-era, 18th-century-art, 19th-century-art, self-portraits, women-artists, portraits, portraiture, portrait-painting, historical-portraits, sitters-with-books, books-in-art, holding-a-book, readers, oil-painting, oil-on-canvas, old-masters, european-painting, aristocracy, nobility, high-society, statesmen, scholars, historical-fashion, costume-history, period-dress, power-and-status, court-life, art-history, classical-art, fine-art, dark-academia, history, public-domain-art"
+  ],
+  [
+   "portraits*part-2",
+   "john-keats, joseph-severn, marie-antoinette, adelaide-labille-guiard, franz-xaver-winterhalter, pauline-bonaparte, prince-albert, gilbert-stuart",
+   "marie-guillemine-benoist, alexander-roslin, louise-elisabeth-of-france, joseph-fesch, bonaparte-family, bourbon-court, versailles, royal-portraits, royalty, royal-children, mothers-and-children, romantic-poets, cardinals, women-artists, rococo, neoclassicism, 18th-century-art, 19th-century-art, portraits, portraiture, portrait-painting, historical-portraits, sitters-with-books, books-in-art, holding-a-book, readers, oil-painting, oil-on-canvas, old-masters, european-painting, aristocracy, nobility, high-society, statesmen, scholars, historical-fashion, costume-history, period-dress, power-and-status, court-life, art-history, classical-art, fine-art, dark-academia, history, public-domain-art"
+  ],
+  [
+   "readers*",
+   "the-story-book, william-adolphe-bouguereau, john-william-waterhouse, the-missal, frederic-leighton, franz-eybl, henri-de-toulouse-lautrec, reading-woman",
+   "at-the-moulin-rouge, the-syndics, la-lecture, gabriel-metsu, edward-s-curtis, john-gast, american-progress, gentile-bellini, emperor-huizong, women-reading, girl-reading, reading-in-art, children-reading, study-at-a-reading-desk, genre-painting, domestic-scenes, interiors, chess, yalta-conference, naval-history, history-painting, academic-art, pre-raphaelite, reading, readers, books-in-art, book-lovers, bibliophile, literature, literary-art, bookish, dark-academia, light-academia, art-history, fine-art, classical-art, classic-paintings, european-art, museum-art, historical-art, vintage-art, old-books, antique-books, library-aesthetic, scholarship, learning, quiet-moments, public-domain, public-domain-art, copyright-free-art"
+  ],
+  [
+   "second-hand-book-covers-1950*",
+   "second-hand, jesse-reed, roy-kuhlman, leo-lionni, grove-press, harold-pinter, the-rebel, the-homecoming",
+   "albert-camus, bertolt-brecht, wallace-stevens, george-bernard-shaw, anthony-powell, bronislaw-malinowski, paperbacks, vintage-paperbacks, penguin-books, mid-century-design, mid-century-modern, 1950s-design, 1960s-design, modernist-design, drama, sociology, vernacular, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "second-hand-book-covers-1965*",
+   "second-hand, jesse-reed, the-hidden-dimension, for-marx, towards-a-poor-theatre, on-death-and-dying, the-outsider, a-man-of-the-people",
+   "chinua-achebe, louis-althusser, herbert-marcuse, erving-goffman, edward-t-hall, jerzy-grotowski, elisabeth-kubler-ross, witchcraft, paperbacks, vintage-paperbacks, penguin-books, 1960s-design, 1960s-book-covers, modernist-design, critical-theory, anthropology, sociology, psychology, philosophy, vernacular, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design"
+  ],
+  [
+   "second-hand-book-covers-1970*",
+   "second-hand, jesse-reed, man-and-his-symbols, deschooling-society, the-silent-language, photography, present-past-past-present, boundaries-of-the-soul",
+   "carl-jung, ivan-illich, eugene-ionesco, edward-t-hall, karl-marx, sigmund-freud, phenomenology, non-violent-resistance, paperbacks, vintage-paperbacks, 1970s-design, 1970s-book-covers, modernist-design, psychology, philosophy, sociology, counterculture, film-criticism, vernacular, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "second-hand-book-covers-1975*",
+   "second-hand, jesse-reed, dialectic-of-enlightenment, phenomenology-of-spirit, the-discovery-of-time, realms-of-the-human-unconscious, the-little-drummer-girl, sistemas-de-reticulas",
+   "grid-systems, josef-muller-brockmann, stanislav-grof, martin-buber, adorno-and-horkheimer, hegel, john-le-carre, the-duchess-of-malfi, lsd-research, paperbacks, vintage-paperbacks, 1970s-design, 1980s-design, 1980s-book-covers, philosophy, critical-theory, psychology, academic-books, vernacular, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature, classic-literature, novels, fiction, bookish, bookworm, reading, retro-design, design-history"
+  ],
+  [
+   "stan",
+   "i-love-la, rachel-sennott, off-campus, di-laurentis, stan, hbo-original",
+   "hbo, hbo-max, tv-shows, television, tv-series, new-series, comedy-series, romance-series, ensemble-cast, cast-photos, promo-photos, key-art, tv-posters, stills, behind-the-scenes, reaction-images, memes, fandom, stan-culture, pop-culture, los-angeles, la-aesthetic, swan-boat, hockey-jersey, hockey-romance, friend-group, best-friends, night-out, party, couples, chemistry, 2020s"
+  ],
+  [
+   "the-architecture*residences",
+   "john-russell-pope, the-architecture-of-john-russell-pope, james-swan-frick, george-hewitt-myers, robert-l-bacon, guy-fairfax-cary",
+   "country-houses, country-estates, mansions, manor-houses, stately-homes, town-houses, houses, residences, georgian-revival, colonial-revival, long-island, westbury, jericho, baltimore, washington-dc, gilded-age, interiors, doorways, entrance-halls, gardens, old-money, architecture, architectural-drawings, architectural-renderings, architectural-plates, perspective-drawings, floor-plans, elevations, blueprints, american-architecture, neoclassicism, neoclassical-architecture, classical-revival, beaux-arts, 1920s, 1920s-architecture, architectural-history, unbuilt-architecture, monographs, royal-cortissoz, william-helburn, getty-research-institute, internet-archive, rare-books, draughtsmanship, pencil-rendering, colonnades, public-domain"
+  ],
+  [
+   "the-architecture*library*",
+   "john-russell-pope, the-architecture-of-john-russell-pope, yale-university, yale-campus, o-r-eggers, the-old-library, the-gymnasium",
+   "yale, new-haven, connecticut, otto-eggers, libraries, reading-rooms, towers, gothic-revival, collegiate-gothic, campus-architecture, university-architecture, college-campus, campus-planning, masterplan, collegiate, ivy-league, dark-academia, academia-aesthetic, quadrangles, architecture, architectural-drawings, architectural-renderings, architectural-plates, perspective-drawings, floor-plans, elevations, blueprints, american-architecture, neoclassicism, neoclassical-architecture, classical-revival, beaux-arts, 1920s, 1920s-architecture, architectural-history, unbuilt-architecture, monographs, royal-cortissoz, william-helburn, getty-research-institute, internet-archive, rare-books, draughtsmanship, pencil-rendering, colonnades, public-domain"
+  ],
+  [
+   "the-architecture*hillhouse*",
+   "john-russell-pope, the-architecture-of-john-russell-pope, yale-university, hillhouse-avenue, hillhouse-group, the-art-school, the-observatory",
+   "yale, new-haven, connecticut, o-r-eggers, otto-eggers, observatories, art-schools, memorials, gothic-revival, collegiate-gothic, campus-architecture, university-architecture, college-campus, campus-planning, masterplan, collegiate, ivy-league, dark-academia, academia-aesthetic, quadrangles, architecture, architectural-drawings, architectural-renderings, architectural-plates, perspective-drawings, floor-plans, elevations, blueprints, american-architecture, neoclassicism, neoclassical-architecture, classical-revival, beaux-arts, 1920s, 1920s-architecture, architectural-history, unbuilt-architecture, monographs, royal-cortissoz, william-helburn, getty-research-institute, internet-archive, rare-books, draughtsmanship, pencil-rendering, colonnades, public-domain"
+  ],
+  [
+   "the-architecture*dartmouth*",
+   "john-russell-pope, the-architecture-of-john-russell-pope, dartmouth-college, hanover-inn, wheeler-hall, dartmouth-campus",
+   "dartmouth, hanover, new-hampshire, new-england, dormitories, chapels, libraries, georgian-revival, colonial-revival, campus-architecture, university-architecture, college-campus, campus-planning, masterplan, collegiate, ivy-league, dark-academia, academia-aesthetic, quadrangles, architecture, architectural-drawings, architectural-renderings, architectural-plates, perspective-drawings, floor-plans, elevations, blueprints, american-architecture, neoclassicism, neoclassical-architecture, classical-revival, beaux-arts, 1920s, 1920s-architecture, architectural-history, unbuilt-architecture, monographs, royal-cortissoz, william-helburn, getty-research-institute, internet-archive, rare-books, draughtsmanship, pencil-rendering, colonnades, public-domain"
+  ],
+  [
+   "the-architecture*hopkins*",
+   "john-russell-pope, the-architecture-of-john-russell-pope, johns-hopkins-university, university-hall, charles-street",
+   "johns-hopkins, baltimore, maryland, porticos, auditoriums, birds-eye-view, georgian-revival, campus-architecture, university-architecture, college-campus, campus-planning, masterplan, collegiate, ivy-league, dark-academia, academia-aesthetic, quadrangles, architecture, architectural-drawings, architectural-renderings, architectural-plates, perspective-drawings, floor-plans, elevations, blueprints, american-architecture, neoclassicism, neoclassical-architecture, classical-revival, beaux-arts, 1920s, 1920s-architecture, architectural-history, unbuilt-architecture, monographs, royal-cortissoz, william-helburn, getty-research-institute, internet-archive, rare-books, draughtsmanship, pencil-rendering, colonnades, public-domain"
+  ],
+  [
+   "the-design-reviewed*",
+   "design-reviewed, idea-323, exempla-graphica, stedelijk-museum, willem-sandberg, wim-crouwel, cartoguide",
+   "matt-lamont, bradford, west-yorkshire, amsterdam, alliance-graphique-internationale, warschauer-ghetto, shell, road-maps, map-covers, exhibition-catalogues, museum-posters, magazines, posters, books, programmes, advertising-ephemera, collecting, graphic-design, 1960s-graphic-design, mid-century-modern, mid-century-design, modernism, modernist-design, swiss-style, international-typographic-style, typography, lettering, poster-design, print-design, packaging-design, advertising, commercial-art, illustration, vintage-design, retro-design, retro-graphics, ephemera, printed-ephemera, printed-matter, design-history, design-archive, visual-culture, visual-identity, art-direction, colour-and-form, design-inspiration, 20th-century-design"
+  ],
+  [
+   "the-emancipatory*",
+   "paschal-beverly-randolph, sex-magic, eulis, after-death, lara-langer-cohen, black-spiritualist",
+   "affectional-alchemy, magia-sexualis, black-occultism, african-american-history, black-history, black-writers, black-intellectuals, emancipation, abolition, reconstruction, watch-night, juneteenth, freedom, liberation, gender-fluidity, sexuality, trance-mediums, thomas-nast, john-martin, underworlds, utopia, hidden-histories, occultism, the-occult, esotericism, western-esotericism, mysticism, magic, occult-history, spiritualism, seances, new-thought, metaphysics, hermeticism, rosicrucianism, secret-societies, initiation, ritual, hidden-knowledge, arcane, supernatural, spirit-world, religious-history, alternative-religion, american-history, 19th-century, print-culture, essays, long-reads, forgotten-history"
+  ],
+  [
+   "the-middle*",
+   "medieval-fashion, medieval-dress, hennin, houppelande, cotehardie, surcot, bliaut, petrus-christus",
+   "middle-ages, medieval, medieval-clothing, medieval-women, medieval-costume, fashion-history, dress-history, costume-history, historical-costume, historical-fashion, escoffion, headdresses, veils, wimples, burgundian-fashion, burgundy, 15th-century, 14th-century, sumptuary-laws, medieval-textiles, wool, linen, silk, fur-trim, medieval-shoes, medieval-jewellery, a-goldsmith-in-his-shop, early-netherlandish-painting, illuminated-manuscripts, historical-sewing, historybounding, reenactment, medievalcore, castlecore, epochs-of-fashion"
+  ],
+  [
+   "the-travellers*",
+   "the-travellers-guides, jonathan-cape, christopher-kininmonth, hazel-thurston, john-bowman, jean-currie, sylvie-nickels, martin-young",
+   "travel-guides, guidebooks, travel-books, travel-writing, vintage-travel, vintage-guidebooks, armchair-travel, mediterranean, mediterranean-islands, greek-islands, corfu, ionian-islands, crete, cyprus, malta, gozo, sicily, rhodes, dodecanese, morocco, tunisia, yugoslavia, elba, 1960s, 1970s, wanderlust, series-design, book-covers, book-cover-design, book-jackets, dust-jackets, cover-art, cover-illustration, book-design, graphic-design, typography, lettering, illustration, print-design, publishing, publishing-history, vintage-books, old-books, second-hand-books, used-books, secondhand-bookshops, book-collecting, bibliophilia, book-history, literature"
+  ],
+  [
+   "theater*",
+   "the-public-theater, bring-in-da-noise-bring-in-da-funk, the-normal-heart, the-rocky-horror-show, simpatico, the-caretaker, the-living-theatre, aunt-dan-and-lemon",
+   "larry-kramer, sam-shepard, harold-pinter, david-hare, wallace-shawn, nilo-cruz, joseph-papp, danny-hoch, the-merry-widow, frankie-and-johnny, theatre-posters, theater-posters, theatre, theater, poster-design, poster-art, stage, stage-plays, drama, dramatists, playwrights, american-theatre, new-york-theatre, off-broadway, broadway, regional-theatre, performing-arts, live-performance, opera, musicals, graphic-design, typography, illustration, print-design, design-history, 1980s, 1990s, late-20th-century, theatre-history, ephemera"
+  ],
+  [
+   "theodor*emblemata*",
+   "theodor-de-bry, emblemata-nobilitati, emblems, emblem-book, cartouches, blank-shields",
+   "emblemata, coats-of-arms, heraldry, armorial, crests, escutcheons, shields, still-life-borders, ornamental-borders, decorative-borders, frames, friendship-albums, symbolism, allegory, 1592, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "theodor*knives*1",
+   "theodor-de-bry, knife-handles, mansches-de-coutiaus, fork-designs, weapon-ornament, designs-for-knife-handles",
+   "cutlery, tableware, dining-history, knives, forks, sheaths, scabbards, arms-and-armour, blades, metalwork, goldsmiths, goldsmiths-designs, handle-ornament, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "theodor*knives*2",
+   "theodor-de-bry, knife-handles, dagger-sheaths, knife-handle-designs, sheath-ornament",
+   "daggers, blades, scabbards, sheaths, arms-and-armour, weapons, cutlery, knives, metalwork, goldsmiths, goldsmiths-designs, cut-ornament, ornament-fragments, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "theodor*knives*3",
+   "theodor-de-bry, johann-theodor-de-bry, knife-handles, scissor-cases, the-four-elements, biblical-scenes",
+   "the-elements, personifications, old-testament-scenes, dagger-sheaths, daggers, sword-hilts, sheaths, cutlery, knives, scissors, sewing-tools, arms-and-armour, metalwork, goldsmiths, goldsmiths-designs, ornament-prints, ornament-engraving, pattern-designs, engraving, copperplate-engraving, old-master-prints, printmaking, works-on-paper, 16th-century, 16th-century-art, northern-renaissance, mannerism, mannerist-ornament, grotesque-ornament, grotesques, strapwork, scrollwork, arabesque, foliage, decorative-arts, applied-arts, craftsmanship, design-history, frankfurt, german-art, netherlandish-art, flemish-art, victoria-and-albert-museum, museum-collections, art-history, public-domain-art"
+  ],
+  [
+   "vintage*exhib*",
+   "circus-busch, kaiser-wilhelm-museum, krefeld, farbe-ausstellung, life-size-figures, hollandische-kunstausstellung, die-woche",
+   "exhibition-posters, circus-posters, circus, art-exhibitions, dutch-art, dutch-east-indies, carnival-figures, musicians, trumpeter, fiddler, witch, jester, mephisto, landsknecht, cyclists, strongman, firemen, standees, bilderbogen, picture-sheets, imagerie-populaire, popular-prints, broadsheets, chromolithography, lithography, german-posters, vintage-posters, poster-art, folk-art, popular-art, wissembourg, weissenburg, alsace, alsatian-prints, german-history, germany, 1900s, 1910s, early-20th-century, turn-of-the-century, ephemera, printed-ephemera, paper-ephemera, wall-decoration, commercial-art, illustration, fraktur, blackletter, public-domain-art"
+  ],
+  [
+   "vintage*paper-toys*",
+   "hampelmann, jumping-jack, chinesen-spiel, mont-pelee, paper-toys, bilderbogen, r-ackermann",
+   "jumping-jacks, pantins, paper-puppets, paper-dolls, cut-out-sheets, cut-and-assemble, toys, vintage-toys, board-games, harlequin, clowns, animals, domestic-animals, wild-animals, birds, birds-of-prey, songbirds, fish, tiger, animal-charts, volcano, childrens-prints, picture-sheets, imagerie-populaire, popular-prints, broadsheets, chromolithography, lithography, german-posters, vintage-posters, poster-art, folk-art, popular-art, wissembourg, weissenburg, alsace, alsatian-prints, german-history, germany, 1900s, 1910s, early-20th-century, turn-of-the-century, ephemera, printed-ephemera, paper-ephemera, wall-decoration, commercial-art, illustration, fraktur"
+  ],
+  [
+   "vintage*butcher*",
+   "bockbier, schlachtfest, gambrinus, heute-bock, bacchus, scheibenbild",
+   "bock-beer, beer, beer-posters, beer-advertising, breweriana, brewers, breweries, goats, billy-goat, gnomes, butchers, butcher-shop, slaughter-feast, pub-signs, tavern, inns, drinking, drinking-songs, toasts, wine, skittles, german-food, bilderbogen, picture-sheets, imagerie-populaire, popular-prints, broadsheets, chromolithography, lithography, german-posters, vintage-posters, poster-art, folk-art, popular-art, wissembourg, weissenburg, alsace, alsatian-prints, german-history, germany, 1900s, 1910s, early-20th-century, turn-of-the-century, ephemera, printed-ephemera, paper-ephemera, wall-decoration, commercial-art, illustration"
+  ],
+  [
+   "vintage*coats*",
+   "benedikt-xv, pius-x, friedrich-schiller, friedrich-ludwig-jahn, felix-von-hartmann, gluck-auf, all-heil, gut-heil",
+   "coats-of-arms, heraldry, crests, wappen, papal-arms, popes, bishops, catholic-church, gymnastics-clubs, turnverein, cycling-clubs, cycling, bicycles, miners, mining, fire-brigade, carnival, jesters, mottoes, proverbs, sayings, club-emblems, bilderbogen, picture-sheets, imagerie-populaire, popular-prints, broadsheets, chromolithography, lithography, german-posters, vintage-posters, poster-art, folk-art, popular-art, wissembourg, weissenburg, alsace, alsatian-prints, german-history, germany, 1900s, 1910s, early-20th-century, turn-of-the-century, ephemera, printed-ephemera, paper-ephemera, wall-decoration, commercial-art, illustration"
+  ],
+  [
+   "will-h*",
+   "will-h-bradley, will-bradley, the-chap-book, the-inland-printer, victor-bicycles, when-hearts-are-trumps, pegasi, the-twins",
+   "frank-hazenplug, stone-and-kimball, chicago, tom-hall, american-art-nouveau, whiplash-curves, little-magazines, bicycles, bicycle-posters, medieval-revival, arts-and-crafts-movement, private-press, 1894, 1895, 1896, victoria-and-albert-museum, vintage-posters, poster-art, art-posters, literary-posters, magazine-posters, magazine-covers, american-illustration, golden-age-of-illustration, golden-age-illustration, illustrators, commercial-art, advertising-art, vintage-advertising, art-nouveau, japonisme, flat-colour, bold-outlines, lithography, colour-lithography, printmaking, graphic-design, graphic-design-history, 1890s, fin-de-siecle, turn-of-the-century, gilded-age, print-ephemera, public-domain-art"
+  ]
+ ],
  "related": {
   "books": [
    "books-in-art",
@@ -885,12 +1329,5 @@
    "party",
    "couples"
   ]
- },
- "dead_links": [
-  "https://fioxis.carrd.co/",
-  "http://www.towntopics.com/jul0809/obits.php#obit2",
-  "https://iapsop.com/archive/materials/wing_lessons/c1903__new_thought_publishing_co_ltd___flyer_for_the_power_within.pdf",
-  "https://iapsop.com/archive/materials/wing_lessons/columbia_scientific_academy/c1902_columbia_scientific_academy_ki-magi_promotional_materials.pdf",
-  "https://iapsop.com/archive/materials/wing_lessons/c1903__research_publishing_co___samples_of_letters_received.pdf"
- ]
+ }
 }

@@ -11,7 +11,8 @@ What it does:
   with its title and text. One parser per source, listed in SOURCES.
 - Writes one post per artwork or theme, never more than 30 images each (Tumblr's
   limit per post on the web). Each post is: H1 title, image blocks (URL, line
-  break, text), source credit, then tags in two groups.
+  break, text), source credit, then tags in two
+  tiers: Close Matches (3-8) and Related Sphere (25-50), most relevant first.
 - Uses art_posts_data.json for captions read by eye from posters and covers that
   had no text, and for the tag sets.
 - Writes omitted.md next to the zip, listing every source image left out and why.
@@ -24,6 +25,7 @@ Usage:
 """
 
 import argparse
+import fnmatch
 import json
 import re
 import sys
@@ -82,23 +84,37 @@ def body(t):
     return re.sub(r"\A---\n.*?\n---\n", "", t, count=1, flags=re.S)
 
 
+def tag_set(title):
+    """The written tag set for a post, matched on its file name: (close, related) or None."""
+    for pattern, close, related in DATA["tags"]:
+        if fnmatch.fnmatch(slug(title), pattern):
+            return close.split(", "), related.split(", ")
+    return None
+
+
 def post(title, blocks, credit, close, rel, extra=(), intro=""):
+    """Queue a post. close/rel/extra build fallback tags for a post with no written tag set."""
     seen, uniq = set(), []
     for b in blocks:
         if b[0] not in seen:
             seen.add(b[0])
             uniq.append(b)
-    hay = (title + " " + intro + " " + credit + " " + " ".join(re.sub(r"\]\([^)]*\)", "]", b[1]) for b in uniq))
-    hay = f"-{slug(hay)}-{slug(re.sub(r'[’\']s?', ' ', hay))}-"
-    ctags = [x for x in OrderedDict.fromkeys(filter(None, map(slug, close)))]
-    DROPPED.extend((x, title) for x in ctags if f"-{x}-" not in hay)
-    ctags = [x for x in ctags if f"-{x}-" in hay][:7]
-    for b in uniq:  # short of names: use item titles
-        x = slug((re.findall(r"^\*\*(.+?)\*\*", b[1]) or [""])[0].split(",")[0])
-        if len(ctags) < 6 and 2 <= x.count("-") + 1 <= 5 and not re.search(r"\d|^png|print$|design|illustration|untitled|worlds-classics", x) and x not in ctags:
-            ctags.append(x)
-    pool = list(map(slug, extra)) + DATA["related"][rel]
-    rtags = [x for x in OrderedDict.fromkeys(pool) if x and x not in ctags][:23]
+    written = tag_set(title)
+    if written:
+        ctags, rtags = written
+    else:
+        WARNINGS.append((title, "no tag set in art_posts_data.json; fallback tags used"))
+        hay = (title + " " + intro + " " + credit + " " + " ".join(re.sub(r"\]\([^)]*\)", "]", b[1]) for b in uniq))
+        hay = f"-{slug(hay)}-{slug(re.sub(r'[’\']s?', ' ', hay))}-"
+        ctags = [x for x in OrderedDict.fromkeys(filter(None, map(slug, close)))]
+        DROPPED.extend((x, title) for x in ctags if f"-{x}-" not in hay)
+        ctags = [x for x in ctags if f"-{x}-" in hay][:7]
+        for b in uniq:  # short of names: use item titles
+            x = slug((re.findall(r"^\*\*(.+?)\*\*", b[1]) or [""])[0].split(",")[0])
+            if len(ctags) < 6 and 2 <= x.count("-") + 1 <= 5 and not re.search(r"\d|^png|print$|design|illustration|untitled|worlds-classics", x) and x not in ctags:
+                ctags.append(x)
+        pool = list(map(slug, extra)) + DATA["related"][rel]
+        rtags = [x for x in OrderedDict.fromkeys(pool) if x and x not in ctags][:23]
     POSTS.append(dict(title=title, blocks=uniq, credit=credit, close=ctags, rel=rtags, intro=intro))
 
 
