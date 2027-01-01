@@ -170,6 +170,20 @@ uv run scripts/discord/discord_export.py CHANNEL_ID [CHANNEL_ID ...] [options]
 uv run scripts/discord/discord_export.py --guild GUILD_ID [options]     # every readable text channel
 ```
 
+## firecrawl
+
+| Script | What it does |
+|---|---|
+| [`firecrawl/social_batches_to_xlsx.py`](firecrawl/social_batches_to_xlsx.py) | Firecrawl batch exports of social posts -&gt; one tidy workbook per platform. |
+
+`firecrawl/social_batches_to_xlsx.py`
+
+```bash
+uv run scripts/firecrawl/social_batches_to_xlsx.py exports/ --out out/
+uv run scripts/firecrawl/social_batches_to_xlsx.py exports/ --out out/ --notes notes.md
+uv run scripts/firecrawl/social_batches_to_xlsx.py exports/ --out out/ --notes notes.md --resolved resolved.txt
+```
+
 ## glam
 
 | Script | What it does |
@@ -324,7 +338,17 @@ uv run scripts/superstock/superstock_curated_csv.py --input seeds.txt --force
 
 | Script | What it does |
 |---|---|
+| [`tiktok/har_to_comments.py`](tiktok/har_to_comments.py) | turn a Chrome DevTools HAR capture of TikTok comments into a de-duplicated CSV of comments and replies |
 | [`tiktok/tiktok_dump.py`](tiktok/tiktok_dump.py) | get ALL the metadata for TikTok links with gallery-dl, without downloading, into JSON + CSV + theme batches |
+
+`tiktok/har_to_comments.py`
+
+```bash
+uv run scripts/tiktok/har_to_comments.py comments.har                  # -> tiktok-comments.csv
+uv run scripts/tiktok/har_to_comments.py one.har two.har -o out.csv    # several captures, one CSV
+uv run scripts/tiktok/har_to_comments.py captures/                     # every .har in a folder
+uv run scripts/tiktok/har_to_comments.py comments.har --force          # rebuild the CSV from scratch
+```
 
 `tiktok/tiktok_dump.py`
 

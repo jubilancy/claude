@@ -1,2 +1,4 @@
 *.csv.uploaded
 __pycache__/
+# Browser captures can hold session tokens
+*.har
